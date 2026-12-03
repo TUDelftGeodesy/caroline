@@ -369,6 +369,20 @@ if start_at_checkpoint < 1:
         f"points and {len(stm_network_arcs.space)} arcs."
     )
 
+    azimuth = stm_network_pnts.azimuth.values
+    rnge = stm_network_pnts.range.values
+    if reference_point_index_az is not None and reference_point_index_r is not None:
+        ref_pt_mask = (azimuth == reference_point_index_az) * (rnge == reference_point_index_r)
+        if sum(ref_pt_mask) == 0:
+            raise ValueError(
+                f"Requested reference point [{reference_point_index_az}, {reference_point_index_r}] has"
+                "been filtered out of the first order network, aborting..."
+            )
+        else:
+            reference_point_index_fon = np.where(ref_pt_mask)[0][0]
+    else:
+        reference_point_index_fon = None
+
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating ambiguities through periodogram...")
     _, ambiguities, _, _, ens_coh = periodogram(
         stm_network_arcs,
@@ -390,7 +404,7 @@ if start_at_checkpoint < 1:
         stm_network_arcs,
         key_arc_quality="temp_coh",
         threshold_arc_quality=arc_quality_threshold,
-        idx_refpnt=reference_point_index,
+        idx_refpnt=reference_point_index_fon,
     )
 
     # 4. Atmosphere estimation
@@ -537,6 +551,30 @@ if start_at_checkpoint < 2:
         f"points and {len(stm_network_arcs.space)} arcs."
     )
 
+    if reference_point_mode == "relative" and reference_point_index_r is not None and start_at_checkpoint >= 1:
+        # we still need to fix the relative coordinates as that happened in step 0
+        slcs = read_slc_stack(slc_path)
+        cropped_slcs = crop_slc_spacetime(slcs, aoi_filename=aoi_file, start_date=first_date, end_date=last_date)
+        az0 = cropped_slcs.azimuth.values[0]
+        r0 = cropped_slcs.range.values[0]
+        reference_point_index_az = reference_point_index_az + az0 - 1
+        reference_point_index_r = reference_point_index_r + r0 - 1  # minus 1 to account for Matlab/Python indexing
+        del cropped_slcs, slcs
+
+    azimuth = stm_network_pnts.azimuth.values
+    rnge = stm_network_pnts.range.values
+    if reference_point_index_az is not None and reference_point_index_r is not None:
+        ref_pt_mask = (azimuth == reference_point_index_az) * (rnge == reference_point_index_r)
+        if sum(ref_pt_mask) == 0:
+            raise ValueError(
+                f"Requested reference point [{reference_point_index_az}, {reference_point_index_r}] has"
+                "been filtered out of the first order network, aborting..."
+            )
+        else:
+            reference_point_index_fon = np.where(ref_pt_mask)[0][0]
+    else:
+        reference_point_index_fon = None
+
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating ambiguities through periodogram...")
     _, ambiguities, _, _, ens_coh = periodogram(
         stm_network_arcs,
@@ -560,7 +598,7 @@ if start_at_checkpoint < 2:
         key_sdphase="sd_phase_minus_atmo",
         key_arc_quality="temp_coh",
         threshold_arc_quality=arc_quality_threshold,
-        idx_refpnt=reference_point_index,
+        idx_refpnt=reference_point_index_fon,
     )
 
     # 5. Densification
@@ -570,12 +608,13 @@ if start_at_checkpoint < 2:
     stm_densified = densification(
         stm_atmo_corr_without_mother_epoch,
         stm_firstordernetwork,
-        idx_refpnt=reference_point_index,
+        idx_refpnt=reference_point_index_fon,
         n_connections=n_densification_connections,
         key_sdphase="sd_phase_minus_atmo",
         key_h2ph="sd_h2ph",
         key_Btemporal="temporal_baseline",
     )
+    stm_densified.idx_refpnt = reference_point_index_fon  # since the first order network is now first
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating the model parameters...")
     stm_densified, model_parameter_layer_names = estimate_model_params(

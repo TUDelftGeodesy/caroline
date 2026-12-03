@@ -565,6 +565,8 @@ if start_at_checkpoint < 2:
 
     # 5. Densification
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Starting densification...")
+    stm_firstordernetwork = stm_firstordernetwork.chunk({"space": 5000, "time": 50})
+    stm_atmo_corr_without_mother_epoch = stm_atmo_corr_without_mother_epoch.chunk({"space": 5000, "time": 50})
     stm_densified = densification(
         stm_atmo_corr_without_mother_epoch,
         stm_firstordernetwork,

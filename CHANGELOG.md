@@ -25,7 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.13](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/b78850298d0ab8a5c0207fde78088963cf2d03b8...main))
+## [v5.1.14](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7f71a0bde8e56594997d1e85dd4cb81cd0da4e5c...main))
+
+### Fixed
+- DePSI now unifies chunks before entering densification
+
+## [v5.1.13](https://github.com/TUDelftGeodesy/caroline/tree/7f71a0bde8e56594997d1e85dd4cb81cd0da4e5c) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/b78850298d0ab8a5c0207fde78088963cf2d03b8...7f71a0bde8e56594997d1e85dd4cb81cd0da4e5c))
 
 ### Added
 - DePSI now closes the client

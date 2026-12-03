@@ -25,7 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.14](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7f71a0bde8e56594997d1e85dd4cb81cd0da4e5c...main))
+## [v5.1.15](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/18a708635c274ff0c9a23bc9c06751b2cac1d310...main))
+
+### Fixed
+- DePSI now re-finds the reference point for the first-order network, and remembers this into the densification
+
+## [v5.1.14](https://github.com/TUDelftGeodesy/caroline/tree/18a708635c274ff0c9a23bc9c06751b2cac1d310) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7f71a0bde8e56594997d1e85dd4cb81cd0da4e5c...18a708635c274ff0c9a23bc9c06751b2cac1d310))
 
 ### Fixed
 - DePSI now unifies chunks before entering densification

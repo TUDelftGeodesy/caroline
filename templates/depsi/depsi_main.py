@@ -727,3 +727,8 @@ if start_at_checkpoint < 4:
         )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Finished!")
+
+try:
+    client.close()
+except TimeoutError:  # if this command times out we let the job finishing up take care of closing everything
+    pass

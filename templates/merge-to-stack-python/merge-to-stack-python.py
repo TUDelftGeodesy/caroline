@@ -91,4 +91,7 @@ logger.info("Writing...")
 cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
 
 logger.info("Finished! Closing client...")
-client.close()
+try:
+    client.close()
+except TimeoutError:  # if this command times out we let the job finishing up take care of closing everything
+    pass

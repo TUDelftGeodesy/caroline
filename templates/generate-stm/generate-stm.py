@@ -206,4 +206,7 @@ if do_ps_outlier_detection:
 stm.to_zarr(stm_save_path, mode="w")
 logger.info("Finishing... Closing client.")
 
-client.close()
+try:
+    client.close()
+except TimeoutError:  # if this command times out we let the job finishing up take care of closing everything
+    pass

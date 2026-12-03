@@ -25,7 +25,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.12](https://github.com/TUDelftGeodesy/caroline/tree/main) (27-Nov-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/586c7c6adeb5f3fb01e0dfe5c0d302b7cc7eefcb...main))
+## [v5.1.13](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/b78850298d0ab8a5c0207fde78088963cf2d03b8...main))
+
+### Added
+- DePSI now closes the client
+
+### Fixed
+- All instances of `client.close()` are now wrapped in a `try`/`except TimeoutError` to prevent timeouts due to large graphs
+
+
+## [v5.1.12](https://github.com/TUDelftGeodesy/caroline/tree/b78850298d0ab8a5c0207fde78088963cf2d03b8) (27-Nov-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/586c7c6adeb5f3fb01e0dfe5c0d302b7cc7eefcb...b78850298d0ab8a5c0207fde78088963cf2d03b8))
 
 ### Fixed
 - Reference points in DePSI now have an indicator on whether they're absolute radar coordinates or relative radar coordinates (with respect to the corner of the crop, which is (1, 1) by Matlab convention)

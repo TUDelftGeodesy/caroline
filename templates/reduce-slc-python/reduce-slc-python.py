@@ -223,4 +223,7 @@ if __name__ == "__main__":
 
     logger.info("Finishing... Closing client.")
     # Close the client when finishing
-    client.close()
+    try:
+        client.close()
+    except TimeoutError:  # if this command times out we let the job finishing up take care of closing everything
+        pass

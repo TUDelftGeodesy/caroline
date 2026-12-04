@@ -25,7 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.15](https://github.com/TUDelftGeodesy/caroline/tree/main) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/18a708635c274ff0c9a23bc9c06751b2cac1d310...main))
+## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/main) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...main))
+
+### Fixed
+- `sarxarray` dependency is relinked to PyPI
+
+## [v5.1.15](https://github.com/TUDelftGeodesy/caroline/tree/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb) (03-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/18a708635c274ff0c9a23bc9c06751b2cac1d310...7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb))
 
 ### Fixed
 - DePSI now re-finds the reference point for the first-order network, and remembers this into the densification

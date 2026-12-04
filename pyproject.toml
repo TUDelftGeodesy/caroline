@@ -12,7 +12,7 @@ dependencies = [
     "geopandas",
     "matplotlib",
     "psycopg2-binary",
-    "sarxarray@v1.4.3",
+    "sarxarray>=v1.4.3",
     "caroline-download@git+https://github.com/TUDelftGeodesy/caroline-download.git@v0.2.0rc3",
     "depsi@git+https://git@github.com/TUDelftGeodesy/DePSI.git@v0.2.0",
     "asf_search>=13.0.0",

@@ -1,14 +1,15 @@
 import glob
 import logging
+import os
 import socket
 
 import dask.array as da
 import numpy as np
-import sarxarray as sxr
 from dask.distributed import Client
 from dask_jobqueue import SLURMCluster
 from depsi.utils import crop_slc_spacetime
 
+import sarxarray as sxr
 from caroline.config import get_config
 
 CONFIG = get_config()
@@ -88,15 +89,22 @@ encoding = {
 }
 
 logger.info("Writing...")
-if cropped_data.sizes["time"] == 1: # If one image, append to existing zarr storage
-    # After appending, the time coords should be unique and monotonic increasing
-    existing_time_coords = sxr.open_zarr(zarr_output_path)["time"].values
-    time_coords_after_append = np.concatenate([existing_time_coords, cropped_data["time"].values])
-    if not np.all(np.diff(time_coords_after_append) > 0):
-        raise ValueError(
-            "Time coordinates after appending are not unique and monotonic increasing. "
-            "Please check the time coordinates of the input data and the existing zarr storage."
-        )
+# Check if:
+# 1) The target zarr file exists,
+# 2) Time coordinates after appending are not unique and monotonic increasing
+# If both conditions are met, write appendingly
+existing_time_coords = sxr.open_zarr(zarr_output_path)["time"].values
+time_coords_after_append = np.concatenate(
+    [existing_time_coords, cropped_data["time"].values]
+)
+flag_zarr_exists = os.path.exists(zarr_output_path)
+flag_time_coords_unique_monotonic = np.all(np.diff(time_coords_after_append) > 0)
+logger.debug(f"Zarr storage exists: {flag_zarr_exists}")
+logger.debug(
+    f"Time coordinates are unique and monotonic: {flag_time_coords_unique_monotonic}"
+)
+if flag_zarr_exists and flag_time_coords_unique_monotonic:
+    logger.info(f"Appending {cropped_data.sizes['time']} images to existing zarr file.")
     cropped_data.to_zarr(
         zarr_output_path, mode="a", append_dim="time", zarr_format=2, encoding=encoding
     )

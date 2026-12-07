@@ -216,8 +216,25 @@ if __name__ == "__main__":
         if np.issubdtype(var.dtype, np.floating)
     }
 
-    if not os.path.exists("**reduce_slc_python_output_filename**.zarr"):
-        slcs_output.to_zarr("**reduce_slc_python_output_filename**.zarr", mode="w", zarr_format=2, encoding=encoding)
+    # Check if:
+    # 1) The target zarr file exists,
+    # 2) Time coordinates after appending are not unique and monotonic increasing
+    # If both conditions are met, write appendingly
+    existing_time_coords = sarxarray.open_zarr("**reduce_slc_python_output_filename**.zarr")["time"].values
+    time_coords_after_append = np.concatenate(
+        [existing_time_coords, slcs_output["time"].values]
+    )
+    flag_zarr_exists = os.path.exists("**reduce_slc_python_output_filename**.zarr")
+    flag_time_coords_unique_monotonic = np.all(np.diff(time_coords_after_append) > 0)
+    logger.debug(f"Zarr storage exists: {flag_zarr_exists}")
+    logger.debug(
+        f"Time coordinates are unique and monotonic: {flag_time_coords_unique_monotonic}"
+    )
+    if flag_zarr_exists and flag_time_coords_unique_monotonic:
+        logger.info(f"Appending {slcs_output.sizes['time']} images to existing zarr file.")
+        slcs_output.to_zarr(
+            "**reduce_slc_python_output_filename**.zarr", mode="a", append_dim="time", zarr_format=2, encoding=encoding
+        )
     else:
         slcs_output.to_zarr("**reduce_slc_python_output_filename**.zarr", mode="w", zarr_format=2, encoding=encoding)
 

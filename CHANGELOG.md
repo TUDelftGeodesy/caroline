@@ -25,7 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/14aaf565a35ac5ea0060786e9132b835aa8c8ab1...main))
+## [v5.1.18](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/dbe8be71d0f5925d2888629cdb6df68e306d4137...main))
+
+### Changed
+- Increase no-worker timeout limit to 24 hours due to large amount of workers being requested in new workflows
+
+
+## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/dbe8be71d0f5925d2888629cdb6df68e306d4137) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/14aaf565a35ac5ea0060786e9132b835aa8c8ab1...dbe8be71d0f5925d2888629cdb6df68e306d4137))
 
 ### Fixed
 - Infinite loop relating to YAML installation is removed by using a bootstrapping installation environment

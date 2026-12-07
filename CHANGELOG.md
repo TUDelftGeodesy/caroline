@@ -25,7 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/main) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...main))
+## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/14aaf565a35ac5ea0060786e9132b835aa8c8ab1...main))
+
+### Fixed
+- Infinite loop relating to YAML installation is removed by using a bootstrapping installation environment
+
+### Removed
+- Call to `~/.bashrc` in the imports
+
+## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/14aaf565a35ac5ea0060786e9132b835aa8c8ab1) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...14aaf565a35ac5ea0060786e9132b835aa8c8ab1))
 
 ### Fixed
 - `sarxarray` dependency is relinked to PyPI

@@ -25,7 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.18](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/dbe8be71d0f5925d2888629cdb6df68e306d4137...main))
+## [v5.1.19](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/5047646e54a21962ffb7357d7e06b3849c559bd6...main))
+
+### Fixed
+- Reference points are now properly handled and propagated in the DePSI job
+
+## [v5.1.18](https://github.com/TUDelftGeodesy/caroline/tree/5047646e54a21962ffb7357d7e06b3849c559bd6) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/dbe8be71d0f5925d2888629cdb6df68e306d4137...5047646e54a21962ffb7357d7e06b3849c559bd6))
 
 ### Changed
 - Increase no-worker timeout limit to 24 hours due to large amount of workers being requested in new workflows

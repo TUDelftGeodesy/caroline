@@ -88,7 +88,20 @@ encoding = {
 }
 
 logger.info("Writing...")
-cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
+if cropped_data.sizes["time"] == 1: # If one image, append to existing zarr storage
+    # After appending, the time coords should be unique and monotonic increasing
+    existing_time_coords = sxr.open_zarr(zarr_output_path)["time"].values
+    time_coords_after_append = np.concatenate([existing_time_coords, cropped_data["time"].values])
+    if not np.all(np.diff(time_coords_after_append) > 0):
+        raise ValueError(
+            "Time coordinates after appending are not unique and monotonic increasing. "
+            "Please check the time coordinates of the input data and the existing zarr storage."
+        )
+    cropped_data.to_zarr(
+        zarr_output_path, mode="a", append_dim="time", zarr_format=2, encoding=encoding
+    )
+else:
+    cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
 
 logger.info("Finished! Closing client...")
 try:

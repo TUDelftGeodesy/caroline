@@ -9,6 +9,7 @@ from typing import Literal
 import fiona
 import geopandas
 import numpy as np
+import xarray as xr
 import yaml
 
 from caroline.config import get_config
@@ -565,3 +566,67 @@ def parse_start_files(new_insar_files_file: str, force_start_file: str) -> tuple
                 new_force_starts.append([track, aoi])
 
     return new_tracks_dict, new_force_starts
+
+
+def check_zarr_writing(zarr_path: str, ds: xr.Dataset) -> tuple[bool, bool, int | None]:
+    """Gather the information needed to decide how to write a stack (`xr.Dataset`) to a Zarr store.
+
+    Based on the returned flags, the caller can decide to skip writing, create/overwrite a Zarr store,
+    or append to an existing Zarr store. The new images are assumed to be at the end of the time
+    dimension of `ds`.
+
+    - When no Zarr store exists at `zarr_path`, both flags are False and the number of new images is None.
+    - When `ds` has the same number of images as the existing Zarr store, `flag_identical` is True if the
+      time coordinates of both are identical (writing can be skipped), and False otherwise.
+    - When `ds` has more images than the existing Zarr store, `flag_appendable` is True if the time
+      coordinates after appending are unique and monotonically increasing, and False otherwise.
+
+    Parameters
+    ----------
+    zarr_path: str
+        Path to the existing Zarr store
+    ds: xr.Dataset
+        Dataset with a "time" dimension, containing the existing images followed by the new images
+
+    Returns
+    -------
+    tuple[bool, bool, int | None]
+        A tuple with as first element a flag that is True if the new images in `ds` can be appended to
+        the Zarr store and False otherwise, as second element a flag that is True if the time coordinates
+        of `ds` are identical to those of the existing Zarr store and False otherwise, and as third element
+        the number of new images in `ds` compared to the existing Zarr store, or None if the Zarr store
+        does not exist
+
+    Raises
+    ------
+    ValueError
+        If `ds` contains fewer images than the existing Zarr store, as overwriting would cause data loss
+    """
+    flag_appendable = False
+    flag_identical = False
+    nr_new_images = None
+    if os.path.exists(zarr_path):
+        existing_time_coords = xr.open_zarr(zarr_path)["time"]
+        nr_existing_images = existing_time_coords.sizes["time"]
+        nr_new_images = ds.sizes["time"] - nr_existing_images
+
+        if nr_new_images < 0:
+            raise ValueError(
+                f"Number of images in the new stack ({ds.sizes['time']}) is less than "
+                f"the number of existing images ({nr_existing_images}). "
+                f"Continuing would cause data loss of existing Zarr images. "
+                f"Please check the input znap files, or manually delete the existing Zarr."
+            )
+
+        # Check if the time coordinates are identical
+        if nr_new_images == 0:
+            flag_identical = bool(np.all(existing_time_coords.values == ds["time"].values))
+
+        # Time coordinates after appending must be unique and monotonically increasing
+        if nr_new_images >= 1:
+            new_time_coords = ds["time"].isel(time=slice(-nr_new_images, None)).values
+            time_coords_after_append = np.concatenate([existing_time_coords.values, new_time_coords])
+            if np.all(np.diff(time_coords_after_append) > 0):
+                flag_appendable = True
+    
+    return flag_appendable, flag_identical, nr_new_images

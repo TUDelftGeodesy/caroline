@@ -5,11 +5,11 @@ import socket
 
 import dask.array as da
 import numpy as np
+import sarxarray as sxr
 from dask.distributed import Client
 from dask_jobqueue import SLURMCluster
 from depsi.utils import crop_slc_spacetime
 
-import sarxarray as sxr
 from caroline.config import get_config
 
 CONFIG = get_config()

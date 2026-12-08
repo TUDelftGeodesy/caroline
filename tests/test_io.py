@@ -101,9 +101,9 @@ def test_duplicate_time_after_append(existing_zarr):
     flag_appendable, _, _ = check_zarr_writing(existing_zarr, ds)
     assert flag_appendable is False
 
-
-def test_fewer_images_raises(existing_zarr):
-    """Fewer images than the existing store would lose data, so an error is raised."""
-    ds = make_stack(EXISTING_DATES[:2])
+@pytest.mark.parametrize("extra_diff_dates", [[], ["2024-03-16"]])
+def test_fewer_images_raises(existing_zarr, extra_diff_dates):
+    """Fewer images than the existing, even with a new date, would lose data, so an error is raised."""
+    ds = make_stack(EXISTING_DATES[:1] + extra_diff_dates)
     with pytest.raises(ValueError, match="data loss"):
         check_zarr_writing(existing_zarr, ds)

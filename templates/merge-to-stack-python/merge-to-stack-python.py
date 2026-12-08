@@ -1,6 +1,5 @@
 import glob
 import logging
-import os
 import socket
 
 import dask.array as da

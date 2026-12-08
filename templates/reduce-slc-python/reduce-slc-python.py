@@ -22,6 +22,7 @@ from depsi.slc import ifg_to_slc
 from depsi.utils import crop_slc_spacetime
 
 from caroline.config import get_config
+from caroline.io import check_zarr_writing
 
 CONFIG = get_config()
 JOB_DEFINITIONS = get_config(f"{CONFIG['CAROLINE_INSTALL_DIRECTORY']}/config/job-definitions.yaml", flatten=False)
@@ -216,23 +217,15 @@ if __name__ == "__main__":
         if np.issubdtype(var.dtype, np.floating)
     }
 
-    # Check if:
-    # 1) The target zarr file exists,
-    # 2) Time coordinates after appending are not unique and monotonic increasing
-    # If both conditions are met, write appendingly
-    existing_time_coords = sarxarray.open_zarr("**reduce_slc_python_output_filename**.zarr")["time"].values
-    time_coords_after_append = np.concatenate(
-        [existing_time_coords, slcs_output["time"].values]
+    logger.info("Writing...")
+    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(
+        "**reduce_slc_python_output_filename**.zarr", slcs_output
     )
-    flag_zarr_exists = os.path.exists("**reduce_slc_python_output_filename**.zarr")
-    flag_time_coords_unique_monotonic = np.all(np.diff(time_coords_after_append) > 0)
-    logger.debug(f"Zarr storage exists: {flag_zarr_exists}")
-    logger.debug(
-        f"Time coordinates are unique and monotonic: {flag_time_coords_unique_monotonic}"
-    )
-    if flag_zarr_exists and flag_time_coords_unique_monotonic:
-        logger.info(f"Appending {slcs_output.sizes['time']} images to existing zarr file.")
-        slcs_output.to_zarr(
+    if flag_identical:
+        logger.warning("The new images have identical time coordinates as the existing zarr store. Skipping writing...")
+    elif flag_appendable:
+        logger.info(f"Appending {nr_new_images} images to existing zarr file.")
+        slcs_output.isel(time=slice(-nr_new_images, None)).to_zarr(
             "**reduce_slc_python_output_filename**.zarr", mode="a", append_dim="time", zarr_format=2, encoding=encoding
         )
     else:

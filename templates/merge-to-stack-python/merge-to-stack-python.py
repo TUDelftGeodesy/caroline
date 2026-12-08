@@ -91,12 +91,12 @@ encoding = {
 logger.info("Writing...")
 flag_appendable, flag_identical, nr_new_images = check_zarr_writing(zarr_output_path, cropped_data)
 if flag_identical:
-    logger.warning(
-        "The new images have identical time coordinates as the existing zarr store. Skipping writing..."
-    )
+    logger.warning("The new images have identical time coordinates as the existing zarr store. Skipping writing...")
 elif flag_appendable:
     logger.info(f"Appending {nr_new_images} images to existing zarr file.")
-    cropped_data.to_zarr(zarr_output_path, mode="a", append_dim="time", zarr_format=2, encoding=encoding)
+    cropped_data.isel(time=slice(-nr_new_images, None)).to_zarr(
+        zarr_output_path, mode="a", append_dim="time", zarr_format=2, encoding=encoding
+    )
 else:
     cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
 

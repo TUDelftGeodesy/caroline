@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/main) (09-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/OLDHASH...NEWHASH))
+## [v5.1.20](https://github.com/TUDelftGeodesy/caroline/tree/main) (09-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/OLDHASH...NEWHASH))
 
 ### Added:
 - Function `check_zarr_writing` for preparing zarr storage writing.
@@ -33,8 +33,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed:
 - Updated two templates `reduce-slc-python.py` and `merge-to-stack-python.py` to support append writing to zarr storage.
 
+## [v5.1.19](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/5047646e54a21962ffb7357d7e06b3849c559bd6...main))
 
-## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/main) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...main))
+### Fixed
+- Reference points are now properly handled and propagated in the DePSI job
+
+## [v5.1.18](https://github.com/TUDelftGeodesy/caroline/tree/5047646e54a21962ffb7357d7e06b3849c559bd6) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/dbe8be71d0f5925d2888629cdb6df68e306d4137...5047646e54a21962ffb7357d7e06b3849c559bd6))
+
+### Changed
+- Increase no-worker timeout limit to 24 hours due to large amount of workers being requested in new workflows
+
+
+## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/dbe8be71d0f5925d2888629cdb6df68e306d4137) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/14aaf565a35ac5ea0060786e9132b835aa8c8ab1...dbe8be71d0f5925d2888629cdb6df68e306d4137))
+
+### Fixed
+- Infinite loop relating to YAML installation is removed by using a bootstrapping installation environment
+
+### Removed
+- Call to `~/.bashrc` in the imports
+
+## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/14aaf565a35ac5ea0060786e9132b835aa8c8ab1) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...14aaf565a35ac5ea0060786e9132b835aa8c8ab1))
 
 ### Fixed
 - `sarxarray` dependency is relinked to PyPI

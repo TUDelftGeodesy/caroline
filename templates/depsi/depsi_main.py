@@ -79,6 +79,9 @@ if reference_point_index_r == "None":
 else:
     reference_point_index_r = int(reference_point_index_r)
 
+if (reference_point_index_az is None) != (reference_point_index_r is None):
+    raise ValueError("Both reference point coordinates must be specified.")
+
 # PS selection method
 ps_selection_method = "**depsi:depsi-settings:ps-selection:method**"
 threshold = float("**depsi:depsi-settings:ps-selection:threshold**")
@@ -198,6 +201,47 @@ if not isinstance(metadata["wavelength"], float):
         raise ValueError("wavelength is missing from metadata and cannot be reconstructed from frequency!")
 
 
+def get_reference_point_index(stm, azimuth, rnge):
+    """Get the positional index of a reference point from its radar coordinates."""
+    if azimuth is None and rnge is None:
+        return None
+    if azimuth is None or rnge is None:
+        raise ValueError("Both reference point coordinates must be specified.")
+
+    indices = np.flatnonzero((stm.azimuth.values == azimuth) & (stm.range.values == rnge))
+    if len(indices) != 1:
+        raise ValueError(f"Expected exactly one reference point [{azimuth}, {rnge}], " f"but found {len(indices)}.")
+    return int(indices[0])
+
+
+def get_reference_point_coordinates(stm):
+    """Get the radar coordinates of the reference point of an STM."""
+    idx = int(stm.attrs["idx_refpnt"])
+    if not 0 <= idx < stm.sizes["space"]:
+        raise ValueError(f"Invalid reference point index: {idx}")
+    return (
+        stm.azimuth.isel(space=idx).values.item(),
+        stm.range.isel(space=idx).values.item(),
+    )
+
+
+def store_reference_point(stm, azimuth, rnge):
+    """Store the reference point identity and its index in this STM."""
+    stm.attrs["idx_refpnt"] = get_reference_point_index(stm, azimuth, rnge)
+    stm.attrs["reference_point_azimuth"] = azimuth
+    stm.attrs["reference_point_range"] = rnge
+
+
+def restore_reference_point(stm):
+    """Restore the reference point identity from a corrected checkpoint."""
+    if not all(key in stm.attrs for key in ("reference_point_azimuth", "reference_point_range")):
+        raise ValueError("Checkpoint lacks reference point coordinates; restart from checkpoint 0.")
+    azimuth = stm.attrs["reference_point_azimuth"]
+    rnge = stm.attrs["reference_point_range"]
+    store_reference_point(stm, azimuth, rnge)
+    return azimuth, rnge
+
+
 def get_free_port():
     """Get a non-occupied port number."""
     sock = socket.socket()
@@ -220,7 +264,7 @@ cluster = SLURMCluster(
         "dashboard_address": f":{FREE_SOCKET}",  # Host Dashboard in a free socket
     },
 )
-cluster.scheduler.no_workers_timeout = 3 * 60 * 60  # If no workers are detected for 3 hours, terminate (#208)
+cluster.scheduler.no_workers_timeout = 24 * 60 * 60  # If no workers are detected for 24 hours, terminate (#208/#435)
 ADDRESS = None
 cluster.scale(jobs=N_WORKERS)
 client = Client(cluster)
@@ -254,19 +298,7 @@ if start_at_checkpoint < 1:
     )
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Selected {len(stm.space)} PS.")
 
-    azimuth = stm.azimuth.values
-    rnge = stm.range.values
-    if reference_point_index_az is not None and reference_point_index_r is not None:
-        ref_pt_mask = (azimuth == reference_point_index_az) * (rnge == reference_point_index_r)
-        if sum(ref_pt_mask) == 0:
-            raise ValueError(
-                f"Requested reference point [{reference_point_index_az}, {reference_point_index_r}] has"
-                "been filtered out of the dataset, aborting..."
-            )
-        else:
-            reference_point_index = np.where(ref_pt_mask)[0][0]
-    else:
-        reference_point_index = None
+    reference_point_index = get_reference_point_index(stm, reference_point_index_az, reference_point_index_r)
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Computing single differences and temporal baseline...")
     stm = stm_compute_single_time_differences(stm, single_difference_mother=mother_epoch)
@@ -295,6 +327,7 @@ if start_at_checkpoint < 1:
         mask_sidelobes = np.ones(len(stm.space), dtype=bool)
 
     stm = stm.isel(space=mask_sidelobes)
+    reference_point_index = get_reference_point_index(stm, reference_point_index_az, reference_point_index_r)
 
     logger.info(
         f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Removed {np.sum(~mask_sidelobes)} sidelobes from the STM, "
@@ -346,7 +379,7 @@ if start_at_checkpoint < 1:
         sortby_var="time_selection_" + ps_selection_method,
         x_var=network_x_crds,
         y_var=network_y_crds,
-        include_index=None,
+        include_index=[reference_point_index] if reference_point_index is not None else None,
     )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Forming first-order network...")
@@ -369,19 +402,9 @@ if start_at_checkpoint < 1:
         f"points and {len(stm_network_arcs.space)} arcs."
     )
 
-    azimuth = stm_network_pnts.azimuth.values
-    rnge = stm_network_pnts.range.values
-    if reference_point_index_az is not None and reference_point_index_r is not None:
-        ref_pt_mask = (azimuth == reference_point_index_az) * (rnge == reference_point_index_r)
-        if sum(ref_pt_mask) == 0:
-            raise ValueError(
-                f"Requested reference point [{reference_point_index_az}, {reference_point_index_r}] has"
-                "been filtered out of the first order network, aborting..."
-            )
-        else:
-            reference_point_index_fon = np.where(ref_pt_mask)[0][0]
-    else:
-        reference_point_index_fon = None
+    reference_point_index_fon = get_reference_point_index(
+        stm_network_pnts, reference_point_index_az, reference_point_index_r
+    )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating ambiguities through periodogram...")
     _, ambiguities, _, _, ens_coh = periodogram(
@@ -406,6 +429,8 @@ if start_at_checkpoint < 1:
         threshold_arc_quality=arc_quality_threshold,
         idx_refpnt=reference_point_index_fon,
     )
+
+    reference_point_index_az, reference_point_index_r = get_reference_point_coordinates(stm_pnts_output)
 
     # 4. Atmosphere estimation
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating the mother atmosphere...")
@@ -496,7 +521,7 @@ if start_at_checkpoint < 1:
     # Add the atmosphere into the original STM
     stm["atmosphere_predicted"] = atmosphere["atmosphere_predicted"].transpose("space", "time")
     stm["atmosphere_sigmasq"] = atmosphere["atmosphere_sigmasq"].transpose("space", "time")
-    stm = stm.assign_attrs({"idx_refpnt": stm_pnts_output.idx_refpnt})
+    store_reference_point(stm, reference_point_index_az, reference_point_index_r)
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Removing the atmospheric phase screens...")
     stm["sd_phase_minus_atmo"] = (stm["sd_phase"] - stm["atmosphere_predicted"] + np.pi) % (2 * np.pi) - np.pi
@@ -508,7 +533,8 @@ if start_at_checkpoint < 1:
 
 if start_at_checkpoint < 2:
     stm = xarray.open_zarr(stm_save_path.format("4atmo"))
-    reference_point_index = stm.idx_refpnt
+    reference_point_index_az, reference_point_index_r = restore_reference_point(stm)
+    reference_point_index = stm.attrs["idx_refpnt"]
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 1: Re-loaded!")
 
     # 3b. Network construction
@@ -528,7 +554,7 @@ if start_at_checkpoint < 2:
         sortby_var="time_selection_" + ps_selection_method,
         x_var=network_x_crds,
         y_var=network_y_crds,
-        include_index=None,
+        include_index=[reference_point_index],
     )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Forming first-order network...")
@@ -551,29 +577,9 @@ if start_at_checkpoint < 2:
         f"points and {len(stm_network_arcs.space)} arcs."
     )
 
-    if reference_point_mode == "relative" and reference_point_index_r is not None and start_at_checkpoint >= 1:
-        # we still need to fix the relative coordinates as that happened in step 0
-        slcs = read_slc_stack(slc_path)
-        cropped_slcs = crop_slc_spacetime(slcs, aoi_filename=aoi_file, start_date=first_date, end_date=last_date)
-        az0 = cropped_slcs.azimuth.values[0]
-        r0 = cropped_slcs.range.values[0]
-        reference_point_index_az = reference_point_index_az + az0 - 1
-        reference_point_index_r = reference_point_index_r + r0 - 1  # minus 1 to account for Matlab/Python indexing
-        del cropped_slcs, slcs
-
-    azimuth = stm_network_pnts.azimuth.values
-    rnge = stm_network_pnts.range.values
-    if reference_point_index_az is not None and reference_point_index_r is not None:
-        ref_pt_mask = (azimuth == reference_point_index_az) * (rnge == reference_point_index_r)
-        if sum(ref_pt_mask) == 0:
-            raise ValueError(
-                f"Requested reference point [{reference_point_index_az}, {reference_point_index_r}] has"
-                "been filtered out of the first order network, aborting..."
-            )
-        else:
-            reference_point_index_fon = np.where(ref_pt_mask)[0][0]
-    else:
-        reference_point_index_fon = None
+    reference_point_index_fon = get_reference_point_index(
+        stm_network_pnts, reference_point_index_az, reference_point_index_r
+    )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating ambiguities through periodogram...")
     _, ambiguities, _, _, ens_coh = periodogram(
@@ -601,6 +607,9 @@ if start_at_checkpoint < 2:
         idx_refpnt=reference_point_index_fon,
     )
 
+    reference_point_index_fon = int(stm_firstordernetwork.attrs["idx_refpnt"])
+    reference_point_index_az, reference_point_index_r = get_reference_point_coordinates(stm_firstordernetwork)
+
     # 5. Densification
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Starting densification...")
     stm_firstordernetwork = stm_firstordernetwork.chunk({"space": 5000, "time": 50})
@@ -614,7 +623,7 @@ if start_at_checkpoint < 2:
         key_h2ph="sd_h2ph",
         key_Btemporal="temporal_baseline",
     )
-    stm_densified.idx_refpnt = reference_point_index_fon  # since the first order network is now first
+    store_reference_point(stm_densified, reference_point_index_az, reference_point_index_r)
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating the model parameters...")
     stm_densified, model_parameter_layer_names = estimate_model_params(
@@ -632,7 +641,7 @@ if start_at_checkpoint < 2:
 
 if start_at_checkpoint < 3:
     stm_densified = xarray.open_zarr(stm_save_path.format("5dens"))
-    reference_point_index = stm_densified.idx_refpnt
+    reference_point_index_az, reference_point_index_r = restore_reference_point(stm_densified)
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 2: Re-loaded!")
 
     # re-get model parameter layer names if necessary
@@ -683,6 +692,8 @@ if start_at_checkpoint < 3:
             return_removed=False,
         )
 
+    store_reference_point(stm_densified, reference_point_index_az, reference_point_index_r)
+
     # 9. Output generation
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Adding viewing geometry...")
     stm_densified = add_local_viewing_geometry(
@@ -710,7 +721,7 @@ if start_at_checkpoint < 3:
 
 if start_at_checkpoint < 4:
     stm_densified = xarray.open_zarr(stm_save_path.format("result"))
-    reference_point_index = stm_densified.idx_refpnt
+    reference_point_index_az, reference_point_index_r = restore_reference_point(stm_densified)
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 3: Re-loaded!")
 
     # re-get model parameter layer names if necessary

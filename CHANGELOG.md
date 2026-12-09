@@ -25,6 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
+## [v5.1.17](https://github.com/TUDelftGeodesy/caroline/tree/main) (09-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/OLDHASH...NEWHASH))
+
+### Added:
+- Function `check_zarr_writing` for preparing zarr storage writing.
+
+### Changed:
+- Updated two templates `reduce-slc-python.py` and `merge-to-stack-python.py` to support append writing to zarr storage.
+
+
 ## [v5.1.16](https://github.com/TUDelftGeodesy/caroline/tree/main) (04-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/7bc2e4cf9e2e17bae9c268ef12bdd17ce90a41eb...main))
 
 ### Fixed

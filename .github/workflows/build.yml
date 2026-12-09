@@ -23,7 +23,7 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
-      run: uv sync --all-groups --no-extra private
+      run: uv sync --all-extras --no-extra private
     - name: Build the package
       run: uv build
     - name: Test with pytest

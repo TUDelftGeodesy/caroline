@@ -41,29 +41,18 @@ def existing_zarr(tmp_path) -> str:
 
 
 def test_no_existing_zarr(tmp_path):
-    """First run: no Zarr store yet, so a new store should be created."""
+    """First run: no Zarr store yet, so all images are new and a new store should be created."""
     ds = make_stack(EXISTING_DATES)
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(str(tmp_path / "stack.zarr"), ds)
+    flag_appendable, nr_new_images = check_zarr_writing(str(tmp_path / "stack.zarr"), ds)
     assert flag_appendable is False
-    assert flag_identical is False
-    assert nr_new_images is None
+    assert nr_new_images == len(EXISTING_DATES)
 
 
 def test_identical_time_coords(existing_zarr):
     """Rerun without new images: writing should be skipped."""
     ds = make_stack(EXISTING_DATES)
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(existing_zarr, ds)
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
     assert flag_appendable is False
-    assert flag_identical is True
-    assert nr_new_images == 0
-
-
-def test_same_size_different_time_coords(existing_zarr):
-    """Same number of images but different dates: neither skip nor append, so overwrite."""
-    ds = make_stack(["2024-01-01", "2024-01-13", "2024-02-06"])
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(existing_zarr, ds)
-    assert flag_appendable is False
-    assert flag_identical is False
     assert nr_new_images == 0
 
 
@@ -71,39 +60,53 @@ def test_same_size_different_time_coords(existing_zarr):
 def test_appendable(existing_zarr, new_dates):
     """New acquisitions after the existing ones: append."""
     ds = make_stack(EXISTING_DATES + new_dates)
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(existing_zarr, ds)
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
     assert flag_appendable is True
-    assert flag_identical is False
     assert nr_new_images == len(new_dates)
 
 
 def test_appended_zarr_matches_stack(existing_zarr):
-    """Appending as in merge-to-stack-python.py gives the full stack in the Zarr store."""
+    """Appending the new images gives the full stack in the Zarr store."""
     ds = make_stack(EXISTING_DATES + ["2024-02-06"])
-    flag_appendable, _, nr_new_images = check_zarr_writing(existing_zarr, ds)
-    assert flag_appendable
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
+    assert flag_appendable is True
     ds.isel(time=slice(-nr_new_images, None)).to_zarr(existing_zarr, mode="a", append_dim="time", zarr_format=2)
     np.testing.assert_array_equal(xr.open_zarr(existing_zarr)["time"].values, ds["time"].values)
 
 
-def test_new_image_in_the_middle(existing_zarr):
-    """A new acquisition between existing dates cannot be appended, so overwrite."""
-    ds = make_stack(["2024-01-01", "2024-01-07", "2024-01-13", "2024-01-25"])
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(existing_zarr, ds)
+@pytest.mark.parametrize(
+    "dates",
+    [
+        ["2024-01-01", "2024-01-07", "2024-01-13", "2024-01-25"],  # new image in the middle
+        ["2023-12-20", "2024-01-01", "2024-01-13", "2024-01-25"],  # new image before the first one
+        ["2024-01-01", "2024-01-07", "2024-01-13", "2024-01-25", "2024-02-06"],  # in the middle and at the end
+    ],
+)
+def test_not_appendable_rewrite(existing_zarr, dates):
+    """New images not all after the existing ones: cannot append, so rewrite."""
+    ds = make_stack(dates)
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
     assert flag_appendable is False
-    assert flag_identical is False
-    assert nr_new_images == 1
+    assert nr_new_images == len(dates) - len(EXISTING_DATES)
 
-
-def test_duplicate_time_after_append(existing_zarr):
-    """The last date is duplicated after appending: time would not be unique, so overwrite."""
-    ds = make_stack(["2024-01-01", "2024-01-13", "2024-01-25", "2024-01-25"])
-    flag_appendable, _, _ = check_zarr_writing(existing_zarr, ds)
-    assert flag_appendable is False
 
 @pytest.mark.parametrize("extra_diff_dates", [[], ["2024-03-16"]])
 def test_fewer_images_raises(existing_zarr, extra_diff_dates):
     """Fewer images than the existing, even with a new date, would lose data, so an error is raised."""
     ds = make_stack(EXISTING_DATES[:1] + extra_diff_dates)
+    with pytest.raises(ValueError, match="data loss"):
+        check_zarr_writing(existing_zarr, ds)
+
+
+@pytest.mark.parametrize(
+    "dates",
+    [
+        ["2024-01-01", "2024-01-13", "2024-02-06"],  # same number of images, one existing replaced
+        ["2024-01-01", "2024-01-13", "2024-02-06", "2024-02-18"],  # more images, one existing missing
+    ],
+)
+def test_missing_existing_images_raises(existing_zarr, dates):
+    """An existing image missing from ds would be lost, even if ds is not smaller, so an error is raised."""
+    ds = make_stack(dates)
     with pytest.raises(ValueError, match="data loss"):
         check_zarr_writing(existing_zarr, ds)

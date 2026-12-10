@@ -6,7 +6,6 @@ Please do not run this script by "python xxx.py" on a login node.
 """
 
 import logging
-import os
 import socket
 from datetime import datetime
 from pathlib import Path
@@ -218,18 +217,19 @@ if __name__ == "__main__":
     }
 
     logger.info("Writing...")
-    flag_appendable, flag_identical, nr_new_images = check_zarr_writing(
-        "**reduce_slc_python_output_filename**.zarr", slcs_output
-    )
-    if flag_identical:
-        logger.warning("The new images have identical time coordinates as the existing zarr store. Skipping writing...")
-    elif flag_appendable:
-        logger.info(f"Appending {nr_new_images} images to existing zarr file.")
+    zarr_output_path = "**reduce_slc_python_output_filename**.zarr"
+    flag_appendable, nr_new_images = check_zarr_writing(zarr_output_path, slcs_output)
+    if flag_appendable:
+        logger.info(f"Appending {nr_new_images} new images to the existing Zarr store.")
+        # Encoding is not provided, as the existing Zarr store already defines it
         slcs_output.isel(time=slice(-nr_new_images, None)).to_zarr(
-            "**reduce_slc_python_output_filename**.zarr", mode="a", append_dim="time", zarr_format=2, encoding=encoding
+            zarr_output_path, mode="a", append_dim="time", zarr_format=2
         )
+    elif nr_new_images > 0:
+        logger.info(f"Writing {slcs_output.sizes['time']} images to a new or overwritten Zarr store.")
+        slcs_output.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
     else:
-        slcs_output.to_zarr("**reduce_slc_python_output_filename**.zarr", mode="w", zarr_format=2, encoding=encoding)
+        logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
 
     logger.info("Finishing... Closing client.")
     # Close the client when finishing

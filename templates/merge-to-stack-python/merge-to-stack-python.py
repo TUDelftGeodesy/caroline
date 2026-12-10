@@ -89,16 +89,18 @@ encoding = {
 }
 
 logger.info("Writing...")
-flag_appendable, flag_identical, nr_new_images = check_zarr_writing(zarr_output_path, cropped_data)
-if flag_identical:
-    logger.warning("The new images have identical time coordinates as the existing zarr store. Skipping writing...")
-elif flag_appendable:
-    logger.info(f"Appending {nr_new_images} images to existing zarr file.")
+flag_appendable, nr_new_images = check_zarr_writing(zarr_output_path, cropped_data)
+if flag_appendable:
+    logger.info(f"Appending {nr_new_images} new images to the existing Zarr store.")
+    # Encoding is not provided, as the existing Zarr store already defines it
     cropped_data.isel(time=slice(-nr_new_images, None)).to_zarr(
-        zarr_output_path, mode="a", append_dim="time", zarr_format=2, encoding=encoding
+        zarr_output_path, mode="a", append_dim="time", zarr_format=2
     )
-else:
+elif nr_new_images > 0:
+    logger.info(f"Writing {cropped_data.sizes['time']} images to a new or overwritten Zarr store.")
     cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
+else:
+    logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
 
 logger.info("Finished! Closing client...")
 try:

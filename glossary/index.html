@@ -1,0 +1,1315 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the CAROLINE InSAR processing system">
+      
+      
+      
+        <link rel="canonical" href="https://tudelftgeodesy.github.io/caroline/glossary/">
+      
+      
+        <link rel="prev" href="../development/">
+      
+      
+        <link rel="next" href="../management/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CAROLINE Glossary - CAROLINE</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#caroline-glossary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CAROLINE" class="md-header__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CAROLINE
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CAROLINE Glossary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CAROLINE" class="md-nav__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CAROLINE
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abbreviations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abbreviations in the squeue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Glossary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#caroline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAROLINE Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hpc-functionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HPC Functionality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parameter-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CAROLINE parameter file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deprecated
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deprecated
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/airflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Airflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/custom-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/dags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/download-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/processing-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/template-interferogram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template Interferogram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#caroline-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAROLINE Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hpc-functionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HPC Functionality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="caroline-glossary">CAROLINE Glossary<a class="headerlink" href="#caroline-glossary" title="Permanent link">&para;</a></h1>
+<p>This file details the definitions of terms used in the <a href="#caroline-architecture">CAROLINE architecture</a>, <a href="#hpc-functionality">High-Performance Cluster usage</a>, and <a href="#jobs">the details of what each job does</a>.  </p>
+<h2 id="caroline-architecture">CAROLINE Architecture<a class="headerlink" href="#caroline-architecture" title="Permanent link">&para;</a></h2>
+<ul>
+<li><b>module</b>: a block in the CAROLINE <a href="../architecture/">architecture</a>. An example is the <i>autonomous stack building</i> module. A module has one or more submodules.</li>
+<li><b>submodule</b>: a component of a module. An example is the <i>stack generation</i> submodule, part of the <i>autonomous stack building</i> module. A submodule has one or more jobs.</li>
+<li><b>job</b>: a single program that achieves a clearly specified goal, that is individually submitted to the SLURM manager. The <i>stack generation</i> submodule contains 10 jobs: <i>Doris v5</i>, <i>Doris v5 cleanup</i>, <i>Doris v4</i>, <i>SNAP preparation</i>, <i>SNAP</i>, <i>SNAP fix permissions</i>, <i>reduce SLC matlab</i>, <i>reduce SLC python</i>, <i>merge to stack matlab</i>, and <i>merge to stcack python</i>. A job consists of exactly one function call to a preparation function, and optionally one bash script to be executed.</li>
+<li><b>job array</b>: a group of jobs running the same single program that achieves a clearly specified goal, where each individual subjob within the job array uses different parameter settings. The <i>SNAP</i> job is submitted as a job array. See the <a href="https://slurm.schedmd.com/job_array.html">SLURM documentation</a> for more details on how this works.</li>
+<li><b>subjob</b>: one of the jobs running in a job array. They differentiate themselves from a job since they also have a task ID (e.g. 12345_1 instead of just 12345)</li>
+<li><b>function</b>: a Python function.</li>
+<li><b>plugin</b>: an external software package that is called by CAROLINE to execute a job. An example is the <i>Doris v5.0.4</i> plugin, used in the job <i>Doris v5</i> in the coregistration submodule.</li>
+<li><b>patch</b>: an amendment to a plugin, where the original plugin code does not function as intended for CAROLINE. All patches are located in the <code>patches</code> directory, using the exact same folder structure as will be generated in the directory read from the <code>CAROLINE_PLUGINS_DIRECTORY</code> setting.</li>
+<li>
+<p><b>workflow</b>: the string of consecutive jobs required to reach a specific outcome. E.g., for a psi_batch portal layer starting from a Doris v5-reduced SLC stack, the workflow is <code>reduce_slc_matlab</code> &gt; <code>DePSI</code> &gt; <code>mrm</code> &gt; <code>DePSI_post</code> &gt; <code>portal upload</code></p>
+</li>
+<li>
+<p><b>status file</b>: a file detailing the status, progress, and errors of a job, produced by the job itself (so not the command line output). </p>
+</li>
+</ul>
+<h2 id="hpc-functionality">HPC Functionality<a class="headerlink" href="#hpc-functionality" title="Permanent link">&para;</a></h2>
+<ul>
+<li><b>Compute node</b>: a processor specifically intended for larger computations, on which all CAROLINE jobs are run</li>
+<li><b>cronjob</b>: a job being started at specified intervals. Cronjobs will always run on login nodes</li>
+<li><b>crontab</b>: the file specifying the cronjobs</li>
+<li><b>HPC</b>: High-Performance Cluster, colloquially known as a supercomputer</li>
+<li><b>Login node</b>: a processor on which users can interact with the file systems of an HPC, and on which cronjobs will run</li>
+<li><b>SLURM manager</b>: the compute load manager that assigns jobs to compute nodes</li>
+<li>
+<p><b>squeue</b>: the list of jobs that have been submitted to the SLURM manager, and are currently running or waiting to run</p>
+</li>
+<li>
+<p><b>job ID</b>: the number a job is assigned when it is submitted to the squeue. The output of the job will be in <code>slurm-&lt;job ID&gt;.out</code></p>
+</li>
+</ul>
+<h2 id="jobs">Jobs<a class="headerlink" href="#jobs" title="Permanent link">&para;</a></h2>
+<p>All jobs run on a single AoI on a single track. The following specifications will assume this.</p>
+<ul>
+<li><b>s1_download</b>: this job checks if all original SLCs acquired between the specified start date and end date that are available on ASF have been downloaded to the HPC. This is achieved by querying the ASF servers and downloading any missing original SLCs.<ul>
+<li>input:</li>
+<li>AoI in <code>.shp</code> format</li>
+<li>output:</li>
+<li>Original SLCs</li>
+</ul>
+</li>
+<li><b>doris_v5</b>: this job uses Doris v5 to perform the basic interferometric Sentinel-1 procedure per image pair. This includes orbit corrections, coregistration, resampling, burst merging, interferogram generation, reference phase and DEM (including reference ellipsoid) subtraction, geocoding, and coherence estimation.<ul>
+<li>input:</li>
+<li>Original SLCs</li>
+<li>AoI in <code>.shp</code> format</li>
+<li>Digital Elevation Model covering the entirety of the original SLCs in <code>.raw</code> format</li>
+<li>output:</li>
+<li>Selection of bursts intersecting with the provided AoI (+ a small buffer)</li>
+<li>Burstwise complex interferograms with reference DEM subtracted (<code>cint_srd.raw</code>)</li>
+<li>Burstwise height-to-phase screens with the reference DEM subtracted (<code>h2ph_srd.raw</code>)</li>
+<li>Burstwise logs of operations performed (<code>master.res</code> for the mother, <code>slave.res</code> for the daughters)</li>
+<li>Burstwise geocoded pixel coordinates (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Burstwise resampled reramped SLC of the mother image with the reference DEM subtracted (<code>slave_rsmp_reramped.raw</code>)</li>
+<li>Burstwise radarcoded DEM (<code>dem_radar.raw</code>)</li>
+<li>All above products, but merged into one rectangular file instead of per burst</li>
+</ul>
+</li>
+<li><b>doris_v5_cleanup</b>: this job removes excess files produced by <code>doris_v5</code><ul>
+<li>input:</li>
+<li>A directory in which <code>doris_v5</code> has run</li>
+<li>output:</li>
+<li>The removal of intermediate files not necessary for any subsequent step</li>
+</ul>
+</li>
+<li><b>doris_v4</b>: this job performs the basic interferometric  procedure per image pair for the sensors <code>"ERS", "ENV", "TSX", "TDX", "PAZ", "RSAT2", "Cosmo"</code>, and <code>"ALOS2"</code>. This includes cropping, orbit corrections, coregistration, resampling, interferogram generation, reference phase and DEM (including reference ellipsoid) subtraction, coherence estimation, and geocoding.<ul>
+<li>input:</li>
+<li>Original SLCs</li>
+<li>AoI in <code>.shp</code> format</li>
+<li>Digital Elevation Model covering the entirety of the original SLCs in <code>.raw</code> format</li>
+<li>output:</li>
+<li>Complex interferograms with reference DEM subtracted cropped to the AoI (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with the reference DEM subtracted cropped to the AoI (<code>h2ph_srd.raw</code>)</li>
+<li>Logs of operations performed (<code>slave.res</code>)</li>
+<li>Geocoded pixel coordinates cropped to the AoI (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Resampled SLC of the mother image with the reference DEM subtracted cropped to the AoI (<code>slave_rsmp.raw</code>)</li>
+<li>Radarcoded DEM (<code>dem_radar.raw</code>)</li>
+</ul>
+</li>
+<li><b>snap_preparation</b>: this job prepares the necessary files and directories for the basic Sentinel-1 interferometric procedure in <b>snap_run</b>. It will not run SNAP.<ul>
+<li>input:</li>
+<li>Original SLCs</li>
+<li>AoI in .shp format</li>
+<li>(Optionally) previous output from <code>snap_run</code>, used to filter which jobs should run and which can be skipped</li>
+<li>output:</li>
+<li>XML graphs to be processed by SNAP called <code>PROCESSID-&lt;subjob-ID&gt;-&lt;motherEpoch&gt;-&lt;daughterEpoch&gt;-graph.xml</code>, one for each mother/daughter combination to be processed (they will be processed by individual subjobs in <code>snap_run</code>, hence the subjob ID identifier).</li>
+<li>A datestamped archive folder containing all previously present XML graphs in the processing folder</li>
+</ul>
+</li>
+<li><b>snap</b>: this job uses SNAP to perform the basic interferometric Sentinel-1 procedure per image pair as a job array (one subjob per mother/daughter combination). This includes orbit corrections, coregistration, resampling, burst merging, interferogram generation, reference phase and DEM (including reference ellipsoid) subtraction, geocoding, and coherence estimation.<ul>
+<li>input:</li>
+<li>XML graphs, one for each subjob </li>
+<li>output:</li>
+<li>A <code>.znap</code> (SNAP-specific <code>.zarr</code>)-archive, one per acquisition, containing the following layers:<ul>
+<li><code>h2ph_&lt;polarisation&gt;_&lt;epoch&gt;</code>: height-to-phase screen with the reference DEM subtracted cropped to the AoI</li>
+<li><code>i_&lt;polarisation&gt;_&lt;epoch&gt;</code>: real component of the reduced SLCs cropped to the AoI</li>
+<li><code>q_&lt;polarisation&gt;_&lt;epoch&gt;</code>: imaginary component of the reduced SLCs cropped to the AoI</li>
+<li><code>incident_angle</code>: incidence angle at each pixel</li>
+<li><code>slant_range_time</code>: slant range time at each pixel</li>
+<li><code>elevation</code>: DEM (only at the mother epoch)</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>latitude</code>: latitude coordinates cropped to the AoI</li>
+<li><code>latitude_&lt;polarisation&gt;</code>: latitude coordinates cropped to the AoI (only at the mother epoch, difference unclear)</li>
+<li><code>longitude</code>: longitude coordinates cropped to the AoI</li>
+<li><code>longitude_&lt;polarisation&gt;</code>: longitude coordinates cropped to the AoI (only at the mother epoch, difference unclear)</li>
+</ul>
+</li>
+<li>metadata:<ul>
+<li>product metadata</li>
+<li>ground control points (empty)</li>
+<li>pins (empty)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>snap_cleanup</b>: this job sets the correct permissions on the <code>.znap</code> archives.<ul>
+<li>input:</li>
+<li>The <code>.znap</code> archives outputted by <code>snap</code></li>
+<li>output:</li>
+<li><code>.znap</code>-archives, one per acquisition, with permissions <code>775</code></li>
+</ul>
+</li>
+<li><b>reduce_slc_matlab</b>: this job does two things. First, it crops the output complex interferograms (that are already resampled and reference DEM-subtracted), height-to-phase screens, geocoded coordinates and mother SLC of <code>doris_v4</code> or <code>doris_v5</code> to a provided AoI. The crop is taken to be the smallest rectangle in line/pixel coordinates that completely encloses the AoI. Second, it creates the <em>reduced</em> (i.e., resampled and reference DEM-subtracted) SLCs from the cropped complex interferograms and the mother SLC.</li>
+<li>input:<ul>
+<li>Complex interferograms, resampled and with reference DEM subtracted (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with the reference DEM subtracted (<code>h2ph_srd.raw</code>)</li>
+<li>Logs of operations performed (<code>master.res</code>/<code>slave.res</code>)</li>
+<li>Geocoded pixel coordinates (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Resampled (S-1 reramped) SLC of the mother image with the reference DEM subtracted (<code>slave_rsmp.raw</code> or <code>slave_rsmp_reramped.raw</code>)</li>
+<li>Radarcoded DEM (<code>dem_radar.raw</code>)</li>
+<li>AoI in <code>.shp</code> format</li>
+</ul>
+</li>
+<li>output:<ul>
+<li>Radarcoded DEM cropped to the AoI (<code>dem_radar.raw</code>)</li>
+<li>Geocoded pixel coordinates cropped to the AoI (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Complex interferograms with reference DEM subtracted cropped to the AoI (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with reference DEM subtracted cropped to the AoI (<code>h2ph_srd.raw</code>)</li>
+<li>Reduced SLCs with reference DEM subtracted cropped to the AoI (<code>slc_srd.raw</code>)</li>
+<li>Line and pixel specification of the crop (<code>nlines_crop.txt</code> and <code>npixels_crop.txt</code>)</li>
+</ul>
+</li>
+<li><b>reduce_slc_python</b>: this job converts the output complex interferograms, height-to-phase screens, geocoded coordinates and mother SLC of <code>doris_v4</code> or <code>doris_v5</code> into a <a href="https://github.com/TUDelftGeodesy/sarxarray">sarxarray</a> stack. It then crops all data to a provided AoI. The crop is taken to be the smallest rectangle in line/pixel coordinates that completely encloses the AoI. Finally, it creates the (now resampled and reference DEM-subtracted, i.e.,  <em>reduced</em>) SLCs from the cropped complex interferograms and the mother SLC.</li>
+<li>input:<ul>
+<li>Complex interferograms with reference DEM subtracted (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with the reference DEM subtracted (<code>h2ph_srd.raw</code>)</li>
+<li>Logs of operations performed (<code>master.res</code>/<code>slave.res</code>)</li>
+<li>Geocoded pixel coordinates (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Resampled (S-1 reramped) SLC of the mother image with the reference DEM subtracted (<code>slave_rsmp.raw</code> or <code>slave_rsmp_reramped.raw</code>)</li>
+<li>Radarcoded DEM (<code>dem_radar.raw</code>)</li>
+<li>AoI in <code>.shp</code> format</li>
+</ul>
+</li>
+<li>output:<ul>
+<li><code>.zarr</code> archive with the following fields:</li>
+<li>variables:<ul>
+<li><code>h2ph</code>: height-to-phase screen with the reference DEM subtracted cropped to the AoI</li>
+<li><code>imag</code>: imaginary component of the reduced SLCs cropped to the AoI</li>
+<li><code>real</code>: real component of the reduced SLCs cropped to the AoI</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>azimuth</code>: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>range</code>: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>lat</code>: latitude coordinates cropped to the AoI</li>
+<li><code>lon</code>: longitude coordinates cropped to the AoI</li>
+<li><code>time</code>: epochs of the acquisitions</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>merge_to_stack_matlab</b>: this job crops the output SLCs, height-to-phase screens, geocoded coordinates and mother SLC of <code>snap_permissions</code> to a provided AoI. The crop is taken to be the smallest rectangle in line/pixel coordinates that completely encloses the AoI. It then creates the (now resampled and reference DEM-subtracted, i.e.,  <em>reduced</em>) complex interferograms from the cropped SLCs and the mother SLC, before writing everything to <code>.raw</code> format</li>
+<li>input:<ul>
+<li><code>.znap</code>-archives, one per acquisition, with permissions <code>775</code></li>
+<li>AoI in <code>.shp</code> format</li>
+</ul>
+</li>
+<li>output:<ul>
+<li>Radarcoded DEM cropped to the AoI (<code>dem_radar.raw</code>)</li>
+<li>Geocoded pixel coordinates cropped to the AoI (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Complex interferograms with reference DEM subtracted cropped to the AoI (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with reference DEM subtracted cropped to the AoI (<code>h2ph_srd.raw</code>)</li>
+<li>Reduced SLCs with reference DEM subtracted cropped to the AoI (<code>slc_srd.raw</code>)</li>
+<li>Line and pixel specification of the crop (<code>nlines_crop.txt</code> and <code>npixels_crop.txt</code>)</li>
+</ul>
+</li>
+<li><b>merge_to_stack_python</b>: this job converts the output  SLCs, height-to-phase screens, geocoded coordinates and mother SLC of <code>snap_permissions</code> into a <a href="https://github.com/TUDelftGeodesy/sarxarray">sarxarray</a> stack. It then crops all data to a provided AoI. The crop is taken to be the smallest rectangle in line/pixel coordinates that completely encloses the AoI.</li>
+<li>input:<ul>
+<li><code>.znap</code>-archives, one per acquisition, with permissions <code>775</code></li>
+<li>AoI in <code>.shp</code> format</li>
+</ul>
+</li>
+<li>output:<ul>
+<li><code>.zarr</code> archive with the following fields:</li>
+<li>variables:<ul>
+<li><code>h2ph</code>: height-to-phase screen with the reference DEM subtracted cropped to the AoI</li>
+<li><code>imag</code>: imaginary component of the reduced SLCs cropped to the AoI</li>
+<li><code>real</code>: real component of the reduced SLCs cropped to the AoI</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>azimuth</code>: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>range</code>: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>lat</code>: latitude coordinates cropped to the AoI</li>
+<li><code>lon</code>: longitude coordinates cropped to the AoI</li>
+<li><code>time</code>: epochs of the acquisitions</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>generate_stm</b>: this job selects PS in a <code>.zarr</code>-archive with a stack of coregistered, resampled, reduced SLCs, and then selects partitions per PS based on amplitude behavior.</li>
+<li>input:<ul>
+<li><code>.zarr</code> archive with the following fields:</li>
+<li>variables:<ul>
+<li><code>h2ph</code>: height-to-phase screen with the reference DEM subtracted cropped to the AoI</li>
+<li><code>imag</code>: imaginary component of the reduced SLCs cropped to the AoI</li>
+<li><code>real</code>: real component of the reduced SLCs cropped to the AoI</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>azimuth</code>: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>range</code>: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>lat</code>: latitude coordinates cropped to the AoI</li>
+<li><code>lon</code>: longitude coordinates cropped to the AoI</li>
+<li><code>time</code>: epochs of the acquisitions</li>
+</ul>
+</li>
+<li>Selection criteria based on user-defined settings in the <a href="../parameter-file/">CAROLINE parameter file</a> </li>
+</ul>
+</li>
+<li>output:<ul>
+<li><code>.zarr</code> archive with the following fields (note: this is in STM format, not in gridded format):</li>
+<li>variables:<ul>
+<li><code>amplitude</code>: amplitude of the reduced SLCs</li>
+<li><code>complex</code>: complex value of the reduced SLCs</li>
+<li><code>full_ts_nad</code>: NAD of the full time series per point</li>
+<li><code>tull_ts_nmad</code>: NMAD of the full time series per point</li>
+<li><code>h2ph</code>: height-to-phase screen with the reference DEM subtracted</li>
+<li><code>incremental_nmad</code> / <code>recalibration_nmad</code> / <code>incremental_nad</code> / <code>recalibration_nad</code>: based on the settings <code>stm_nad_nmad_increment_mode</code>_<code>stm_ps_selection_method</code>, the <a href="https://github.com/TUDelftGeodesy/DePSI_group/blob/dev/depsi/point_quality.py#L148">incremental or recalibration</a> NAD or NMAD per point</li>
+<li><code>phase</code>: phase of the reduced SLCs</li>
+<li><code>pnt_class</code>: <code>1</code> (set ID for Continuously Coherent Point Scatterers, for identification purposes in mixed runs)</li>
+<li><code>sd_amplitude_unnormalized</code>: unnormalized multiplicative amplitude of the single differences with respect to the specified mother image</li>
+<li><code>sd_complex</code>: complex phasor with respect to the specified mother image</li>
+<li><code>sd_h2ph</code>: single difference height-to-phase screen</li>
+<li><code>sd_phase</code>: phase of the single differences with respect to the specified mother image</li>
+<li><code>time_selection_nad</code> / <code>time_selection_nmad</code>: the time frame used for the selection </li>
+</ul>
+</li>
+<li>optional variables:<ul>
+<li>if <code>stm_do_partitioning=1</code>:</li>
+<li><code>breakpoints</code>: boolean array with <code>True</code> if that epoch is selected as a breakpoint (i.e., at that epoch a new partition starts)</li>
+<li><code>partition_id</code>: unique identifier of each partition</li>
+<li>other output layers prefixed with <code>partition</code> are defined by the <a href="../parameter-file/#generatestm-parameters">settings</a> <code>stm_partitioning_undifferenced_output_layers</code> and <code>stm_partitioning_single_difference_output_layers</code>, and yield their respective values per partition (constant across each partition)</li>
+<li>if <code>stm_do_outlier_detection=1</code>:</li>
+<li><code>outliers</code>: boolean array with <code>True</code> if that epoch is identified as an outlier</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>azimuth</code>: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>range</code>: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>lat</code>: latitude coordinates cropped to the AoI</li>
+<li><code>lon</code>: longitude coordinates cropped to the AoI</li>
+<li><code>time</code>: epochs of the acquisitions</li>
+<li><code>days_since_first_img</code>: number of days of each acquisition since the first acquisition in the image stack</li>
+<li><code>years_since_first_img</code>: same as <code>days_since_first_img</code>, but divided by 365.2425</li>
+</ul>
+</li>
+<li>optional coordinates:<ul>
+<li><code>rd_x</code> / <code>epsg:xxx_x</code>: x coordinate of requested projection from variable <code>stm_extra_projection</code></li>
+<li><code>rd_y</code> / <code>epsg:xxx_y</code>: y coordinate of requested projection from variable <code>stm_extra_projection</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>depsi</b>: this job runs the Python implementation of <a href="https://github.com/TUDelftGeodesy/DePSI">Delft Persistent Scatterer Interferometry (DePSI)</a> on the output of <code>merge_to_stack_python</code> or <code>reduce_slc_python</code>.</li>
+<li>input:<ul>
+<li><code>.zarr</code> archive with the following fields:</li>
+<li>variables:<ul>
+<li><code>h2ph</code>: height-to-phase screen with the reference DEM subtracted cropped to the AoI</li>
+<li><code>imag</code>: imaginary component of the reduced SLCs cropped to the AoI</li>
+<li><code>real</code>: real component of the reduced SLCs cropped to the AoI</li>
+</ul>
+</li>
+<li>coordinates:<ul>
+<li><code>azimuth</code>: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>range</code>: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)</li>
+<li><code>lat</code>: latitude coordinates cropped to the AoI</li>
+<li><code>lon</code>: longitude coordinates cropped to the AoI</li>
+<li><code>time</code>: epochs of the acquisitions</li>
+</ul>
+</li>
+<li>Selection criteria based on user-defined settings in the <a href="../parameter-file/">CAROLINE parameter file</a> </li>
+</ul>
+</li>
+<li>output:<ul>
+<li>Estimated time series of identified persistent scatterers with respect to a reference point, saved in <code>&lt;AoI_name&gt;_result.zarr</code></li>
+<li>If requested: portal upload csv and json of the above estimated time series</li>
+</ul>
+</li>
+<li><b>depsi_matlab</b>: this job runs <a href="https://repository.tudelft.nl/record/uuid:5dba48d7-ee26-4449-b674-caa8df93e71e">Delft Persistent Scatterer Interferometry (DePSI)</a> on the output of <code>reduce_slc_matlab</code>.<ul>
+<li>input:</li>
+<li>Radarcoded DEM cropped to the AoI (<code>dem_radar.raw</code>)</li>
+<li>Geocoded pixel coordinates cropped to the AoI (<code>lam.raw</code> and <code>phi.raw</code>)</li>
+<li>Complex interferograms with reference DEM subtracted cropped to the AoI (<code>cint_srd.raw</code>)</li>
+<li>Height-to-phase screens with reference DEM subtracted cropped to the AoI (<code>h2ph_srd.raw</code>)</li>
+<li>Reconstructed SLCs with reference DEM subtracted cropped to the AoI (<code>slc_srd.raw</code>)</li>
+<li>Line and pixel specification of the crop (<code>nlines_crop.txt</code> and <code>npixels_crop.txt</code>)</li>
+<li>output:</li>
+<li>Estimated time series of identified persistent scatterers with respect to a reference point provided in <code>&lt;AoI_name&gt;_ref_sel1.raw</code></li>
+<li>Multi-image Reflectivity Map (MRM) of the AoI (<code>&lt;AoI_name&gt;_mrm.raw</code>)</li>
+</ul>
+</li>
+<li><b>create_mrm</b>: this job converts the MRM produced by <code>depsi</code> into <code>.ras</code> format for usage in <code>depsi_post</code>.<ul>
+<li>input:</li>
+<li>Multi-image Reflectivity Map (MRM) of the AoI (<code>&lt;AoI_name&gt;_mrm.raw</code>) as produced by <code>depsi</code></li>
+<li>output:</li>
+<li>Multi-image Reflectivity Map (MRM) of the AoI in <code>.ras</code> format</li>
+</ul>
+</li>
+<li><b>depsi_post</b>: this job extracts the time series from the <code>depsi</code> output into <code>.csv</code> format compatible with the web portal, as well as <code>.mat</code> files for importing into Matlab for post-processing.<ul>
+<li>input:</li>
+<li>Estimated time series of identified persistent scatterers with respect to a reference point from <code>depsi</code></li>
+<li>Multi-image Reflectivity Map (MRM) of the AoI in <code>.ras</code> format</li>
+<li>output:</li>
+<li><code>&lt;AoI_name&gt;_portal.csv</code> &amp; <code>&lt;AoI_name&gt;_portal.json</code>, the two files that will be uploaded to the SkyGeo portal containing the estimated displacement time series per scatterer.</li>
+<li>A Matlab archive containing the estimated displacement time series and amplitude time series per scatterer.</li>
+</ul>
+</li>
+<li><b>set_portal_upload_flag</b>: this job creates a flag for <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts/manage-portal-upload.sh">manage-portal-upload.sh</a> to notify it that a portal layer is ready to be uploaded.</li>
+<li>input:<ul>
+<li>A directory containing <code>depsi_post</code> output</li>
+</ul>
+</li>
+<li>output:<ul>
+<li>A <code>.txt</code> file in <code>PORTAL_UPLOAD_FLAG_DIRECTORY</code> containing a status (<code>TBD</code>, To Be Done), the directory containing the output, and the details of the viewer to which the layer should be uploaded.</li>
+</ul>
+</li>
+<li><b>create_tarball</b>: this job stores the output of <code>depsi_post</code> in a <code>.tar.gz</code> tarball archive for convenient downloading and further analysis on a local computer.</li>
+<li>input:<ul>
+<li>A directory containing <code>depsi_post</code> output</li>
+</ul>
+</li>
+<li>output:<ul>
+<li>A <code>.tar.gz</code> tarball archive with the <code>depsi_post</code> output </li>
+</ul>
+</li>
+<li><b>email</b>: this job sends an email containing the details of all processes that have run on this AoI and track. Whether or not a job is included in the email is controlled from <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/job-definitions.yaml">job-definitions.yaml</a>.<ul>
+<li>input:</li>
+<li><code>submission-log.csv</code>, containing the job IDs of all submitted jobs.</li>
+<li>output:</li>
+<li>An email detailing the details of the AoI, which processes were run successfully and which failed to complete, the links to the output files, and the contents of status files.</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

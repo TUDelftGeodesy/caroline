@@ -1,0 +1,1490 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the CAROLINE InSAR processing system">
+      
+      
+      
+        <link rel="canonical" href="https://tudelftgeodesy.github.io/caroline/development/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../glossary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CAROLINE Development - CAROLINE</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#caroline-development" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CAROLINE" class="md-header__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CAROLINE
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CAROLINE Development
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CAROLINE" class="md-nav__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CAROLINE
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abbreviations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abbreviations in the squeue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Development
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#local-installation-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Installation Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linting-and-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linting and formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-github-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General GitHub management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-aoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new AoI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new job
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding a new job">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#job-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Job design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Job design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-preparation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The preparation function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bash-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bash file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-jobarraypreparation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The jobarray_preparation function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-necessary-steps-for-adding-a-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The necessary steps for adding a job
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parameter-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CAROLINE parameter file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deprecated
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deprecated
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/airflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Airflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/custom-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/dags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/download-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/processing-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/template-interferogram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template Interferogram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#local-installation-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Installation Guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linting-and-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linting and formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-github-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General GitHub management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-aoi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new AoI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new job
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding a new job">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#job-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Job design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Job design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-preparation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The preparation function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bash-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bash file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-jobarraypreparation-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The jobarray_preparation function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-necessary-steps-for-adding-a-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The necessary steps for adding a job
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="caroline-development">CAROLINE Development<a class="headerlink" href="#caroline-development" title="Permanent link">&para;</a></h1>
+<p>CAROLINE is a software package that is never finished. Here you can therefore read how to contribute.</p>
+<ul>
+<li><a href="#local-installation-guide">Local Installation Guide</a></li>
+<li><a href="#linting-and-formatting">Linting and formatting</a></li>
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#general-github-management">General GitHub management</a></li>
+<li><a href="#running-tests">Running tests</a></li>
+<li><a href="#adding-a-new-aoi">Adding a new AoI</a></li>
+<li><a href="#adding-a-new-job">Adding a new job</a></li>
+<li><a href="#job-design">Job design</a><ul>
+<li><a href="#the-preparation-function">The preparation function</a></li>
+<li><a href="#the-bash-file">The bash file</a></li>
+</ul>
+</li>
+<li><a href="#the-necessary-steps-for-adding-a-job">The necessary steps for adding a job</a></li>
+</ul>
+<h2 id="local-installation-guide">Local Installation Guide<a class="headerlink" href="#local-installation-guide" title="Permanent link">&para;</a></h2>
+<p>It is assumed that you have <code>mamba</code> installed. If not, you can find the installation instructions <a href="https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html">here</a>. Other package managers like <code>conda</code> or <code>venv</code> can be used as well.</p>
+<p>On your local machine, clone the repository, and <code>cd</code> into the repository:</p>
+<pre><code class="language-bash">cd caroline
+</code></pre>
+<p>Create a new conda environment (here we give an example name <code>caroline-dev</code>) with <code>mamba</code>.:</p>
+<pre><code class="language-bash">mamba create -c conda-forge -n caroline-dev python=3.12
+</code></pre>
+<p>Here we use Python 3.12 since we aim to support python 3.10 and above.</p>
+<p>Activate the environment:</p>
+<pre><code class="language-bash">mamba activate caroline-dev
+</code></pre>
+<p>Install this package in development mode, with extra dependencies for development and documentation:</p>
+<pre><code class="language-bash">pip install -e &quot;.[dev,docs]&quot;
+</code></pre>
+<p>In the end, install the pre-commit hooks, which will run the code quality checks before each commit:</p>
+<pre><code class="language-bash">pre-commit install
+</code></pre>
+<h2 id="linting-and-formatting">Linting and formatting<a class="headerlink" href="#linting-and-formatting" title="Permanent link">&para;</a></h2>
+<p>We use <code>ruff</code> for linting and formatting. If the pre-commit hooks are installed, the checks will be run automatically before each commit.</p>
+<p>To manually run the checks, use the following command in the root directory of the repository:</p>
+<pre><code class="language-bash">ruff check .
+</code></pre>
+<h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
+<p>We use <code>mkdocs</code> for documentation. </p>
+<p>To check the documentation at local, use the following command in the root directory of the repository:</p>
+<pre><code class="language-bash">bash scripts/serve-docs.sh
+</code></pre>
+<p>This will build and render the documentation at a local server. Follow the link provided in the terminal to view the documentation in the browser.</p>
+<h2 id="general-github-management">General GitHub management<a class="headerlink" href="#general-github-management" title="Permanent link">&para;</a></h2>
+<p>For any changes to the repository (including AoI changes), the following steps are performed:</p>
+<ol>
+<li>Create an issue on https://github.com/TUDelftGeodesy/caroline/issues (if the issue already exists, this can be skipped). Make sure to add proper labels.</li>
+<li>Create a branch off of the issue (on the right in the Development tab)</li>
+<li>Checkout the branch in your local repository. Now you are free to change everything you want.</li>
+<li>In case of changes beyond the parameter files and documentation, <a href="#running-tests">test your additions in a testing environment</a>.</li>
+<li>Update the versioning in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/pyproject.toml">pyproject.toml</a>. The versioning for CAROLINE consists of three numbers: <code>X.Y.Z</code> (e.g. <code>2.0.12</code>)</li>
+<li>For minor code updates (AoI changes, bugfixes, and so on): <code>X.Y.Z</code> -&gt; <code>X.Y.Z+1</code> (e.g. <code>2.0.12</code> -&gt; <code>2.0.13</code>)</li>
+<li>For documentation updates: <code>X.Y.Z</code> -&gt; <code>X.Y.Z</code> (e.g. <code>2.0.12</code> -&gt; <code>2.0.12</code>)</li>
+<li>For job additions (see <a href="#adding-a-new-job">Adding a new job</a>): <code>X.Y.Z</code> -&gt; <code>X.Y+1.0</code> (e.g. <code>2.0.12</code> -&gt; <code>2.1.0</code>)</li>
+<li>For major architecture changes: <code>X.Y.Z</code> -&gt; <code>X+1.0.0</code> (e.g. <code>2.0.12</code> -&gt; <code>3.0.0</code>)</li>
+<li>Update the documentation (if necessary)</li>
+<li>Update the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/CHANGELOG.md">Changelog</a> (always necessary). This is slightly tricky, so here's a step-by-step guide:</li>
+<li>Currently, the relevant part of the changelog looks like this:
+   ```text
+   ## <a href="https://github.com/TUDelftGeodesy/caroline/tree/main">v4.0.1</a> (28-Sep-2026, <a href="https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main">diff</a>)</li>
+</ol>
+<p>### Fixed
+   ...
+    <code>2. Here:
+      1. `[v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main)` is a direct link to the **current** version `v4.0.1` (currently on the hash `main`)
+      2. `[diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main)` intends to show the difference between this version (`v4.0.1`, hash `main`) with the previous version (`v4.0.0`, hash `c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2`)
+      3. `28-Sep-2026` is the date that this commit was merged into the main branch
+   3. For the sake of the example, let us say in step 5 we determined the next version is `v4.1.0`. We want to achieve the following format for our changelog edit:</code>text
+   ## <a href="https://github.com/TUDelftGeodesy/caroline/tree/main">v4.1.0</a> (<DD-mmm-YYYY>, <a href="https://github.com/TUDelftGeodesy/caroline/compare/&lt;HASHv4.0.1&gt;...main">diff</a>)</p>
+<p>### Added
+   ...</p>
+<p>### Changed
+   ...</p>
+<p>### Fixed
+   ...</p>
+<p>### Removed
+   ...</p>
+<p>## <a href="https://github.com/TUDelftGeodesy/caroline/tree/&lt;HASHv4.0.1&gt;">v4.0.1</a> (28-Sep-2026, <a href="https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...&lt;HASHv4.0.1&gt;">diff</a>)</p>
+<p>### Fixed
+   ...
+    <code>``
+   4. Here:
+      1. All our changes in this version with respect to the previous version are categorized in the correct category: added, changed, fixed, or removed.
+      2. Empty categories can be removed.
+      3. We need to fill in the date that we merge this into the main branch in the spot labeled</code><DD-mmm-YYYY><code>, in the format</code>08-Sep-2026<code>4. In the ***three*** spots labeled</code><HASHv4.0.1><code>, we need to put the hash of</code>v4.0.1<code>. Note that we could not previously get this, as this hash is only set when the changes are merged into the main branch. To get the hash of the previous version:
+         1. Go to https://github.com/TUDelftGeodesy/caroline/commits/main/
+         2. On the most recent commit, click the</code>copy<code>button next to the shortened 7-character hash. This will copy the 40-character hash of</code>v4.0.1<code>to the clipboard
+         3. Paste this hash in the ***three*** labeled spots (the direct link to</code>v4.0.1<code>, the difference between</code>v4.0.1<code>and</code>v4.0.0<code>, and the difference between</code>v4.1.0<code>and</code>v4.0.1`)
+8. Create a pull request, and ensure the ruff check passes.
+9. Pass the code review, and merge the pull request.
+10. Ask the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/README.md#contacts">Admins</a> to update the live installation on Spider (See <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/README.md#installation-on-spider---live-version">Installing on Spider</a>)</p>
+<h2 id="running-tests">Running tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>
+<p>Due to the nature of Caroline, tests can generally not be done on a local installation as a SLURM-manager is required. Caroline should therefore be tested on the HPC. Before running a test, make sure you have a personal testing installation of Caroline on Spider (See <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/README.md#installation-on-spider---personal-testing-version">Installing on Spider - personal testing version</a>).</p>
+<p>If during your testing you need to perform updates to your local installation, follow <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/README.md#updating-the-installation-1">updating the local installation</a>.</p>
+<p>Then, follow these steps to start a test:
+1. Create an AoI you want to test on. There are two ways to do this:
+   1. Add a new parameter file to the codebase intended for testing, for an example see <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/param_file_TEST_nl_amsterdam.txt">this parameter file</a>.
+   2. Modify an existing parameter file. If you take this route, pay close attention to these things:
+      1. Make sure to move all processing directories away from the live version to your personal directories.
+      2. Make sure to update the <code>send_completion_email</code> field to only send emails to yourself (and optionally an admin)
+      3. Updating the installation will remove your modifications.
+2. Start AoI and track you want to test on to the force-starting AoIs by following the steps in <a href="../management/#option-1-commandline-for-one-or-a-few-force-starts">force-starting an AoI from the command line</a>.</p>
+<p>Once this command completes, your jobs are visible using the command <code>squeue --me</code>. You will receive an email when all jobs have finished with links to the log files. If you want to push layers to a portal, please ensure to add the portal manager cronjob to your <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/README.md#the-way-it-works-cron">crontab</a>.</p>
+<h2 id="adding-a-new-aoi">Adding a new AoI<a class="headerlink" href="#adding-a-new-aoi" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Following the <a href="https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management">general GitHub management</a> steps 1-3: create an issue and a branch in https://github.com/TUDelftGeodesy/caroline-parameter-files, and check it out locally. </li>
+<li>Copy <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/example-user-param-file-nl_amsterdam.yaml">config/parameter-files/example-user-param-file-nl_amsterdam.yaml</a> into the same directory with the name <code>param_file_&lt;2-letter-country-ID&gt;_&lt;region-name&gt;.txt</code>.</li>
+<li>Decide on the exact AoI. There are two options for this:</li>
+<li>Generate a rectangular AoI by following the instructions around line 57 in the parameter file.</li>
+<li>Generate your own AoI as a shapefile:<ol>
+<li>In Google Earth, draw the polygon of the AoI</li>
+<li>Save the polygon as <code>.kmz</code></li>
+<li>Using https://mygeodata.cloud/converter/kmz-to-shp , convert the <code>.kmz</code> to <code>.shp</code>, leaving all parameters unaltered. The output is a ZIP file containing five files with extensions <code>.cpg</code>, <code>.dbf</code>, <code>.prj</code>, <code>.shp</code>, <code>.shx</code>. </li>
+<li>Upload the five files in the folder to Spider in a location you can remember using the command <code>scp -i /path/to/your/ssh/key /path/to/your/unzipped/shp/file/&lt;shapefile_name&gt;.* caroline-&lt;user&gt;@spider.surfsara.nl:/project/caroline/Share/path/to/your/storage/location</code>. The <code>.*</code> should copy all five files to this location. Fill the full path to the <code>.shp</code> file in in the <code>shapefile_name</code> field</li>
+</ol>
+</li>
+<li>Download the latest <code>AoI_Summary_XXX.kml</code> from https://public.spider.surfsara.nl/project/caroline/caroline/caroline-aoi-extents and open it in Google Earth, to check if original SLCs and coregistered stacks already exist in your AoI. If they do, make sure to use these stacks.</li>
+<li>Modify the parameters in the parameter file to your needs, see <a href="../parameter-file/">parameter-file.md</a> for an explanation on all parameters. Pay special attention to:</li>
+<li>All parameters in the <code>General</code> section (Sentinel-1 tracks will be automatically detected but can be force-included or force-excluded, for other sensors all tracks need to be specified)</li>
+<li>The DEM, especially if not processing in the Netherlands. If no DEM is available in your AoI, follow the steps in <a href="https://github.com/TUDelftGeodesy/caroline/issues/67">#67</a> to generate the DEM (just the DEM part) (NOTE: with <a href="https://github.com/TUDelftGeodesy/caroline/issues/248">#248</a> the DEM generation will be deprecated).</li>
+<li>Note that stacks are all stored in <code>/project/caroline/Share/stacks</code>, crops in <code>/project/caroline/Share/crops</code>, zarr stacks in <code>/project/caroline/Share/stacks_zarr</code>, DePSI runs in <code>/project/caroline/Share/projects/&lt;country_code&gt;_&lt;region_of_interest&gt;/depsi</code>, and shapefiles in <code>/project/caroline/Software/roi/&lt;first step that will be run out of stacks / crops / depsi&gt;/&lt;country_code&gt;_&lt;region_of_interest&gt;</code> for consistency.</li>
+<li>Follow steps 5-10 of the <a href="https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management">general GitHub management</a>. Once complete, your new AoI will be live.</li>
+<li>After installation, the detected tracks (for Sentinel-1) will be shown in a KML in https://public.spider.surfsara.nl/project/caroline/caroline/caroline-aoi-extents. Verify that these are indeed all tracks you intend to run, and no small corners of tracks you do not intend to process are included. If they are, follow the <a href="https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management">general GitHub management</a> to create a new issue to resolve this (the relevant parameters are in <code>include_tracks</code> and <code>exclude_tracks</code> in the <a href="../parameter-file/#general-parameters">general</a> section of the parameter file).</li>
+</ol>
+<p>A few notes:
+- If you included the <code>s1_download</code> step in your processing, the download parameters will be automatically generated during the installation on Spider. The following logic is then automatically followed:
+  - The periodic download in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts/manage-s1-download.sh">manage-s1-download.sh</a> will during its next call download the last month of data on the tracks that were detected
+  - <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts/run-caroline.sh">run-caroline.sh</a> will detect the new SLC zip files and start your new AoI
+  - The first job that is run is <code>s1_download</code>, which will per track download all SLC zip files in the period you specified before continuing to coregistration.
+- If <code>s1_download</code> is the <em>only</em> step that is run, no <code>area-track-list</code> is generated and the AoI will never be started by <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts/run-caroline.sh">run-caroline.sh</a>, as it is assumed this AoI is only to trigger the periodic download (e.g. the <code>be_lu_nl_benelux</code> AoI).
+- Download configurations are removed when an AoI is <a href="../management/#activating-or-deactivating-an-aoi">deactivated</a>.</p>
+<h2 id="adding-a-new-job">Adding a new job<a class="headerlink" href="#adding-a-new-job" title="Permanent link">&para;</a></h2>
+<h3 id="job-design">Job design<a class="headerlink" href="#job-design" title="Permanent link">&para;</a></h3>
+<p>Jobs are the core of CAROLINE, as they are what submodules and modules are composed of. Here we will use the <code>DePSI</code> job as an example. A job consists of one, two, or three parts:</p>
+<ul>
+<li>A preparation function in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/preparation.py">caroline/preparation.py</a> called <code>prepare_&lt;job&gt;</code> (always)</li>
+<li>A bash file from <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/templates">templates</a> (optional)</li>
+<li>A jobarray preparation function in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/jobarray_preparation.py">caroline/jobarray_preparation.py</a> (optional)</li>
+</ul>
+<p>All jobs are started using <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts/start_job.sh">scripts/start_job.sh</a>, which takes 5 required arguments and 2 optional arguments:
+1. the parameter file (full path)
+2. the track (integer)
+3. the job type (e.g. <code>depsi</code>)
+4. the CAROLINE installation directory
+5. the CAROLINE virtual environment directory
+6. (optional) the directory in which the bash file is located
+7. (optional) the name of the bash file (without the full path)</p>
+<p>If 5 arguments are passed, only the preparation function is run. If all 7 are passed, the preparation function is run, and then the bash file. All of this is handled by the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/scheduler.py">scheduler</a>. </p>
+<h4 id="the-preparation-function">The preparation function<a class="headerlink" href="#the-preparation-function" title="Permanent link">&para;</a></h4>
+<p>This function should do everything necessary to be able to start the job. This can include</p>
+<ul>
+<li>generating directories</li>
+<li>setting up the files necessary to run the bash file by filling in the templates</li>
+<li>linking necessary output from previous steps</li>
+</ul>
+<p>The preparation function always takes exactly two arguments:</p>
+<ul>
+<li>the parameter file (as an absolute path)</li>
+<li>the track (as an integer) or tracks (as a list of integers) to do</li>
+</ul>
+<p>For example, the function <code>prepare_depsi</code> does the following:</p>
+<ul>
+<li>It moves the previous DePSI run (if present) (as this is PSI batch)</li>
+<li>It generates the directory</li>
+<li>It copies the plugins necessary from the plugins directory</li>
+<li>It links the mother image and DEM</li>
+<li>It identifies the start, mother, and end dates corresponding to the settings</li>
+<li>It determines the values for a few parameters that have multiple options in the parameter file and cannot be directly copied</li>
+<li>It writes the files necessary for running DePSI (including the bash file)</li>
+<li>It writes the directory contents to a file</li>
+</ul>
+<p>With all these steps, DePSI can then be started from a single bash file call.</p>
+<h4 id="the-bash-file">The bash file<a class="headerlink" href="#the-bash-file" title="Permanent link">&para;</a></h4>
+<p>The bash file is an optional file that loads the necessary environments (e.g. matlab), and then starts the processing. For example, the depsi template contains the two commands</p>
+<pre><code class="language-commandline">module --ignore-cache load matlab/R2021b
+
+srun matlab -nodisplay -nosplash -nodesktop -r &quot;run('**depsi_base_directory**/psi/depsi.m');exit;&quot; || exit 5
+</code></pre>
+<p>The first line loads the Matlab environment (on Spider this is called a module), the second starts the Matlab processing. Important to note is the <code>|| exit 5</code> appendix: this will ensure the bash script actually stops if an error is encountered in Matlab.</p>
+<p>In some cases (e.g. the job <code>email</code>) there is no processing to be done. In this case the bash file is not passed, and not called upon.</p>
+<h4 id="the-jobarraypreparation-function">The jobarray_preparation function<a class="headerlink" href="#the-jobarraypreparation-function" title="Permanent link">&para;</a></h4>
+<p>This function is only necessary if the job is intended to be run using the <a href="https://slurm.schedmd.com/job_array.html">job array functionality</a> provided by SLURM. 
+The idea behind this functionality is that each subjob within a job array performs approximately the same task, but with slightly different parameters. 
+They all use the same bash file and have the same job ID (<code>SLURM_JOB_ID</code>), yet can be distinguished via the <code>SLURM_ARRAY_TASK_ID</code> global available in the run environment. 
+In the <code>squeue</code> they will show up as e.g. <code>12345_1</code> for task ID 1 of job 12345.</p>
+<p>The CAROLINE scheduler submits all jobs at once with the correct dependencies, after which it is up to the SLURM cluster itself to release the right jobs at the right time.
+This means that an array job also needs to be submitted at this time. Yet how many subjobs are needed in the array job is not known by the scheduler, as this is generally only figured out during the processing itself.
+The solution is <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/jobarray_preparation.py">caroline/jobarray_preparation.py</a>. 
+Here functions called <code>njobs_&lt;jobname&gt;</code> reside, which return the number of subjobs necessary for the current processing run as an integer to the scheduler, allowing it to submit the correct size job array.</p>
+<p>This function thus does the following:
+- Based on what the job is supposed to do, it determines how many subjobs in the job array are necessary for this without actually running anything.
+- It returns this number of jobs as an integer.</p>
+<h3 id="the-necessary-steps-for-adding-a-job">The necessary steps for adding a job<a class="headerlink" href="#the-necessary-steps-for-adding-a-job" title="Permanent link">&para;</a></h3>
+<p>In order to fully integrate a new job into CAROLINE, the following steps need to be undertaken (we will use <code>DePSI</code> as an example)</p>
+<ol>
+<li>Define the job name (fully lowercase without dashes, underscores are allowed). In our example case: <code>depsi</code></li>
+<li>In <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/job-definitions.yaml">config/job-definitions.yaml</a>, add an entry for the job formatted as follows:</li>
+<li>Add the job name in between the jobs between which the job should appear in the email, one tab in. All other keys will be one tab in from this key (so two total)</li>
+<li>Add the necessary keys (one tab in) (leaving empty will set the value to <code>None</code>:<ol>
+<li><code>requirement</code>: the name (<code>str</code>) or names (<code>list</code> of <code>str</code>) of the job that should finish before this job should start</li>
+<li><code>two-letter-id</code>: the two letter ID that will show up in the <code>squeue</code></li>
+<li><code>partition</code>: either <code>short</code> (10 hours), <code>normal</code> (5 days), <code>infinite</code> (12 days), or user-specified (e.g. for <code>depsi</code>, <code>depsi_partition</code> will search for this name in the parameter file)</li>
+<li><code>parameter-file-step-key</code>: the key in the general section of the parameter file that should be <code>1</code> for this job to run. For <code>depsi</code>, this is <code>do_depsi</code></li>
+<li><code>sbatch-args</code>: the arguments to pass on to <code>sbatch</code>. If no clear requirements are present, use <code>"--qos=long --ntasks=1 --cpus-per-task=1 --mem-per-cpu=8000"</code>, the most default one</li>
+<li><code>directory-contents-file-appendix</code>: if multiple jobs run in the same directory, this appendix can be used to separate them. (e.g. for <code>depsi</code> this is <code>""</code>, for <code>depsi_post</code>, this is <code>_depsi_post</code>)</li>
+<li><code>email</code>: always has two keys:<ol>
+<li><code>include-in-email</code>: if <code>True</code> (without quotes), the job will show up in the email. If <code>False</code>, it will not show up.</li>
+<li><code>status-file-search-key</code>: the search key for the job resfile. For <code>depsi</code>, this is <code>"*resfile.txt"</code>, as this is where the results of the job are stored. If left empty, it is assumed no such status file exists.</li>
+</ol>
+</li>
+<li><code>bash-file</code>: if no bash file is to be run, leave it empty like in the <code>email</code> job. Otherwise, move one tab in, and add five keys:<ol>
+<li><code>bash-file-name</code>: the name of the bash file to be run.</li>
+<li><code>bash-file-base-directory</code>: the name of the base directory in which the job should be run. For <code>depsi</code> this is <code>depsi</code>, which then assumes <code>depsi_directory</code> and <code>depsi_AoI_name</code> exist as parameters in the parameter file.</li>
+<li><code>bash-file-directory-appendix</code>: a folder to add to the base directory name. In case of <code>depsi</code>, this is <code>/psi</code>, since DePSI runs in the <code>psi</code> folder within the base directory of <code>depsi</code>. If it should be empty, leave it to <code>""</code>.</li>
+<li><code>bash-file-directory-is-reusable</code>: if <code>True</code> (without quotes), consecutive runs (when new images come in) on the same AoI will always run in the same directory and build on what was already there. If <code>False</code> (without quotes), each new image will be assigned a unique folder.</li>
+<li><code>bash-file-slurm-cluster</code>: if no SLURM cluster is used in this job, leave it empty (like in <code>depsi</code>). If a SLURM cluster is used (NOTE: Python-only!) (e.g. in <code>crop_to_zarr</code>), move one tab in, and add two keys:<ol>
+<li><code>slurm-cluster-n-workers</code>: The number of workers to be created by the SLURM cluster</li>
+<li><code>slurm-cluster-worker-time</code>: the maximum runtime allowed for each worker. Note: values of more than 5 days are not allowed! The shorter the time, the easier it is to allocate them.</li>
+</ol>
+</li>
+</ol>
+</li>
+<li><code>job-array</code>: like <code>email</code>, always has two keys: <ol>
+<li><code>run-as-array</code>: if <code>True</code> (without quotes), the job will be submitted as an array job to the SLURM cluster. If <code>False</code> (without quotes), the job will be submitted as a regular job.</li>
+<li><code>njobs-in-array-function</code>: The name of the function in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/jobarray_preparation.py">jobarray_preparation.py</a> which determines for this job how many individual jobs are needed to be part of the job array. If <code>run-as-array</code> is <code>False</code> this key is ignored and can be left empty.</li>
+</ol>
+</li>
+<li><code>filters</code>: in case the job should only run if specific conditions are met, these can be specified here. If left empty, it will assume no filters are present and any parameter file can start this job. If a filter (e.g. satellite) is present, use the following syntax:
+        1. one tab in, add <code>&lt;parameter-file-key&gt;: &lt;allowed-value(s)&gt;</code>. <code>&lt;allowed-value(s)&gt;</code> can be either a <code>str</code> or <code>list</code> of <code>str</code>. If the value of the specified key in the parameter file is in the provided allowed values, the job will start. Otherwise, the job will not be scheduled.
+        2. If multiple filters are necessary, add the next filter using the same syntax on a new line. The job will only start if <em>all</em> filters are satisfied.</li>
+</ol>
+</li>
+<li>Add the two letter job ID to <a href="../abbreviations/">abbreviations.md</a></li>
+<li>
+<p>In <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/preparation.py">preparation.py</a>, create the function <code>prepare_&lt;jobname&gt;</code> that takes exactly two arguments: </p>
+<p><code>python
+def prepare_&lt;jobname&gt;(parameter_file: str, do_track: int | list | None = None) -&gt; None:
+    pass</code></p>
+<p>this function does everything necessary to be able to complete the job with a single bash file call (or completely finishes the job if no bash file is necessary). See <a href="#the-preparation-function">The preparation function</a> for an example. In our example, the function would be called <code>prepare_depsi</code>. If files need to be generated for the completion of the job:
+   1. In <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/templates">templates</a>, create a new folder named <code>jobname</code>.
+   2. In this folder, create a template for each file that needs to be generated. Variables that need to be replaced can be indicated with <code>**variable_name**</code>.
+   3. In your preparation function, call <code>write_run_file</code> from <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/io.py">io.py</a> with all the parameters that need to be replaced. Here three flavours exist:
+  1. parameter file parameters. These are read directly from the parameter file, with optional formatting (see the documentation of <code>write_run_file</code> in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/io.py">io.py</a>)
+  2. config parameters. These are read directly from the configuration in e.g. <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/spider-config.yaml">spider-config.yaml</a>
+  3. other parameters. These can be anything, as you provide the value in the argument.</p>
+</li>
+<li>
+<p>If the job is dependent on a plugin, add this plugin in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/plugin-definitions.yaml">config/plugin-definitions.yaml</a>. If the plugin is a GitHub or bitbucket repository, add it to the <code>github</code> group with the <code>repo</code> variable (the git clone link), and a <code>branch</code> or <code>tag</code> variable (depending on whether you want to clone off of a branch or tag). If the plugin is a tarball, add it to <code>tarball</code> group.</p>
+</li>
+<li>If the job is dependent on a Python plugin that requires packages not yet provided in the CAROLINE virtual environment, update the <code>plugins</code> dependency list on line 50 of <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/pyproject.toml">pyproject.toml</a> with a comment on which plugin it is necessary for.</li>
+<li>If the job is intended to be run as a <a href="https://slurm.schedmd.com/job_array.html">job array</a>: in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/jobarray_preparation.py">jobarray_preparation.py</a>, create the function <code>njobs_&lt;jobname&gt;</code> that determines the number of jobs necessary, and takes exactly one argument:</li>
+</ol>
+<p><code>python
+    def njobs_&lt;jobname&gt;(parameter_file: str) -&gt; int:
+       pass</code>
+   This function determines how many subjobs in the array are necessary without actually running the job. It returns the number of subjobs in the array as an integer to the scheduler.
+8. If scripts are needed for the completion of the job that are not provided in the plugin, add them in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/scripts">scripts</a> 
+9. If user settings are necessary for the completion of the job, add a new default parameter file in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files">config/parameter-files</a>, and add all necessary parameters here.
+10. If in step 2 you introduced new values for <code>parameter-file-step-key</code> and <code>bash-file-base-directory</code>: 
+   1. <code>general:steps:do_&lt;parameter-file-step-key&gt;</code>, a 0/1 boolean switch located in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-machine-fields-param-file.yaml">config/parameter-files/default-machine-fields-param-file.yaml</a> Set the default to 0 , the scheduler will turn it on where necessary
+   2. <code>&lt;bash-file-base-directory&gt;:general:AoI-name</code>, the name of the AoI in that job (note that the <code>:</code> is a separator), default can be set to <code>"**AoI_name**"</code>, this will be replaced by the scheduler with the name of the parameter file.
+   3. <code>&lt;bash-file-base-directory&gt;:general:directory</code>, the directory in which the job should run
+11. In the <a href="https://github.com/TUDelftGeodesy/caroline-parameter-files">parameter file repository</a>, add the new job to all workflows where you want it to be active (following the GitHub management)
+12. Update the version on line 7 of <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/pyproject.toml">pyproject.toml</a> from <code>X.Y.Z</code> to <code>X.Y+1.0</code> (e.g. <code>2.0.12</code> to <code>2.1.0</code>)
+13. Update the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/CHANGELOG.md">Changelog</a>. This is slightly tricky, so here's a step-by-step guide:
+    1. Currently, the relevant part of the changelog looks like this:
+    ```text
+    ## <a href="https://github.com/TUDelftGeodesy/caroline/tree/main">v4.0.1</a> (28-Sep-2026, <a href="https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main">diff</a>)</p>
+<pre><code>### Fixed
+...
+```
+2. Here:
+   1. `[v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main)` is a direct link to the **current** version `v4.0.1` (currently on the hash `main`)
+   2. `[diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main)` intends to show the difference between this version (`v4.0.1`, hash `main`) with the previous version (`v4.0.0`, hash `c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2`)
+   3. `28-Sep-2026` is the date that this commit was merged into the main branch
+3. For the sake of the example, let us say in step 5 we determined the next version is `v4.1.0`. We want to achieve the following format for our changelog edit:
+```text
+## [v4.1.0](https://github.com/TUDelftGeodesy/caroline/tree/main) (&lt;DD-mmm-YYYY&gt;, [diff](https://github.com/TUDelftGeodesy/caroline/compare/&lt;HASHv4.0.1&gt;...main))
+
+### Added
+...
+
+### Changed
+...
+
+### Fixed
+...
+
+### Removed
+...
+
+## [v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/&lt;HASHv4.0.1&gt;) (28-Sep-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...&lt;HASHv4.0.1&gt;))
+
+### Fixed
+...
+```
+4. Here:
+   1. All our changes in this version with respect to the previous version are categorized in the correct category: added, changed, fixed, or removed.
+   2. Empty categories can be removed.
+   3. We need to fill in the date that we merge this into the main branch in the spot labeled `&lt;DD-mmm-YYYY&gt;`, in the format `08-Sep-2026`
+   4. In the ***three*** spots labeled `&lt;HASHv4.0.1&gt;`, we need to put the hash of `v4.0.1`. Note that we could not previously get this, as this hash is only set when the changes are merged into the main branch. To get the hash of the previous version:
+      1. Go to https://github.com/TUDelftGeodesy/caroline/commits/main/
+      2. On the most recent commit, click the `copy` button next to the shortened 7-character hash. This will copy the 40-character hash of `v4.0.1` to the clipboard
+      3. Paste this hash in the ***three*** labeled spots (the direct link to `v4.0.1`, the difference between `v4.0.1` and `v4.0.0`, and the difference between `v4.1.0` and `v4.0.1`)
+</code></pre>
+<ol>
+<li>Update the documentation (at the very least <a href="../architecture/">architecture.md</a> and the <a href="../glossary/">glossary</a>, likely more)</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

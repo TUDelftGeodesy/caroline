@@ -1,0 +1,2084 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the CAROLINE InSAR processing system">
+      
+      
+      
+        <link rel="canonical" href="https://tudelftgeodesy.github.io/caroline/parameter-file/">
+      
+      
+        <link rel="prev" href="../overview/">
+      
+      
+        <link rel="next" href="../deprecated/airflow/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>The CAROLINE parameter file - CAROLINE</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-caroline-parameter-file" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CAROLINE" class="md-header__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CAROLINE
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The CAROLINE parameter file
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CAROLINE" class="md-nav__button md-logo" aria-label="CAROLINE" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CAROLINE
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TUDelftGeodesy/caroline" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abbreviations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abbreviations in the squeue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CAROLINE parameter file
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CAROLINE parameter file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduceslcmatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_slc_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduceslcpython-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_slc_python parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dorisv4-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        doris_v4 parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsi-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DePSI parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depsi-settings-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI settings: general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ps-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PS selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sidelobe-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sidelobe detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-formation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network formation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atmospheric-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atmospheric estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#densification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Densification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spatiotemporal-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spatiotemporal consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#viewing-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing geometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsimatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsipost-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI_post parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dorisv5-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doris_v5 parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generatestm-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_stm parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mergetostackmatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_to_stack_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mergetostackpython-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_to_stack_python parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deprecated
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deprecated
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/airflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Airflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/custom-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/dags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/download-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAROLINE System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/processing-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deprecated/template-interferogram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template Interferogram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduceslcmatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_slc_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reduceslcpython-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_slc_python parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dorisv4-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        doris_v4 parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsi-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DePSI parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depsi-settings-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI settings: general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ps-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PS selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sidelobe-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sidelobe detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-formation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network formation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atmospheric-estimation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atmospheric estimation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#densification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Densification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spatiotemporal-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spatiotemporal consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#viewing-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing geometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsimatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depsipost-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DePSI_post parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dorisv5-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doris_v5 parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generatestm-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_stm parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mergetostackmatlab-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_to_stack_matlab parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mergetostackpython-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_to_stack_python parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-caroline-parameter-file">The CAROLINE parameter file<a class="headerlink" href="#the-caroline-parameter-file" title="Permanent link">&para;</a></h1>
+<p>In the following section, the symbol <code>:</code> is used as a separator for YAML layers. For example, the key <code>general:project:owner:name</code> in the YAML looks like</p>
+<pre><code class="language-yaml">general:
+  project:
+    owner:
+      name: &quot;value&quot;
+</code></pre>
+<p>Required fields for any AoI are marked with a bold <strong>R</strong></p>
+<h2 id="general-parameters">General parameters<a class="headerlink" href="#general-parameters" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>general:active</code></li>
+<li>Function: indicate whether an AoI should be processed. <code>1</code> will include the AoI in the live Caroline run, <code>0</code> will exclude it.</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><strong>R</strong> <code>general:project:owner:name</code></li>
+<li>Function: indicate the owner (i.e., the one responsible for this AoI)</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:owner:email</code></li>
+<li>Function: indicate the email of the project owner</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:engineer:name</code></li>
+<li>Function: indicate the engineer (i.e., the one responsible for the settings for this AoI)</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:engineer:email</code></li>
+<li>Function: indicate the email of the project engineer</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:objective</code></li>
+<li>Function: indicate the objective that is achieved by processing this AoI</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:notes</code></li>
+<li>Function: indicate any noteworthy settings that are not immediately obvious from <code>project_objective</code> but are relevant for interpretation.</li>
+<li>Possible values: any <code>string</code></li>
+<li><strong>R</strong> <code>general:project:three-letter-id</code></li>
+<li>Function: provide an identification means in the <a href="../glossary/#hpc-functionality">squeue</a> for this AoI when it is processing</li>
+<li>Possible values: any <code>string</code> of exactly three uppercase alphanumeric characters</li>
+<li><code>general:input-data:sensor</code></li>
+<li>Function: specify the satellite sensor that should be used, default <code>'S1'</code></li>
+<li>Possible values: <code>'S1'</code>, <code>'TSX'</code>, <code>'ERS'</code>, <code>'ENV'</code>, <code>'TDX'</code>, <code>'PAZ'</code>, <code>'RSAT2'</code>, <code>'Cosmo'</code>, <code>'ALOS2'</code></li>
+<li><code>general:input-data:polarisation</code></li>
+<li>Function: specify the polarisations that should be processed</li>
+<li>Possible values: <code>list</code> containing a set of the values <code>'VVVH'</code> (only Sentinel-1), <code>'HH'</code>, <code>'HV'</code>, <code>'VH'</code>, <code>'VV'</code> (non-Sentinel-1). Example <code>['VVVH']</code> or <code>['HH', 'VV']</code>.</li>
+<li><code>general:input-data:product-type</code></li>
+<li>Function: specify the product that should be downloaded in case the job <code>s1_download</code> is requested. </li>
+<li>Possible values: Default is <code>"SLC"</code> since this is what further steps work with, other options can be passed as string. All options are documented by ASF <a href="https://github.com/asfadmin/Discovery-asf_search/blob/master/asf_search/constants/PRODUCT_TYPE.py">here</a>.</li>
+<li><strong>R</strong> <code>general:workflow:dependency:aoi-name</code></li>
+<li>Function: allow cross-AoI dependencies (e.g., one coregistration for multiple AoIs)</li>
+<li>Possible values: empty, or any other AoI where the parameter file <code>param-file-&lt;AoI&gt;.yaml</code> exists in <a href="https://github.com/TUDelftGeodesy/caroline-parameter-files/tree/main/parameter-files">the parameter file repository</a>, formatted as <code>'&lt;AoI&gt;'</code>, optionally with the <code>-</code> character replaced by <code>_</code></li>
+<li><strong>R</strong> <code>general:workflow:dependency:input-step</code></li>
+<li>Function: allow cross-AoI dependencies (e.g., one coregistration for multiple AoIs). This is the step that will be used as input, not necessarily the last step in that AoI</li>
+<li>Possible values: any <a href="../glossary/#jobs">job name</a></li>
+<li><strong>R</strong> <code>general:workflow:output-steps</code></li>
+<li>Function: specify the desired output jobs</li>
+<li>Possible values: list of any <a href="../glossary/#jobs">job names</a></li>
+<li><code>general:workflow:filters:coregistration-mode</code></li>
+<li>Function: switch to select either the coregistration <a href="../glossary/#jobs">jobs</a> (<code>snap_prepartation</code>, <code>snap_run</code>, <code>snap_permissions</code>) or (<code>doris</code>, <code>doris_cleanup</code> | <code>deinsar</code>)</li>
+<li>Possible values: <code>'snap'</code> or <code>'doris'</code> (default)</li>
+<li><code>general:workflow:filters:depsi_post-output</code></li>
+<li>Function: switch to select either the <a href="../glossary/#jobs">job</a> <code>portal_upload</code> or <code>tarball</code> after running <code>depsi_post</code></li>
+<li>Possible values: <code>'csv'</code> (for <code>portal_upload</code>), <code>'tarball'</code> (for <code>tarball</code>)</li>
+<li><code>general:portal:skygeo-customer</code>:</li>
+<li>Function: select the <code>customer</code> in the URL of the SkyGeo portal. The portal link is https://caroline.portal-tud.skygeo.com/portal/<skygeo_customer>/<skygeo_viewer>/viewers/basic/ . Switching away from the default <code>caroline</code> allows sharing specific datasets with customers.</li>
+<li>Possible values: any <code>string</code> containing only alphanumeric lowercase characters, default <code>'caroline'</code></li>
+<li><code>general:portal:skygeo-viewer</code>:</li>
+<li>Function: select the <code>viewer</code> in the URL of the SkyGeo portal. The portal link is https://caroline.portal-tud.skygeo.com/portal/<skygeo_customer>/<skygeo_viewer>/viewers/basic/ .</li>
+<li>Possible values: any <code>string</code> containing only alphanumeric lowercase characters</li>
+<li><code>general:shape-file:aoi-name</code> (machine field)</li>
+<li>Function: specify the AoI name for the shapefile, typically the same as the AoI name. The shapefile will be saved as <code>&lt;shapefile_name&gt;_shape.shp</code></li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>general:shape-file:directory</code> (machine field)</li>
+<li>Function: specify the base directory where the shapefile should be stored. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Software/roi/&lt;first step that will be run out of stacks / crops / depsi&gt;/&lt;country_code&gt;_&lt;region_of_interest&gt;'</code>, where <code>stacks</code> indicates <code>coregistration</code> and <code>crops</code> indicates <code>reduce_slc_matlab</code>.</li>
+<li><strong>R</strong> <code>general:shape-file:shape-file-link</code></li>
+<li>Function: provide a link to a predetermined shapefile. If this field is provided, the <code>rectangular-shape-file</code> keys are ignored</li>
+<li>Possible values: <code>''</code> for rectangular AoI generation, or <code>string</code> with any valid path to a shapefile on Spider, including the name of the shapefile itself ending in <code>.shp</code>. It is assumed the corresponding <code>.dbf</code>, <code>.prj</code> and <code>.shx</code> also exist with the same name (except the format) in the same directory.</li>
+<li><strong>R</strong> <code>general:shape-file:rectangular-shape-file:center-AoI</code></li>
+<li>Function: provide the center coordinate in latitude/longitude for rectangular shapefile generation. Ignored and not required if a shapefile is provided in <code>general:shape-file:shape-file-link</code>.</li>
+<li>Possible values: <code>list</code> of two numbers, the first the latitude, the second the longitude. E.g. <code>[52.371436, 4.897088]</code> for central Amsterdam.</li>
+<li><strong>R</strong> <code>general:shape-file:rectangular-shape-file:AoI-width</code></li>
+<li>Function: specify the east-west AoI size in kilometers for rectangular shapefile generation. Ignored and not required if a shapefile is provided in <code>general:shape-file:shape-file-link</code>.</li>
+<li>Possible values: any positive number, below <code>50</code> is recommended for processing time reasons.</li>
+<li><strong>R</strong> <code>eneral:shape-file:rectangular-shape-file:AoI-length</code></li>
+<li>Function: specify the north-south AoI size in kilometers for rectangular shapefile generation. Ignored and not required if a shapefile is provided in <code>general:shape-file:shape-file-link</code>.</li>
+<li>Possible values: any positive number, below <code>50</code> is recommended for processing time reasons.</li>
+<li><code>general:tracks:track</code> (machine field)</li>
+<li>Function: this parameter exists for the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/scheduler.py">scheduler</a>. Any value will be overwritten, so keep it empty.</li>
+<li>Possible values: <code>[]</code> (anything else is overwritten)</li>
+<li><code>general:tracks:asc_dsc</code> (machine field)</li>
+<li>Function: this parameter exists for the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/caroline/scheduler.py">scheduler</a>. Any value will be overwritten, so keep it empty.</li>
+<li>Possible values: <code>[]</code> (anything else is overwritten)</li>
+<li><code>general:tracks:include-tracks</code></li>
+<li>Function: Add any tracks not automatically detected by querying the ASF servers for Sentinel-1 track overlap in the last month. For non-Sentinel-1, add all tracks here.</li>
+<li>Possible values: <code>[]</code>, or list of tracks formatted as <code>['s1_dsc_t037']</code></li>
+<li><code>general:tracks:exclude-tracks</code></li>
+<li>Function: Remove any tracks automatically detected by querying the ASF servers for Sentinel-1 track overlap in the last month, but one is not interested in.</li>
+<li>Possible values: <code>[]</code>, or list of tracks formatted as <code>['s1_dsc_t037']</code></li>
+<li><code>general:timeframe:start</code></li>
+<li>Function: specify the beginning of the processing interval. This date does not have to be present in the imaging stack, but will be included if it is present.</li>
+<li>Possible values: <code>'YYYY-MM-DD'</code></li>
+<li><code>general:timeframe:end</code></li>
+<li>Function: specify the end of the processing interval. This date does not have to be present in the imaging stack, but will be included if it is present. </li>
+<li>Possible values: <code>'YYYY-MM-DD'</code>, set to <code>'9999-12-31'</code> for live processing.</li>
+<li><code>general:timeframe:mother</code></li>
+<li>Function: specify the mother (previously master) of the coregistered image stack. This date does not have to be present in the imaging stack, Caroline will use the first image on or after this date as mother.</li>
+<li>Possible values: <code>'YYYY-MM-DD'</code></li>
+<li><strong>R</strong> <code>general:email:recipients</code></li>
+<li>Function: specify the email addresses of everyone that should be notified of a finished run of this AoI</li>
+<li>Possible values: <code>'&lt;email_1&gt;(,&lt;email_2&gt;)*'</code>, comma-separated emails without spaces. Set to <code>''</code> for no email.</li>
+<li><code>general:dem:file</code></li>
+<li>Function: specify the absolute path to the DEM file in <code>.raw</code> format. This DEM should cover the entire coregistration area (note: this is burstwise for Sentinel-1, so a lot larger than your AoI). Defaults to the Netherlands DEM</li>
+<li>Possible values: <code>string</code> with absolute path to the DEM file, including the DEM filename in <code>.raw</code> format</li>
+<li><code>general:dem:format</code></li>
+<li>Function: specify the format in which the DEM file is saved.</li>
+<li>Possible values: <code>string</code> with the format, generally <code>'r4'</code> (real-4)</li>
+<li><code>general:dem:size</code></li>
+<li>Function: specify the number of rows and columns in the DEM</li>
+<li>Possible values: <code>list</code> with two integers: as first element the number of columns (north-south), as second element the number of rows (east-west)</li>
+<li><code>general:dem:delta</code></li>
+<li>Function: specify the pixel size of the DEM in degrees</li>
+<li>Possible values: <code>list</code> of two floats: <code>[delta_latitude, delta_longitude]</code></li>
+<li><code>general:dem:upperleft</code></li>
+<li>Function: specify the latitude and longitude of the upperleft corner of the DEM.</li>
+<li>Possible values: <code>list</code> of two floats: <code>[latitude, longitude]</code></li>
+<li><code>general:dem:nodata</code></li>
+<li>Function: specify the filler value that should be interpreted as 'No data'</li>
+<li>Possible values: Any number, generally -32768</li>
+<li><code>general:steps:*</code> (machine field)</li>
+<li>Function: specify which jobs should run, linked to the step keys in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/job-definitions.yaml">job-definitions.yaml</a></li>
+</ul>
+<h2 id="reduceslcmatlab-parameters">reduce_slc_matlab parameters<a class="headerlink" href="#reduceslcmatlab-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>reduce_slc_matlab</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-reduce_slc_matlab.yaml">the default reduce_slc_matlab config file</a>.</p>
+<ul>
+<li><code>reduce_slc_matlab:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>reduce_slc_matlab</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>reduce_slc_matlab:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>reduce_slc_matlab</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/crops'</code></li>
+<li><code>reduce_slc_matlab:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>reduce_slc_matlab</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (30 day time limit)</li>
+</ul>
+<h2 id="reduceslcpython-parameters">reduce_slc_python parameters<a class="headerlink" href="#reduceslcpython-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>reduce_slc_python</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-reduce_slc_python.yaml">the default reduce_slc_python config file</a>.</p>
+<ul>
+<li><code>reduce_slc_python:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>reduce_slc_python</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>reduce_slc_python:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>reduce_slc_python</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stacks_zarr'</code></li>
+<li><code>reduce_slc_python:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>reduce_slc_python</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (30 day time limit)</li>
+<li><code>reduce_slc_python:general:depsi-code-directory</code></li>
+<li>Function: specify where the depsi code is, containing the functionality for <code>reduce_slc_python</code></li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi</code></li>
+</ul>
+<h2 id="dorisv4-parameters">doris_v4 parameters<a class="headerlink" href="#dorisv4-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>doris_v4</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-doris_v4.yaml">the default doris_v4 config file</a>.</p>
+<ul>
+<li><code>doris_v4:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>doris_v4</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>doris_v4:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>doris_v4</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stacks'</code></li>
+<li><code>doris_v4:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>doris_v4</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>doris_v4:general:deinsar-code-directory</code></li>
+<li>Function: specify the absolute path to the DeINSAR code</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>DeInSAR</code></li>
+<li><code>doris_v4:general:doris-v4-code-directory</code></li>
+<li>Function: specify the absolute path to the Doris v4 code</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>doris_v4</code></li>
+<li><code>doris_v4:input:data-directories</code></li>
+<li>Function: specify the data directories where the original images are stored (as the non-Sentinel-1 data archive is not sorted in a machine-readable way)</li>
+<li>Possible values: e.g. <code>{'tsx_asc_t116': '/project/caroline/Data/radar_data/eurasia/netherlands/tsx/nl_amsterdam_tsx_asc_t116_T171816_171824_007_hh/data_backup'}</code>, as keys the tracks, as arguments the full path to the data directory, each key on a new line one tab in.</li>
+<li><code>doris_v4:doris_v4-settings:do-orbit</code></li>
+<li>Function: specify whether the step <code>orbit</code> should be run (note: only for ENV, ERS and RSAT2)</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-crop</code></li>
+<li>Function: specify whether the step <code>crop</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-tsx-deramp</code></li>
+<li>Function: specify whether the step <code>tsx-deramp</code> should be run (note: only for TSX)</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-simamp</code></li>
+<li>Function: specify whether the step <code>simamp</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-mtiming</code></li>
+<li>Function: specify whether the step <code>mtiming</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-ovs</code></li>
+<li>Function: specify whether the step <code>ovs</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-choose-master</code></li>
+<li>Function: specify whether the step <code>choose-master</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-coarseorb</code></li>
+<li>Function: specify whether the step <code>coarseorb</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-coarsecorr</code></li>
+<li>Function: specify whether the step <code>coarsecorr</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:finecoreg:do-finecoreg</code></li>
+<li>Function: specify whether the step <code>finecoreg</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:finecoreg:finecoreg-mode</code></li>
+<li>Function: specify which version of <code>finecoreg</code> should be run</li>
+<li>Possible values: <code>'simple'</code>, <code>'normal'</code></li>
+<li><code>doris_v4:doris_v4-settings:do-reltiming</code></li>
+<li>Function: specify whether the step <code>reltiming</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-dembased</code></li>
+<li>Function: specify whether the step <code>dembased</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-coregpm</code></li>
+<li>Function: specify whether the step <code>coregpm</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-resample</code></li>
+<li>Function: specify whether the step <code>resample</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-tsx-reramp</code></li>
+<li>Function: specify whether the step <code>tsx-reramp</code> should be run (note: only for TSX)</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-comprefpha</code></li>
+<li>Function: specify whether the step <code>comprefpha</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-comprefdem</code></li>
+<li>Function: specify whether the step <code>comprefdem</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-interferogram</code></li>
+<li>Function: specify whether the step <code>interferogram</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-subtrrefpha</code></li>
+<li>Function: specify whether the step <code>subtrrefpha</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-subtrrefdem</code></li>
+<li>Function: specify whether the step <code>subtrrefdem</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-coherence</code></li>
+<li>Function: specify whether the step <code>coherence</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v4:doris_v4-settings:do-geocoding</code></li>
+<li>Function: specify whether the step <code>geocoding</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+</ul>
+<h2 id="depsi-parameters">DePSI parameters<a class="headerlink" href="#depsi-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>depsi</code> (the <strong>Python</strong> implementation of DePSI, not <code>depsi_matlab</code>). The values below correspond to the default DePSI configuration. YAML layers are separated by <code>:</code> in the parameter names.</p>
+<h3 id="general-parameters_1">General parameters<a class="headerlink" href="#general-parameters_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:general:AoI-name</code></li>
+<li>Function: specify the AoI name used for the DePSI processing directory.</li>
+<li>Possible values: any AoI name as a <code>string</code>, typically matching the name used elsewhere in CAROLINE.</li>
+<li><code>depsi:general:directory</code></li>
+<li>Function: specify the base directory for DePSI processing.</li>
+<li>Possible values: an absolute directory path as a <code>string</code>; default <code>'/project/caroline/Share/projects/**AoI_name**/depsi'</code> (with the AoI placeholder replaced).</li>
+<li><code>depsi:general:partition</code></li>
+<li>Function: specify the SLURM partition on which the <code>depsi</code> job runs.</li>
+<li>Possible values: a valid partition name as a <code>string</code>; default <code>'normal'</code>.</li>
+</ul>
+<h3 id="depsi-settings-general">DePSI settings: general<a class="headerlink" href="#depsi-settings-general" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:general:models</code></li>
+<li>Function: specify the deformation and elevation model components to estimate.</li>
+<li>Possible values: a <code>list</code> of supported model names; default <code>['offset', 'velocity', 'height']</code>.</li>
+<li><code>depsi:depsi-settings:general:euclidean-reference-frame-epsg-number</code></li>
+<li>Function: specify the EPSG code of the projected coordinate reference system used for Euclidean coordinates. Its units must be meters.</li>
+<li>Possible values: an <code>integer</code> EPSG code for a suitable meter-based projected CRS; default <code>28992</code> (Dutch RD). See <a href="https://epsg.io/">epsg.io</a> for other regions.</li>
+<li><code>depsi:depsi-settings:general:ref-cn</code></li>
+<li>Function: specify how the DePSI reference point is selected, either for all tracks or separately for individual tracks.</li>
+<li>Possible values: a mapping containing <code>all</code> and optionally track-specific keys (e.g., <code>s1_asc_t088</code>). Each value can be:<ul>
+<li><code>'independent'</code>: choose a reference point independently for each run, from the nodes of the arc with the lowest amplitude dispersion.</li>
+<li><code>'constant'</code>: reuse the reference point across consecutive runs of the same track. If no previous run exists, select the first reference point using <code>'independent'</code> mode.</li>
+<li><code>[azimuth, range, mode]</code>: force the reference point to the specified radar pixel coordinates. In <code>'relative'</code> mode, coordinates are interpreted relative to the first line/pixel of the crop (corner <code>(1, 1)</code>), in <code>'absolute'</code> mode they are interpreted in the burst radar coordinate frame that the zarr is in. DePSI raises an error if that point is not selected as a persistent scatterer.</li>
+</ul>
+</li>
+<li>Example: <code>{'all': 'constant', 's1_dsc_t110': [100, 300, 'relative']}</code>. Track-specific settings override <code>all</code>; default <code>{'all': 'constant'}</code>.</li>
+</ul>
+<h3 id="ps-selection">PS selection<a class="headerlink" href="#ps-selection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:ps-selection:method</code></li>
+<li>Function: select the metric used for persistent scatterer (PS) selection.</li>
+<li>Possible values: <code>'nad'</code>, <code>'nmad'</code>; default <code>'nad'</code>.</li>
+<li><code>depsi:depsi-settings:ps-selection:threshold</code></li>
+<li>Function: set the threshold for the selected PS-selection metric.</li>
+<li>Possible values: a numeric value; default <code>0.5</code>.</li>
+<li><code>depsi:depsi-settings:ps-selection:chunk-size</code></li>
+<li>Function: specify the chunk size used during PS selection.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>5000</code>.</li>
+<li><code>depsi:depsi-settings:ps-selection:mode</code></li>
+<li>Function: choose between initialization and full PS selection.</li>
+<li>Possible values: <code>'initialization'</code>, <code>'full'</code>; default <code>'full'</code>.</li>
+<li><code>depsi:depsi-settings:ps-selection:init-settings:start-date</code></li>
+<li>Function: specify the start date for initialization-mode PS selection. Ignored when <code>mode</code> is <code>'full'</code>.</li>
+<li>Possible values: a date <code>string</code> in <code>'YYYY-MM-DD'</code> format; default <code>'2013-03-01'</code>.</li>
+<li><code>depsi:depsi-settings:ps-selection:init-settings:init-length</code></li>
+<li>Function: specify the length of the initialization period in number of acquisitions. Ignored when <code>mode</code> is <code>'full'</code>.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>50</code>.</li>
+</ul>
+<h3 id="sidelobe-detection">Sidelobe detection<a class="headerlink" href="#sidelobe-detection" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:sidelobe-detection:do-sidelobe-detection</code></li>
+<li>Function: enable or disable sidelobe detection.</li>
+<li>Possible values: <code>True</code>, <code>False</code>; default <code>False</code>.</li>
+<li><code>depsi:depsi-settings:sidelobe-detection:maximum-pixel-distance</code></li>
+<li>Function: specify the maximum pixel separation considered in sidelobe detection.</li>
+<li>Possible values: a nonnegative number; default <code>2</code>.</li>
+<li><code>depsi:depsi-settings:sidelobe-detection:minimum-correlation</code></li>
+<li>Function: specify the minimum correlation required to flag a potential sidelobe.</li>
+<li>Possible values: a number between <code>0</code> and <code>1</code>; default <code>0.9</code>.</li>
+</ul>
+<h3 id="network-formation">Network formation<a class="headerlink" href="#network-formation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:network-formation:coordinate-reference-system:type</code></li>
+<li>Function: specify the coordinate system used for network formation.</li>
+<li>Possible values: <code>'radar'</code> (the configured default); other supported types depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:network-formation:coordinate-reference-system:x-label</code></li>
+<li>Function: specify the name of the first coordinate dimension.</li>
+<li>Possible values: a coordinate-label <code>string</code>; default <code>'azimuth'</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:coordinate-reference-system:y-label</code></li>
+<li>Function: specify the name of the second coordinate dimension.</li>
+<li>Possible values: a coordinate-label <code>string</code>; default <code>'range'</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:network-settings:method</code></li>
+<li>Function: specify the network formation method.</li>
+<li>Possible values: <code>'redundant'</code> (the configured default); other methods, if supported, depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:network-formation:network-settings:minimum-links</code></li>
+<li>Function: specify the minimum number of links used when forming the redundant network.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>16</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:network-settings:partition-number</code></li>
+<li>Function: specify the number of network partitions.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>8</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:network-settings:dphase-method</code></li>
+<li>Function: specify how differential phase is computed between network points.</li>
+<li>Possible values: <code>'subtract'</code> (the configured default); other supported methods depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:network-formation:arc-settings:minimum-length</code></li>
+<li>Function: specify the minimum allowed arc length.</li>
+<li>Possible values: a nonnegative number in meters; default <code>100</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:arc-settings:maximum-length</code></li>
+<li>Function: specify the maximum allowed arc length.</li>
+<li>Possible values: a positive number in degrees of latitude/longitude; default <code>0.045</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:arc-settings:quality-threshold</code></li>
+<li>Function: specify the arc quality threshold based on ensemble coherence.</li>
+<li>Possible values: a number between <code>0</code> and <code>1</code>; default <code>0.5</code>.</li>
+<li><code>depsi:depsi-settings:network-formation:periodogram-settings:minimum-iterations</code></li>
+<li>Function: specify the minimum number of iterations for periodogram estimation.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>10</code>.</li>
+</ul>
+<h3 id="atmospheric-estimation">Atmospheric estimation<a class="headerlink" href="#atmospheric-estimation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:atmosphere:unmodeled-displacement:filter-length</code></li>
+<li>Function: specify the filter length for unmodeled displacement.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>1</code> year.</li>
+<li><code>depsi:depsi-settings:atmosphere:unmodeled-displacement:sampling-rate</code></li>
+<li>Function: specify the sampling rate used for filtering unmodeled displacement.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>1000</code>.</li>
+<li><code>depsi:depsi-settings:atmosphere:unmodeled-displacement:filter-type</code></li>
+<li>Function: specify the filter applied to unmodeled displacement.</li>
+<li>Possible values: <code>'gaussian'</code> (the configured default); other supported filters depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:atmosphere:kriging:n-nearest-neighbours</code></li>
+<li>Function: specify the number of nearest neighbours used in kriging, or leave the neighbour count unspecified.</li>
+<li>Possible values: a positive integer or the string <code>'None'</code>; default <code>'None'</code>.</li>
+<li><code>depsi:depsi-settings:atmosphere:kriging:backend</code></li>
+<li>Function: specify the kriging computation backend.</li>
+<li>Possible values: <code>'vectorized'</code> (the configured default); other supported backends depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:atmosphere:empirical-variogram:method</code></li>
+<li>Function: select the empirical variogram estimation method.</li>
+<li>Possible values: <code>'standard'</code> (the configured default); other supported methods depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:atmosphere:empirical-variogram:number-of-lags</code></li>
+<li>Function: specify the number of lag bins used to estimate the empirical variogram.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>50</code>.</li>
+<li><code>depsi:depsi-settings:atmosphere:empirical-variogram:cutoff-distance</code></li>
+<li>Function: specify the maximum separation distance included in empirical variogram estimation.</li>
+<li>Possible values: a positive number; default <code>10000</code> meters.</li>
+<li><code>depsi:depsi-settings:atmosphere:variogram:model</code></li>
+<li>Function: specify the theoretical variogram model used in atmospheric estimation.</li>
+<li>Possible values: <code>'gaussian'</code> (the configured default); other supported models depend on the DePSI implementation.</li>
+<li><code>depsi:depsi-settings:atmosphere:variogram:drift-terms</code></li>
+<li>Function: specify the drift terms included in the spatial model.</li>
+<li>Possible values: <code>'regional_linear'</code> (the configured default); other supported terms depend on the DePSI implementation.</li>
+</ul>
+<h3 id="densification">Densification<a class="headerlink" href="#densification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:densification:number-of-connections</code></li>
+<li>Function: specify the number of connections used when incorporating additional points into the network.</li>
+<li>Possible values: a positive <code>integer</code>; default <code>1</code>. Currently maximum <code>1</code> (DePSI v0.2.0)</li>
+</ul>
+<h3 id="spatiotemporal-consistency">Spatiotemporal consistency<a class="headerlink" href="#spatiotemporal-consistency" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:spatiotemporal-consistency:minimum-distance</code></li>
+<li>Function: specify the minimum spatial distance for selecting neighbouring points in the spatiotemporal consistency assessment.</li>
+<li>Possible values: a nonnegative number in meters; default <code>30</code>.</li>
+<li><code>depsi:depsi-settings:spatiotemporal-consistency:maximum-distance</code></li>
+<li>Function: specify the maximum spatial distance for selecting neighbouring points in the spatiotemporal consistency assessment.</li>
+<li>Possible values: a positive number in meters; default <code>100</code>.</li>
+</ul>
+<h3 id="viewing-geometry">Viewing geometry<a class="headerlink" href="#viewing-geometry" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:viewing-geometry:orbit:mode</code></li>
+<li>Function: specify the acquisition mode used for orbit-based viewing geometry calculations.</li>
+<li>Possible values: <code>'IWS'</code> (the configured default)</li>
+<li><code>depsi:depsi-settings:viewing-geometry:orbit:resolution</code></li>
+<li>Function: specify the resolution used in the orbit-based viewing geometry calculation.</li>
+<li>Possible values: a positive number; default <code>0.01</code>.</li>
+<li><code>depsi:depsi-settings:viewing-geometry:orbit:filename</code></li>
+<li>Function: specify the orbit configuration file.</li>
+<li>Possible values: a path <code>string</code>; default <code>'config/drama/S1_XTI.cfg'</code>.</li>
+</ul>
+<h3 id="filtering">Filtering<a class="headerlink" href="#filtering" title="Permanent link">&para;</a></h3>
+<p>Filters are numbered consecutively (<code>filter-1</code>, <code>filter-2</code>, etc.). Each filter specifies a layer and a minimum and maximum accepted value. The default filter is an example intended not to exclude points under normal circumstances.</p>
+<ul>
+<li><code>depsi:depsi-settings:filtering:filter-N-layer-name</code></li>
+<li>Function: specify the output layer to which filter <code>N</code> is applied.</li>
+<li>Possible values: a valid output-layer name as a <code>string</code>; default for <code>filter-1</code> is <code>'h'</code>.</li>
+<li><code>depsi:depsi-settings:filtering:filter-N-minimum-value</code></li>
+<li>Function: specify the lower accepted value of the selected layer.</li>
+<li>Possible values: a numeric value; default for <code>filter-1</code> is <code>-2000</code>.</li>
+<li><code>depsi:depsi-settings:filtering:filter-N-maximum-value</code></li>
+<li>Function: specify the upper accepted value of the selected layer.</li>
+<li>Possible values: a numeric value greater than or equal to the minimum; default for <code>filter-1</code> is <code>15000</code>.</li>
+</ul>
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>depsi:depsi-settings:output:csv:produce-csv</code></li>
+<li>Function: enable or disable standard CSV output.</li>
+<li>Possible values: <code>0</code>, <code>1</code>; default <code>0</code>.</li>
+<li><code>depsi:depsi-settings:output:csv:timeseries-projection</code></li>
+<li>Function: specify the projection of displacement time series in standard CSV output.</li>
+<li>Possible values: <code>'los'</code> (line of sight; configured default); <code>'vertical'</code></li>
+<li><code>depsi:depsi-settings:output:csv-web-portal:produce-csv-web-portal</code></li>
+<li>Function: enable or disable CSV output formatted for the web portal.</li>
+<li>Possible values: <code>0</code>, <code>1</code>; default <code>1</code>.</li>
+<li><code>depsi:depsi-settings:output:csv-web-portal:timeseries-projection</code></li>
+<li>Function: specify the projection of displacement time series in web-portal CSV output.</li>
+<li>Possible values: <code>'los'</code> (line of sight; configured default); <code>'vertical'</code></li>
+<li><code>depsi:depsi-settings:output:shapefile:produce-shapefile</code></li>
+<li>Function: enable or disable shapefile output.</li>
+<li>Possible values: <code>0</code>, <code>1</code>; default <code>0</code>.</li>
+<li><code>depsi:depsi-settings:output:shapefile:projection</code></li>
+<li>Function: specify the coordinate projection used for shapefile output.</li>
+<li>Possible values: <code>'RD'</code> (Dutch national grid; configured default); <code>'WGS84'</code></li>
+<li><code>depsi:depsi-settings:output:convex-hull:produce-convex-hull</code></li>
+<li>Function: enable or disable convex-hull output.</li>
+<li>Possible values: <code>0</code>, <code>1</code>; default <code>0</code>.</li>
+<li><code>depsi:depsi-settings:output:convex-hull:projection</code></li>
+<li>Function: specify the coordinate projection used for convex-hull output.</li>
+<li>Possible values: <code>'RD'</code> (Dutch national grid; configured default); <code>'WGS84'</code></li>
+</ul>
+<h2 id="depsimatlab-parameters">DePSI_matlab parameters<a class="headerlink" href="#depsimatlab-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>depsi_matlab</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-depsi_matlab.yaml">the default DePSI config file</a>
+Most parameters are explained in the <a href="https://repository.tudelft.nl/record/uuid:5dba48d7-ee26-4449-b674-caa8df93e71e">PhD thesis of Freek</a> using the same naming (underscores and dashes may be swapped). Those that aren't:</p>
+<ul>
+<li><code>depsi_matlab:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">jobs</a> <code>depsi_matlab</code>, <code>create_mrm</code>, and <code>depsi_post</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>depsi_matlab:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">jobs</a> <code>depsi_matlab</code>, <code>create_mrm</code>, and <code>depsi_post</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stacks'</code></li>
+<li><code>depsi_matlab:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>depsi_matlab</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>depsi_matlab:general:depsi_matlab-code-directory</code></li>
+<li>Function: specify where the DePSI code is</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi_matlab</code></li>
+<li><code>depsi_matlab:general:rdnaptrans-directory</code></li>
+<li>Function: specify where the <a href="https://www.nsgi.nl/coordinatenstelsels-en-transformaties/coordinatentransformaties/rdnap-etrs89-rdnaptrans">RDNAPtrans</a> code is</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of RDNAPtrans</li>
+<li><code>depsi_matlab:general:geocoding-directory</code></li>
+<li>Function: specify where the Geocoding code is</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of Geocoding</li>
+<li><code>depsi_matlab:depsi_matlab-settings:general:ref-cn</code></li>
+<li>Function: specify the mode of how the reference point in DePSI should be determined</li>
+<li>Possible values for the key <code>all</code>:<ul>
+<li><code>[]</code> or <code>'independent'</code>: consecutive runs are treated as completely independent, and can therefore have different reference points. This can have unintended consequences as the behaviour of the reference point can change drastically. The reference point is determined using the NAD metric.</li>
+<li><code>'constant'</code>: consecutive runs on the same track use the same reference point, where the first run runs on mode <code>'independent'</code> to select a reference point, and further runs retain this point.</li>
+<li><code>[azimuth, range]</code>: all runs are forced to the specified reference point regardless of what is there. If the reference point is not in the selection, DePSI will throw an error</li>
+</ul>
+</li>
+<li>Additionally, one can add keys for individual tracks as new lines one tab in from <code>ref-cn</code>. This generates a dictionary that looks like this. <code>{'s1_asc_t088': 'constant', 's1_dsc_t110': [100, 300], 'all': 'constant'}</code>. Different behaviours are specified for different tracks. This is almost always necessary for the <code>[azimuth, range]</code> mode. If tracks are missing from this specification, the <code>'all'</code> key is used for those instead. All of the above options are allowed in this mode as arguments.</li>
+<li><code>depsi_matlab:depsi_matlab-settings:psc:do-water-mask</code></li>
+<li>Function: specify whether a water mask should be applied. If it should be applied, a water mask named <code>water_mask_&lt;depsi_matlab_AoI_name&gt;_&lt;sensor&gt;_&lt;asc_dsc&gt;_t&lt;track:0&gt;3d&gt;.raw</code> is expected in the water-mask directory in the <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/spider-config.yaml">configuration file</a>.</li>
+<li>Possible values: <code>'yes'</code>, <code>'no'</code></li>
+</ul>
+<h2 id="depsipost-parameters">DePSI_post parameters<a class="headerlink" href="#depsipost-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>depsi_post</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-depsi_post.yaml">the default DePSI_post config file</a>
+Most parameters are explained in <a href="https://sites.google.com/site/radarcitg/resources/software/howto-depsi-post-proc?authuser=0">How to DePSI-post</a> (underscores and dashes may be swapped). Note that some of these settings are preset for the Caroline processing flow and are thus not in the Caroline parameter file. Those that aren't in the Howto:</p>
+<ul>
+<li><code>depsi:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>depsi_post</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>depsi_post:general:depsi_post-code-directory</code></li>
+<li>Function: specify where the DePSI code is</li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi_post</code></li>
+<li><code>depsi_post:general:cpxfiddle-directory</code></li>
+<li>Function: specify where the cpxfiddle executable is</li>
+<li>Possible values: <code>string</code> with the absolute path to <code>cpxfiddle</code></li>
+</ul>
+<h2 id="dorisv5-parameters">Doris_v5 parameters<a class="headerlink" href="#dorisv5-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>doris_v5</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-doris_v5.yaml">the default doris_v5 config file</a>.</p>
+<ul>
+<li><code>doris_v5:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">jobs</a> <code>doris_v5</code> and <code>doris_v5_cleanup</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>doris_v5:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">jobs</a> <code>doris_v5</code> and <code>doris_v5_cleanup</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stacks'</code></li>
+<li><code>doris_v5:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>doris_v5</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>doris_v5:general:code-directory</code></li>
+<li>Function: specify the location of the Doris code.</li>
+<li>Possible values: <code>string</code> with absolute path to the base of the Doris v5 code</li>
+<li><code>doris_v5:doris_v5-settings:do-coarse-orbits</code></li>
+<li>Function: specify whether the Doris step <code>coarse_orbits</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-deramp</code></li>
+<li>Function: specify whether the Doris step <code>deramp</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-reramp</code></li>
+<li>Function: specify whether the Doris step <code>reramp</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-fake-fine-coreg-bursts</code></li>
+<li>Function: specify whether the Doris step <code>fake_fine_coreg_bursts</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-fake-master-resample</code></li>
+<li>Function: specify whether the Doris step <code>fake_master_resample</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-dac-bursts</code></li>
+<li>Function: specify whether the Doris step <code>dac_bursts</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-fake-coreg-bursts</code></li>
+<li>Function: specify whether the Doris step <code>fake_coreg_bursts</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-resample</code></li>
+<li>Function: specify whether the Doris step <code>resample</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-reramp2</code></li>
+<li>Function: specify whether the Doris step <code>reramp</code> should be run (the second time it appears in the parameter file)</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-interferogram</code></li>
+<li>Function: specify whether the Doris step <code>interferogram</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-compref-phase</code></li>
+<li>Function: specify whether the Doris step <code>compref_phase</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-compref-dem</code></li>
+<li>Function: specify whether the Doris step <code>compref_dem</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-coherence</code></li>
+<li>Function: specify whether the Doris step <code>coherence</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-esd</code></li>
+<li>Function: specify whether the Doris step <code>esd</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-network-esd</code></li>
+<li>Function: specify whether the Doris step <code>network_esd</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-ESD-correct</code></li>
+<li>Function: specify whether the Doris step <code>ESD_correct</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-combine-master</code></li>
+<li>Function: specify whether the Doris step <code>combine_master</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-combine-slave</code></li>
+<li>Function: specify whether the Doris step <code>combine_slave</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-ref-phase</code></li>
+<li>Function: specify whether the Doris step <code>ref_phase</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-ref-dem</code></li>
+<li>Function: specify whether the Doris step <code>ref_dem</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-phasefilt</code></li>
+<li>Function: specify whether the Doris step <code>phasefilt</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-calc-coordinates</code></li>
+<li>Function: specify whether the Doris step <code>calc_coordinates</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-multilooking</code></li>
+<li>Function: specify whether the Doris step <code>multilooking</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>doris_v5:doris_v5-settings:do-unwrap</code></li>
+<li>Function: specify whether the Doris step <code>unwrap</code> should be run</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+</ul>
+<h2 id="generatestm-parameters">generate_stm parameters<a class="headerlink" href="#generatestm-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>generate_stm</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-generate_stm.yaml">the default generate_stm config file</a>.</p>
+<ul>
+<li><code>generate_stm:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>generate_stm</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>generate_stm:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>generate_stm</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stms_zarr'</code></li>
+<li><code>generate_stm:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>generate_stm</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>generate_stm:general:depsi-code-directory</code></li>
+<li>Function: specify where the depsi code is, containing the functionality for <code>generate_stm</code></li>
+<li>
+<p>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi</code></p>
+</li>
+<li>
+<p><code>generate_stm:generate_stm-settings:ps-selection:mode</code></p>
+</li>
+<li>Function: specify the mode to be used for the time frame selection during the PS selection</li>
+<li>Possible values: <code>'full'</code> (full time series), <code>'initialization'</code> (using part of the time series defined by <code>stm_start_date_ps_selection</code> and <code>stm_initialization_length</code>)</li>
+<li><code>generate_stm:generate_stm-settings:ps-selection:init-settings:start-date</code></li>
+<li>Function: specify the start date of the time frame to be used for PS selection in <code>initialization</code> mode</li>
+<li>Possible values: <code>'YYYY-MM-DD'</code></li>
+<li><code>generate_stm:generate_stm-settings:ps-selection:init-settings:initialization-length</code></li>
+<li>Function: specify the length of the time frame to be used for PS selection in <code>initialization</code> mode</li>
+<li>Possible values: any positive integer (# of epochs), or <code>'YYYY-MM-DD'</code> (end date)</li>
+<li><code>generate_stm:generate_stm-settings:ps-selection:method</code></li>
+<li>Function: specify the method to be used for the PS selection</li>
+<li>Possible values: <code>'nmad'</code>, <code>'nad'</code> </li>
+<li><code>generate_stm:generate_stm-settings:ps-selection:threshold</code></li>
+<li>Function: set the threshold for when a point is considered a PS (all PS below the threshold are accepted)</li>
+<li>Possible values: any positive <code>float</code> </li>
+<li><code>generate_stm:generate_stm-settings:incremental-statistics:increment-mode</code></li>
+<li>Function: specify the mode to add either the <a href="https://github.com/TUDelftGeodesy/DePSI/blob/caroline-clone-branch/depsi/point_quality.py#L148">incremental or recalibration</a> NAD or NMAD (based on <code>stm_ps_selection_method</code>)</li>
+<li>Possible values: <code>'incremental'</code> (update every epoch), <code>'recalibration'</code> (update every <code>stm_nad_nmad_recalibration_jump_size</code> epochs)</li>
+<li><code>generate_stm:generate_stm-settings:incremental-statistics:recal-jump-size</code></li>
+<li>Function: specify the jump size to be used for <code>recalibration</code> mode for the updating NAD or NMAD</li>
+<li>Possible values: any positive integer</li>
+<li><code>generate_stm:generate_stm-settings:single-differences:mother</code></li>
+<li>Function: specify the mother epoch for single difference computations</li>
+<li>Possible values: <code>'auto'</code> (uses the mother from the input <code>.zarr</code> archive), <code>'YYYY-MM-DD'</code></li>
+<li><code>generate_stm:generate_stm-settings:extra-projection</code></li>
+<li>Function: specify an extra projection to project the geolocation coordinates into</li>
+<li>Possible values: <code>'RD'</code> (Dutch Rijksdriehoek, Netherlands only), <code>'EPSG:###'</code> (any code works), <code>''</code> (no new projection)</li>
+<li><code>generate_stm:generate_stm-settings:partitioning:do-partitioning</code></li>
+<li>Function: switch to do or not do partitioning in time</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>generate_stm:generate_stm-settings:partitioning:search-method</code></li>
+<li>Function: specify the method to search for the partitions</li>
+<li>Possible values: <code>'pelt'</code>, <code>'binseg'</code></li>
+<li><code>generate_stm:generate_stm-settings:partitioning:cost-function</code></li>
+<li>Function: specify the cost function in the partition search</li>
+<li>Possible values: <code>'l2'</code></li>
+<li><code>generate_stm:generate_stm-settings:partitioning:db-mode</code></li>
+<li>Function: specify whether or not to do the partition search on the Decibel scale</li>
+<li>Possible values: <code>0</code> (advised), <code>1</code></li>
+<li><code>generate_stm:generate_stm-settings:partitioning:min-partition-length</code></li>
+<li>Function: specify the minimum number of acquisitions per partition</li>
+<li>Possible values: any positive integer</li>
+<li><code>generate_stm:generate_stm-settings:partitioning:undifferenced-output-lyrs</code></li>
+<li>Function: specify the output data layers per partition using the undifferenced input data</li>
+<li>Possible values: <code>list</code> containing a subset of the following: <code>'nad'</code>, <code>'nmad'</code>, <code>mad</code>, <code>'quality_nmad_2sigma'</code>, <code>'quality_nmad_mean'</code>, <code>'quality_nad_2sigma'</code>, <code>'quality_nad_mean'</code>, <code>'amplitude_mean'</code>, <code>'amplitude_sigma'</code>, <code>'amplitude_median'</code>.</li>
+<li><code>generate_stm:generate_stm-settings:partitioning:single-difference-output-lyrs</code></li>
+<li>Function: specify the output data layers per partition using the input data with a single difference in time with respect to <code>stm_single_difference_mother</code></li>
+<li>Possible values: <code>list</code> containing a subset of the following: <code>'nad'</code>, <code>'nmad'</code>, <code>mad</code>, <code>'quality_nmad_2sigma'</code>, <code>'quality_nmad_mean'</code>, <code>'quality_nad_2sigma'</code>, <code>'quality_nad_mean'</code>, <code>'amplitude_mean'</code>, <code>'amplitude_sigma'</code>, <code>'amplitude_median'</code>.</li>
+<li><code>generate_stm:generate_stm-settings:outlier-detection:do-outlier-detection</code></li>
+<li>Function: switch to do or not do outlier detection in time</li>
+<li>Possible values: <code>0</code>, <code>1</code></li>
+<li><code>generate_stm:generate_stm-settings:outlier-detection:window-size</code></li>
+<li>Function: specify the size of the rolling window across which the statistics are computed to determine whether or not an observation is an outlier</li>
+<li>Possible values: any positive integer</li>
+<li><code>generate_stm:generate_stm-settings:outlier-detection:db-mode</code></li>
+<li>Function: specify whether or not to do outlier detection on the Decibel scale</li>
+<li>Possible values: <code>0</code>, <code>1</code> (advised)</li>
+<li><code>generate_stm:generate_stm-settings:outlier-detection:n-sigma</code></li>
+<li>Function: specify the minimum number of sigma deviation from the median of the observations in the window before an observation is considered an outlier</li>
+<li>Possible values: any positive <code>float</code> (advised 3)</li>
+</ul>
+<h2 id="mergetostackmatlab-parameters">merge_to_stack_matlab parameters<a class="headerlink" href="#mergetostackmatlab-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>merge_to_stack_matlab</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-merge_to_stack_matlab.yaml">the default merge_to_stack_matlab config file</a>.</p>
+<ul>
+<li><code>merge_to_stack_matlab:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_matlab</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>merge_to_stack_matlab:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_matlab</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/crops'</code></li>
+<li><code>merge_to_stack_matlab:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_matlab</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (30 day time limit)</li>
+<li><code>merge_to_stack_matlab:general:depsi-code-directory</code></li>
+<li>Function: specify where the depsi code is, containing the functionality for <code>merge_to_stack_matlab</code></li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi</code></li>
+</ul>
+<h2 id="mergetostackpython-parameters">merge_to_stack_python parameters<a class="headerlink" href="#mergetostackpython-parameters" title="Permanent link">&para;</a></h2>
+<p>These parameters are used in the job <code>merge_to_stack_python</code>. Defaults in <a href="https://github.com/TUDelftGeodesy/caroline/blob/main/config/parameter-files/default-job-param-file-merge_to_stack_python.yaml">the default merge_to_stack_python config file</a>.</p>
+<ul>
+<li><code>merge_to_stack_python:general:AoI-name</code>: </li>
+<li>Function: specify the AoI name for the directory naming in the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_python</code>. For cross-AoI dependencies, specify the same AoI name as the dependency.</li>
+<li>Possible values: any <code>string</code> containing lowercase letters and underscores, typically matching the AoI name itself</li>
+<li><code>merge_to_stack_python:general:directory</code></li>
+<li>Function: specify the base directory where the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_python</code> should run. </li>
+<li>Possible values: <code>string</code> with any valid path on Spider. If it does not exist, it will be created. Default is <code>'/project/caroline/Share/stacks_zarr'</code></li>
+<li><code>merge_to_stack_python:general:partition</code></li>
+<li>Function: specify the partition on which the <a href="../glossary/#jobs">job</a> <code>merge_to_stack_python</code> should be run</li>
+<li>Possible values: <code>'short'</code> (10h time limit, max 2 jobs), <code>'normal'</code> (5 day time limit), <code>'infinite'</code> (12 day time limit)</li>
+<li><code>merge_to_stack_python:general:depsi-code-directory</code></li>
+<li>Function: specify where the depsi code is, containing the functionality for <code>merge_to_stack_python</code></li>
+<li>Possible values: <code>string</code> with the absolute path to the base directory of <code>depsi</code></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

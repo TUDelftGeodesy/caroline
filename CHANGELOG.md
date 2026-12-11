@@ -25,7 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 -->
-## [v5.1.19](https://github.com/TUDelftGeodesy/caroline/tree/main) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/5047646e54a21962ffb7357d7e06b3849c559bd6...main))
+## [v5.1.20](https://github.com/TUDelftGeodesy/caroline/tree/main) (10-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/aa3aed7527b28254e1a9a79fad5086932e10ef9b...main))
+
+### Added:
+- Function `check_zarr_writing` for preparing zarr storage writing.
+
+### Changed:
+- Updated two templates `reduce-slc-python.py` and `merge-to-stack-python.py` to support append writing to zarr storage.
+
+## [v5.1.19](https://github.com/TUDelftGeodesy/caroline/tree/aa3aed7527b28254e1a9a79fad5086932e10ef9b) (07-Dec-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/5047646e54a21962ffb7357d7e06b3849c559bd6...aa3aed7527b28254e1a9a79fad5086932e10ef9b))
 
 ### Fixed
 - Reference points are now properly handled and propagated in the DePSI job

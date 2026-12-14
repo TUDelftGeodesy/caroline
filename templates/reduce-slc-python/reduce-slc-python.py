@@ -225,11 +225,11 @@ if __name__ == "__main__":
         slcs_output.isel(time=slice(-nr_new_images, None)).to_zarr(
             zarr_output_path, mode="a", append_dim="time", zarr_format=2
         )
-    elif nr_new_images > 0:
+    elif nr_new_images == 0:
+        logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
+    else:
         logger.info(f"Writing {slcs_output.sizes['time']} images to a new or overwritten Zarr store.")
         slcs_output.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
-    else:
-        logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
 
     logger.info("Finishing... Closing client.")
     # Close the client when finishing

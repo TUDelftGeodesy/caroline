@@ -16,7 +16,6 @@ import sarxarray
 import xarray as xr
 from dask.distributed import Client
 from dask_jobqueue import SLURMCluster
-from depsi.io import read_metadata
 from depsi.slc import ifg_to_slc
 from depsi.utils import crop_slc_spacetime
 
@@ -115,7 +114,7 @@ if __name__ == "__main__":
     f_mother_res = mother_dir / "slave.res"
 
     if sensor.upper() == "S1":
-        metadata = read_metadata(f_mother_res)  # Only works for Doris v5 output
+        metadata = sarxarray.read_metadata(f_mother_res)  # Only works for Doris v5 output
 
     else:
         f = open(f_mother_res)
@@ -123,8 +122,8 @@ if __name__ == "__main__":
         f.close()
         # -500 due to the resampling step subtracting 500 pixels in azimuth and range
         metadata = {
-            "n_lines": eval(data.split("Number of lines (non-multilooked): \t\t")[1].split("\n")[0]) - 500,
-            "n_pixels": eval(data.split("Number of pixels (non-multilooked): \t\t")[1].split("\n")[0]) - 500,
+            "number_of_lines": eval(data.split("Number of lines (non-multilooked): \t\t")[1].split("\n")[0]) - 500,
+            "number_of_pixels": eval(data.split("Number of pixels (non-multilooked): \t\t")[1].split("\n")[0]) - 500,
         }
 
     # Coordinates
@@ -141,7 +140,7 @@ if __name__ == "__main__":
     f_ifgs = list(sorted(stack_dir.rglob("2*/cint_srd.raw")))
     f_h2phs = [f_ifg.parents[0] / "h2ph_srd.raw" for f_ifg in f_ifgs]
 
-    shape = (metadata["n_lines"], metadata["n_pixels"])
+    shape = (metadata["number_of_lines"], metadata["number_of_pixels"])
 
     dtype_slc_ifg = np.dtype([("re", np.float32), ("im", np.float32)])
     dtype_lam_phi = np.float32

@@ -59,21 +59,27 @@ ruff check .
 
 ## Documentation
 
-We use `mkdocs` for documentation. 
+We use `mkdocs` for documentation.
 
-To check the documentation at local, use the following command in the root directory of the repository:
+### Render documentation locally
+
+To check the documentation locally, run the following command from the root directory of the repository:
 
 ```bash
 bash scripts/serve-docs.sh
 ```
 
-As admin of Caroline GitHub repository, you can deploy the documentation to GitHub website by:
+This will build and serve the documentation on a local server. Follow the link provided in the terminal to view the documentation in your browser.
+
+### Deploy documentation to GitHub Pages
+
+As an admin of the Caroline GitHub repository, you can deploy the documentation to GitHub Pages by running:
 
 ```bash
 bash scripts/deploy-docs.sh
 ```
 
-This will build and render the documentation at a local server. Follow the link provided in the terminal to view the documentation in the browser.
+This will force-push to the `gh-pages` branch, which contains the content of the documentation website.
 
 ## General GitHub management
 

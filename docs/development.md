@@ -67,6 +67,12 @@ To check the documentation at local, use the following command in the root direc
 bash scripts/serve-docs.sh
 ```
 
+As admin of Caroline GitHub repository, you can deploy the documentation to GitHub website by:
+
+```bash
+bash scripts/deploy-docs.sh
+```
+
 This will build and render the documentation at a local server. Follow the link provided in the terminal to view the documentation in the browser.
 
 ## General GitHub management

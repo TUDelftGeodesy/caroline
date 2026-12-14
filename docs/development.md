@@ -83,62 +83,49 @@ This will force-push to the `gh-pages` branch, which contains the content of the
 
 ## General GitHub management
 
-For any changes to the repository (including AoI changes), the following steps are performed:
+### Make a change to the Caroline repository
 
-1. Create an issue on https://github.com/TUDelftGeodesy/caroline/issues (if the issue already exists, this can be skipped). Make sure to add proper labels.
-2. Create a branch off of the issue (on the right in the Development tab)
-3. Checkout the branch in your local repository. Now you are free to change everything you want.
+For any changes to the repository (including AoI changes), follow these steps:
+
+1. Create an issue on https://github.com/TUDelftGeodesy/caroline/issues (skip this if the issue already exists). Make sure to add the appropriate labels.
+2. Create a branch from the issue (in the Development section on the right).
+3. Check out the branch in your local repository. You can now make your changes.
 4. In case of changes beyond the parameter files and documentation, [test your additions in a testing environment](#running-tests).
-5. Update the versioning in [pyproject.toml](../pyproject.toml). The versioning for CAROLINE consists of three numbers: `X.Y.Z` (e.g. `2.0.12`)
-   1. For minor code updates (AoI changes, bugfixes, and so on): `X.Y.Z` -> `X.Y.Z+1` (e.g. `2.0.12` -> `2.0.13`)
-   2. For documentation updates: `X.Y.Z` -> `X.Y.Z` (e.g. `2.0.12` -> `2.0.12`)
-   3. For job additions (see [Adding a new job](#adding-a-new-job)): `X.Y.Z` -> `X.Y+1.0` (e.g. `2.0.12` -> `2.1.0`)
-   4. For major architecture changes: `X.Y.Z` -> `X+1.0.0` (e.g. `2.0.12` -> `3.0.0`)
-6. Update the documentation (if necessary)
-7. Update the [Changelog](../CHANGELOG.md) (always necessary). This is slightly tricky, so here's a step-by-step guide:
-   1. Currently, the relevant part of the changelog looks like this:
-   ```text
-   ## [v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main) (28-Sep-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main))
-   
-   ### Fixed
-   ...
-    ```
-   2. Here:
-      1. `[v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main)` is a direct link to the **current** version `v4.0.1` (currently on the hash `main`)
-      2. `[diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main)` intends to show the difference between this version (`v4.0.1`, hash `main`) with the previous version (`v4.0.0`, hash `c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2`)
-      3. `28-Sep-2026` is the date that this commit was merged into the main branch
-   3. For the sake of the example, let us say in step 5 we determined the next version is `v4.1.0`. We want to achieve the following format for our changelog edit:
-   ```text
-   ## [v4.1.0](https://github.com/TUDelftGeodesy/caroline/tree/main) (<DD-mmm-YYYY>, [diff](https://github.com/TUDelftGeodesy/caroline/compare/<HASHv4.0.1>...main))
-   
-   ### Added
-   ...
-   
-   ### Changed
-   ...
-   
-   ### Fixed
-   ...
-   
-   ### Removed
-   ...
+5. Update the documentation (if necessary).
+6. Create a pull request and make sure the ruff check passes.
+7. Once the code review is approved, merge the pull request.
 
-   ## [v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/<HASHv4.0.1>) (28-Sep-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...<HASHv4.0.1>))
-   
-   ### Fixed
-   ...
+### Make a new release
+
+After several pull requests have been merged, an admin of the Caroline repository should consider releasing a new version. To do so, follow these steps:
+
+1. Update the versioning in [pyproject.toml](../pyproject.toml). The versioning for CAROLINE consists of three numbers: `X.Y.Z` (e.g. `2.0.12`).
+    1. For minor code updates (AoI changes, bugfixes, and so on): `X.Y.Z` -> `X.Y.Z+1` (e.g. `2.0.12` -> `2.0.13`)
+    2. For job additions (see [Adding a new job](#adding-a-new-job)): `X.Y.Z` -> `X.Y+1.0` (e.g. `2.0.12` -> `2.1.0`)
+    3. For major architecture changes: `X.Y.Z` -> `X+1.0.0` (e.g. `2.0.12` -> `3.0.0`)
+2. Update the [Changelog](../CHANGELOG.md) (always required) using the following template:
+
+    ```text
+    ## [X.Y.Z] - DD-mmm-YYYY
+    
+    ### Added
+    ...
+    
+    ### Changed
+    ...
+    
+    ### Fixed
+    ...
+    
+    ### Removed
+    ...
     ```
-   4. Here:
-      1. All our changes in this version with respect to the previous version are categorized in the correct category: added, changed, fixed, or removed.
-      2. Empty categories can be removed.
-      3. We need to fill in the date that we merge this into the main branch in the spot labeled `<DD-mmm-YYYY>`, in the format `08-Sep-2026`
-      4. In the ***three*** spots labeled `<HASHv4.0.1>`, we need to put the hash of `v4.0.1`. Note that we could not previously get this, as this hash is only set when the changes are merged into the main branch. To get the hash of the previous version:
-         1. Go to https://github.com/TUDelftGeodesy/caroline/commits/main/
-         2. On the most recent commit, click the `copy` button next to the shortened 7-character hash. This will copy the 40-character hash of `v4.0.1` to the clipboard
-         3. Paste this hash in the ***three*** labeled spots (the direct link to `v4.0.1`, the difference between `v4.0.1` and `v4.0.0`, and the difference between `v4.1.0` and `v4.0.1`)
-8. Create a pull request, and ensure the ruff check passes.
-9. Pass the code review, and merge the pull request.
-10. Ask the [Admins](../README.md#contacts) to update the live installation on Spider (See [Installing on Spider](../README.md#installation-on-spider---live-version))
+    Remove any sections that do not apply. An example date format is `08-Sep-2026`.
+3. Commit, push, and merge the changes into the `main` branch.
+4. Create a new release on the GitHub website:
+    - Use the version in [pyproject.toml](../pyproject.toml) as the tag name, i.e. `vX.Y.Z`.
+    - Set the target to the latest commit on the `main` branch.
+    - Use the `Generate release notes` button to automatically generate release notes. 
 
 ## Running tests
 Due to the nature of Caroline, tests can generally not be done on a local installation as a SLURM-manager is required. Caroline should therefore be tested on the HPC. Before running a test, make sure you have a personal testing installation of Caroline on Spider (See [Installing on Spider - personal testing version](../README.md#installation-on-spider---personal-testing-version)).

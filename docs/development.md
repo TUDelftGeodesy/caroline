@@ -92,8 +92,9 @@ For any changes to the repository (including AoI changes), follow these steps:
 3. Check out the branch in your local repository. You can now make your changes.
 4. In case of changes beyond the parameter files and documentation, [test your additions in a testing environment](#running-tests).
 5. Update the documentation (if necessary).
-6. Create a pull request and make sure the ruff check passes.
-7. Once the code review is approved, merge the pull request.
+6. Update the [Changelog](../CHANGELOG.md). Summarize what you have changed and add to the `Unreleased` section.
+7. Create a pull request and make sure the ruff check passes.
+8. Once the code review is approved, merge the pull request.
 
 ### Make a new release
 
@@ -103,24 +104,27 @@ After several pull requests have been merged, an admin of the Caroline repositor
     1. For minor code updates (AoI changes, bugfixes, and so on): `X.Y.Z` -> `X.Y.Z+1` (e.g. `2.0.12` -> `2.0.13`)
     2. For job additions (see [Adding a new job](#adding-a-new-job)): `X.Y.Z` -> `X.Y+1.0` (e.g. `2.0.12` -> `2.1.0`)
     3. For major architecture changes: `X.Y.Z` -> `X+1.0.0` (e.g. `2.0.12` -> `3.0.0`)
-2. Update the [Changelog](../CHANGELOG.md) (always required) using the following template:
+2. Update the [Changelog](../CHANGELOG.md) (always required):
+    1. Rename the `## [Unreleased]` heading to the new version and the release date: `## [vX.Y.Z] - DD-mmm-YYYY` (e.g. `## [v5.1.21] - 08-Sep-2026`).
+    2. Remove any empty subsections (`Added`, `Changed`, `Fixed`, `Removed`) from the released version.
+    3. Add a new, empty `Unreleased` section at the top for future changes:
 
-    ```text
-    ## [X.Y.Z] - DD-mmm-YYYY
-    
-    ### Added
-    ...
-    
-    ### Changed
-    ...
-    
-    ### Fixed
-    ...
-    
-    ### Removed
-    ...
-    ```
-    Remove any sections that do not apply. An example date format is `08-Sep-2026`.
+        ```text
+        ## [Unreleased]
+
+        ### Added:
+        -
+
+        ### Changed:
+        -
+
+        ### Fixed:
+        -
+
+        ### Removed:
+        -
+        ```
+
 3. Commit, push, and merge the changes into the `main` branch.
 4. Create a new release on the GitHub website:
     - Use the version in [pyproject.toml](../pyproject.toml) as the tag name, i.e. `vX.Y.Z`.

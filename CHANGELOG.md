@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added:
--
+- Shapefiles now generate when the scheduler is called on parameter files added manually
 
 ### Changed:
 -

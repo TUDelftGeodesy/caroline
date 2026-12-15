@@ -7,6 +7,8 @@ from shapely.geometry import Polygon
 
 from caroline.config import get_config
 from caroline.io import (
+    create_shapefile,
+    link_shapefile,
     parse_start_files,
     read_area_track_list,
     read_parameter_file,
@@ -73,13 +75,29 @@ def scheduler(new_tracks: dict, force_tracks: list) -> list:
                     "dict",
                 )
 
-                shapefile_extent = Polygon(
-                    read_shp_extent(
-                        f"{parameters['general']['shape-file']['directory']}/"
-                        f"{parameters['general']['shape-file']['aoi-name']}_shape.shp",
-                        shp_type="AoI",
-                    )["0"]
+                shapefile_name = (
+                    f"{parameters['general']['shape-file']['directory']}/"
+                    f"{parameters['general']['shape-file']['aoi-name']}_shape.shp"
                 )
+                # then create or link the shapefile if it doesn't exist yet
+                if not os.path.exists(shapefile_name):
+                    os.makedirs(parameters["general"]["shape-file"]["directory"], exist_ok=True)
+                    if parameters["general"]["shape-file"]["shape-file-link"] in [None, "", "None"]:
+                        create_shapefile(
+                            parameters["general"]["shape-file"]["directory"],
+                            parameters["general"]["shape-file"]["aoi-name"],
+                            parameters["general"]["shape-file"]["rectangular-shape-file"]["center-AoI"],
+                            parameters["general"]["shape-file"]["rectangular-shape-file"]["AoI-width"],
+                            parameters["general"]["shape-file"]["rectangular-shape-file"]["AoI-length"],
+                        )
+                    else:
+                        link_shapefile(
+                            parameters["general"]["shape-file"]["directory"],
+                            parameters["general"]["shape-file"]["aoi-name"],
+                            parameters["general"]["shape-file"]["shape-file-link"],
+                        )
+
+                shapefile_extent = Polygon(read_shp_extent(shapefile_name, shp_type="AoI")["0"])
                 if any([shapefile_extent.intersects(poly[1]) for poly in new_tracks[new_track]]):
                     overlap_SLC_names = [
                         poly[0] for poly in new_tracks[new_track] if shapefile_extent.intersects(poly[1])
@@ -131,6 +149,29 @@ def scheduler(new_tracks: dict, force_tracks: list) -> list:
                 "dummy.yaml",
                 "dict",
             )
+
+            shapefile_name = (
+                f"{parameters['general']['shape-file']['directory']}/"
+                f"{parameters['general']['shape-file']['aoi-name']}_shape.shp"
+            )
+
+            # then create or link the shapefile if it doesn't exist yet
+            if not os.path.exists(shapefile_name):
+                os.makedirs(parameters["general"]["shape-file"]["directory"], exist_ok=True)
+                if parameters["general"]["shape-file"]["shape-file-link"] in [None, "", "None"]:
+                    create_shapefile(
+                        parameters["general"]["shape-file"]["directory"],
+                        parameters["general"]["shape-file"]["aoi-name"],
+                        parameters["general"]["shape-file"]["rectangular-shape-file"]["center-AoI"],
+                        parameters["general"]["shape-file"]["rectangular-shape-file"]["AoI-width"],
+                        parameters["general"]["shape-file"]["rectangular-shape-file"]["AoI-length"],
+                    )
+                else:
+                    link_shapefile(
+                        parameters["general"]["shape-file"]["directory"],
+                        parameters["general"]["shape-file"]["aoi-name"],
+                        parameters["general"]["shape-file"]["shape-file-link"],
+                    )
 
             out_parameters = {}
 

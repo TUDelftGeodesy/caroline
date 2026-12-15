@@ -92,9 +92,10 @@ For any changes to the repository (including AoI changes), follow these steps:
 3. Check out the branch in your local repository. You can now make your changes.
 4. In case of changes beyond the parameter files and documentation, [test your additions in a testing environment](#running-tests).
 5. Update the documentation (if necessary).
-6. Update the [Changelog](../CHANGELOG.md). Summarize what you have changed and add to the `Unreleased` section.
+6. Update the [Changelog](../CHANGELOG.md). Summarize what you have changed and add it to the `Unreleased` section.
 7. Create a pull request and make sure the ruff check passes.
 8. Once the code review is approved, merge the pull request.
+9. Ask the [admins](../README.md#contacts) to update the live installation on Spider (see [Installing on Spider](../README.md#installation-on-spider---live-version)). Depending on the urgency, this change may be released on its own or installed as part of the next release.
 
 ### Make a new release
 
@@ -129,7 +130,8 @@ After several pull requests have been merged, an admin of the Caroline repositor
 4. Create a new release on the GitHub website:
     - Use the version in [pyproject.toml](../pyproject.toml) as the tag name, i.e. `vX.Y.Z`.
     - Set the target to the latest commit on the `main` branch.
-    - Use the `Generate release notes` button to automatically generate release notes. 
+    - Use the `Generate release notes` button to automatically generate release notes.
+5. Install the new release on Spider. See [Installing on Spider](../README.md#installation-on-spider---live-version).
 
 ## Running tests
 Due to the nature of Caroline, tests can generally not be done on a local installation as a SLURM-manager is required. Caroline should therefore be tested on the HPC. Before running a test, make sure you have a personal testing installation of Caroline on Spider (See [Installing on Spider - personal testing version](../README.md#installation-on-spider---personal-testing-version)).

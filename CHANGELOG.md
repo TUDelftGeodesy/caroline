@@ -9,18 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added:
-- Shapefiles now generate when the scheduler is called on parameter files added manually
+- 
 
 ### Changed:
 -
 
 ### Fixed:
-- Chunking in DePSI is now explicitly forced before saving, before parameter estimation, and after point filters
+- 
 
 ### Removed:
 -
 
-## [v5.1.20](https://github.com/TUDelftGeodesy/caroline/tree/main) (10-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/aa3aed7527b28254e1a9a79fad5086932e10ef9b...main))
+## [v5.1.21] - 15-Dec-2026
+
+### Added:
+- Shapefiles now generate when the scheduler is called on parameter files added manually
+
+### Changed:
+- Calling `spider_install.sh` without a config file will no longer default to the live configuration, and instead throw an error
+- The style of this changelog
+
+### Fixed:
+- Chunking in DePSI is now explicitly forced before saving, before parameter estimation, and after point filters
+
+## [v5.1.20](https://github.com/TUDelftGeodesy/caroline/tree/b7589cfd0e7cee0a9d6bf9ca9d8e147857a3ca8a) (10-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/aa3aed7527b28254e1a9a79fad5086932e10ef9b...b7589cfd0e7cee0a9d6bf9ca9d8e147857a3ca8a))
 
 ### Added:
 - Function `check_zarr_writing` for preparing zarr storage writing.

@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 ### Fixed:
-- 
+- Chunking in DePSI is now explicitly forced before saving, before parameter estimation, and after point filters
 
 ### Removed:
 -

@@ -697,6 +697,7 @@ if start_at_checkpoint < 3:
             vmax=filter_dict[layer][1],
             return_removed=False,
         )
+    stm_densified = stm_densified.chunk({"time": -1, "space": 1000})
 
     store_reference_point(stm_densified, reference_point_index_az, reference_point_index_r)
 

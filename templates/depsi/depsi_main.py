@@ -327,6 +327,7 @@ if start_at_checkpoint < 1:
         mask_sidelobes = np.ones(len(stm.space), dtype=bool)
 
     stm = stm.isel(space=mask_sidelobes)
+    stm = stm.chunk({"space": chunks_ps_selection})
     reference_point_index = get_reference_point_index(stm, reference_point_index_az, reference_point_index_r)
 
     logger.info(
@@ -368,6 +369,7 @@ if start_at_checkpoint < 1:
     non_mother = [True] * len(stm.time.values)
     non_mother[mother_epoch_index] = False
     stm_without_mother_epoch = stm.isel(time=non_mother)
+    stm_without_mother_epoch = stm_without_mother_epoch.chunk({"time": -1})
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Selecting first-order network points...")
     stm_network_pnts = network_stm_selection(
@@ -434,6 +436,7 @@ if start_at_checkpoint < 1:
 
     # 4. Atmosphere estimation
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating the mother atmosphere...")
+    stm_pnts_output = stm_pnts_output.chunk({"time": -1, "space": 1000})
     stm_pnts_output, _ = estimate_model_params(
         stm=stm_pnts_output,
         models=model_types,
@@ -527,7 +530,8 @@ if start_at_checkpoint < 1:
     stm["sd_phase_minus_atmo"] = (stm["sd_phase"] - stm["atmosphere_predicted"] + np.pi) % (2 * np.pi) - np.pi
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 1: saving to zarr...")
-    stm = stm.chunk({"time": -1, "space": "auto"})
+    stm = stm.chunk({"time": -1, "space": 1000})
+    stm = stm.drop_encoding()
     stm.to_zarr(stm_save_path.format("4atmo"), mode="w", zarr_format=2)
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 1: Saved! Reloading...")
 
@@ -626,6 +630,7 @@ if start_at_checkpoint < 2:
     store_reference_point(stm_densified, reference_point_index_az, reference_point_index_r)
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Estimating the model parameters...")
+    stm_densified = stm_densified.chunk({"space": 1000, "time": -1})
     stm_densified, model_parameter_layer_names = estimate_model_params(
         stm=stm_densified,
         models=model_types,
@@ -635,7 +640,8 @@ if start_at_checkpoint < 2:
     )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 2: saving to zarr...")
-    stm_densified = stm_densified.chunk({"time": 100, "space": "auto"})
+    stm_densified = stm_densified.chunk({"time": -1, "space": 1000})
+    stm_densified = stm_densified.drop_encoding()
     stm_densified.to_zarr(stm_save_path.format("5dens"), mode="w", zarr_format=2)
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 2: Saved! Reloading...")
 
@@ -715,7 +721,8 @@ if start_at_checkpoint < 3:
         )
 
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 3. Exporting to zarr...")
-    stm_densified = stm_densified.chunk({"time": 100, "space": "auto"})
+    stm_densified = stm_densified.chunk({"time": -1, "space": 1000})
+    stm_densified = stm_densified.drop_encoding()
     stm_densified.to_zarr(stm_save_path.format("result"), mode="w", zarr_format=2)
     logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Checkpoint 3: Saved! Reloading...")
 

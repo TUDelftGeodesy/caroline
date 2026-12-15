@@ -6,25 +6,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-<!--
-## Example template!! (For the newest version, NEWHASH = main. Don't forget to update the previous versions hash too)
-( The hash can be accessed from https://github.com/TUDelftGeodesy/caroline/commits/main by clicking on the copy button next to the hash of the latest commit )
-
-## [version](https://github.com/TUDelftGeodesy/caroline/tree/NEWHASH) (DD-MMM-YYYY, [diff](https://github.com/TUDelftGeodesy/caroline/compare/OLDHASH...NEWHASH))
+## [Unreleased]
 
 ### Added:
--
+- Shapefiles now generate when the scheduler is called on parameter files added manually
 
 ### Changed:
 -
 
 ### Fixed:
-- 
+- Chunking in DePSI is now explicitly forced before saving, before parameter estimation, and after point filters
 
 ### Removed:
 -
 
--->
 ## [v5.1.20](https://github.com/TUDelftGeodesy/caroline/tree/main) (10-12-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/aa3aed7527b28254e1a9a79fad5086932e10ef9b...main))
 
 ### Added:

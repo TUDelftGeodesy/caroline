@@ -8,12 +8,10 @@ CWD=$(pwd)
 
 source "${CWD}/scripts/imports.sh"
 
-if [ $# -eq 0 ]; then
-    CONFIG_FILE="config/spider-config.yaml"
-elif [ $# -eq 1 ]; then
+if [ $# -eq 1 ]; then
     CONFIG_FILE="$1"
 else
-    echo "Usage: $0 [configuration_file]"
+    echo "Usage: $0 configuration_file"
     exit 1
 fi
 

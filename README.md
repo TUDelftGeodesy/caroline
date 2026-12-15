@@ -85,7 +85,7 @@ git clone git@github.com:TUDelftGeodesy/caroline.git
 Since the live version will always run on the main branch, we can simply install (this uses the default [spider-config.yaml](config/spider-config.yaml)):
 ```bash
 cd caroline
-./spider-install.sh
+./spider-install.sh config/spider-config.yaml
 ```
 
 The installation script takes care of generating all necessary directories and creating virtual environment.
@@ -95,7 +95,7 @@ To update the installation of CAROLINE, go to the directory where you originally
 ```bash
 cd /home/caroline-admin/Workspace/caroline
 git pull
-./spider-install.sh
+./spider-install.sh config/spider-config.yaml
 ```
 
 This will store the existing configuration, and update all files, dependencies, and the virtual environment. Already running jobs are unaffected, but the changes will immediately take effect on newly starting jobs (both newly submitted and those already in the queue that have not yet started).

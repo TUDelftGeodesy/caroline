@@ -96,11 +96,11 @@ if flag_appendable:
     cropped_data.isel(time=slice(-nr_new_images, None)).to_zarr(
         zarr_output_path, mode="a", append_dim="time", zarr_format=2
     )
-elif nr_new_images > 0:
+elif nr_new_images == 0:
+    logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
+else:
     logger.info(f"Writing {cropped_data.sizes['time']} images to a new or overwritten Zarr store.")
     cropped_data.to_zarr(zarr_output_path, mode="w", zarr_format=2, encoding=encoding)
-else:
-    logger.warning("No new images compared to the existing Zarr store. Skipping writing...")
 
 logger.info("Finished! Closing client...")
 try:

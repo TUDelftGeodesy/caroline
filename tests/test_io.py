@@ -12,11 +12,20 @@ with mock.patch("caroline.config.get_config", return_value={}):
     from caroline.io import check_zarr_writing
 
 
-def make_stack(dates: list[str], nr_azimuth: int = 4, nr_range: int = 3) -> xr.Dataset:
-    """Create a small stack similar to `cropped_data` in merge-to-stack-python.py."""
+# Chunking of the stack, as merge-to-stack-python.py chunks `cropped_data` before writing.
+CHUNKS = {"azimuth": 2, "range": 3, "time": 2}
+
+
+def make_stack(
+    dates: list[str], nr_azimuth: int = 4, nr_range: int = 3, chunks: dict[str, int] | None = CHUNKS
+) -> xr.Dataset:
+    """Create a small stack similar to `cropped_data` in merge-to-stack-python.py.
+
+    With `chunks=None` the stack is not chunked (numpy-backed).
+    """
     rng = np.random.default_rng(42)
     shape = (nr_azimuth, nr_range, len(dates))
-    return xr.Dataset(
+    ds = xr.Dataset(
         {
             "real": (("azimuth", "range", "time"), rng.random(shape, dtype=np.float32)),
             "imag": (("azimuth", "range", "time"), rng.random(shape, dtype=np.float32)),
@@ -27,6 +36,7 @@ def make_stack(dates: list[str], nr_azimuth: int = 4, nr_range: int = 3) -> xr.D
             "time": pd.to_datetime(dates),
         },
     )
+    return ds if chunks is None else ds.chunk(chunks)
 
 
 EXISTING_DATES = ["2024-01-01", "2024-01-13", "2024-01-25"]
@@ -83,7 +93,7 @@ def test_appended_zarr_matches_stack(existing_zarr):
     ],
 )
 def test_not_appendable_rewrite(existing_zarr, dates):
-    """New images not all after the existing ones: cannot append, so rewrite."""
+    """New images not all after the existing ones: cannot append, so rewrite all images."""
     ds = make_stack(dates)
     flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
     assert flag_appendable is False
@@ -110,3 +120,36 @@ def test_missing_existing_images_raises(existing_zarr, dates):
     ds = make_stack(dates)
     with pytest.raises(ValueError, match="data loss"):
         check_zarr_writing(existing_zarr, ds)
+
+
+@pytest.mark.parametrize(
+    "chunks",
+    [
+        {"azimuth": 1, "range": 3, "time": 2},  # different azimuth chunks
+        {"azimuth": 2, "range": 1, "time": 2},  # different range chunks
+        {"azimuth": 4, "range": 2, "time": 2},  # different azimuth and range chunks
+        None,  # not chunked
+    ],
+)
+@pytest.mark.parametrize(
+    "dates",
+    [
+        EXISTING_DATES + ["2024-02-06"],  # appendable if the chunking were the same
+        EXISTING_DATES,  # no new images
+        ["2024-01-01", "2024-01-13", "2024-02-06"],  # would raise for data loss if the chunking were the same
+    ],
+)
+def test_different_spatial_chunks_rewrite(existing_zarr, chunks, dates):
+    """Spatial chunking differs from the existing Zarr store: rewrite all images, without data loss check."""
+    ds = make_stack(dates, chunks=chunks)
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
+    assert flag_appendable is False
+    assert nr_new_images == len(dates)
+
+
+def test_different_time_chunks_appendable(existing_zarr):
+    """Only the spatial chunking must match: a different time chunking still allows appending."""
+    ds = make_stack(EXISTING_DATES + ["2024-02-06"], chunks={"azimuth": 2, "range": 3, "time": 1})
+    flag_appendable, nr_new_images = check_zarr_writing(existing_zarr, ds)
+    assert flag_appendable is True
+    assert nr_new_images == 1

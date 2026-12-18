@@ -58,22 +58,69 @@ def update_contextual_data(verbose: bool) -> None:
         os.makedirs(f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}", exist_ok=True)
 
         if "url" in contextual_data_definitions[definition].keys():
-            data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"])
+            if "array-values" in contextual_data_definitions[definition].keys():
+                for value in contextual_data_definitions[definition]["array-values"]:
+                    data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"].format(value))
 
-            output_file = (
-                f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{timestamp}."
-                f"{contextual_data_definitions[definition]['output-format']}"
-            )
-            link_file = (
-                f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-latest."
-                f"{contextual_data_definitions[definition]['output-format']}"
-            )
+                    output_file = (
+                        f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{value}-{timestamp}."
+                        f"{contextual_data_definitions[definition]['output-format']}"
+                    )
+                    link_file = (
+                        f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{value}-latest."
+                        f"{contextual_data_definitions[definition]['output-format']}"
+                    )
+                    with open(output_file, "w") as f:
+                        for line in data:
+                            f.write(f"{line}\n")
 
-            with open(output_file, "w") as f:
-                for line in data:
-                    f.write(f"{line}\n")
+                    os.system(f"ln -sfn {output_file} {link_file}")
 
-            os.system(f"ln -sfn {output_file} {link_file}")
+                    if contextual_data_definitions[definition]["output-format"] == "zip":
+                        if "do_unzip" in contextual_data_definitions[definition].keys():
+                            if contextual_data_definitions[definition]["do_unzip"]:
+                                os.system(
+                                    f"""unzip -p "{output_file}" > "{output_file.removesuffix(".zip")}."""
+                                    f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
+                                )
+                                os.system(
+                                    f"""ln -sfn "{output_file.removesuffix(".zip")}."""
+                                    f"""{contextual_data_definitions[definition]["unzipped-file-extension"]}" """
+                                    f""""{link_file.removesuffix(".zip")}."""
+                                    f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
+                                )
+
+            else:
+                data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"])
+
+                output_file = (
+                    f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{timestamp}."
+                    f"{contextual_data_definitions[definition]['output-format']}"
+                )
+                link_file = (
+                    f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-latest."
+                    f"{contextual_data_definitions[definition]['output-format']}"
+                )
+
+                with open(output_file, "w") as f:
+                    for line in data:
+                        f.write(f"{line}\n")
+
+                os.system(f"ln -sfn {output_file} {link_file}")
+
+                if contextual_data_definitions[definition]["output-format"] == "zip":
+                    if "do_unzip" in contextual_data_definitions[definition].keys():
+                        if contextual_data_definitions[definition]["do_unzip"]:
+                            os.system(
+                                f"""unzip -p "{output_file}" > "{output_file.removesuffix(".zip")}."""
+                                f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
+                            )
+                            os.system(
+                                f"""ln -sfn "{output_file.removesuffix(".zip")}."""
+                                f"""{contextual_data_definitions[definition]["unzipped-file-extension"]}" """
+                                f""""{link_file.removesuffix(".zip")}."""
+                                f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
+                            )
 
         else:
             raise ValueError(

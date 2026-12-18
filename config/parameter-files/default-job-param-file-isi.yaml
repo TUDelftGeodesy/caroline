@@ -1,0 +1,67 @@
+# the default settings for Instantaneous State InSAR, running in the isi job
+
+isi:
+  general:
+    AoI-name: "**AoI_name**"
+    directory: '/project/caroline/Share/projects/**AoI_name**/isi'
+    partition: 'normal'
+
+  isi-settings:
+    temperature:  # make sure that the field corresponding to the mode is filled out
+      mode: "nl" # nl (KMNI file) / sg (station file) / csv (provided csv)
+      station-code-nl-mode: # ID number for KMNI station
+      station-file-sg-mode: # absolute path to excel file, None will download
+      csv-file-csv-mode: # absolute path to temperature csv
+
+    initialization:
+      length: 50
+      quality:
+        key: "amplitude"
+        method: "nad"
+
+      arc-mode: "network"
+      lambda-method: 3
+
+    stochastic-model:
+      initialization:
+        sigma-values:
+          offset: 0.001 # m
+          velocity: 0.0001 # m/y
+          cross-range: 5.0 # m
+          thermal: 0.00005 # m/K
+
+      update:
+        smoothness-doublet:
+          instantaneous-velocity-sigma: 0.005 # m/y
+          correlation-time: 30 # days
+
+    sidelobe-detection:
+      do-sidelobe-detection: False
+      maximum-pixel-distance: 2
+      minimum-correlation: 0.9
+
+    network-formation:
+      coordinate-reference-system:
+        type: "radar"
+        x-label: "azimuth"
+        y-label: "range"
+
+      network-settings:
+        method: "redundant"
+        minimum-links: 16
+        partition-number: 8
+        dphase-method: "subtract"
+
+      arc-settings:
+        minimum-length: 100 # meters
+        maximum-length: 0.045 # degrees lat/lon (yes I don't like this either)
+        quality-threshold: 0.5 # ensemble coherence
+
+      periodogram-settings:
+        minimum-iterations: 10
+
+    viewing-geometry:
+      orbit:
+        mode: "IWS"
+        resolution: 0.01
+        filename: "config/drama/S1_XTI.cfg"

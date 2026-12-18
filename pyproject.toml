@@ -63,6 +63,7 @@ plugins = [
 ]
 private = [
     "snap-run@git+ssh://git@github.com/TUDelftGeodesy/snap-coregistration.git@caroline-clone-branch",
+    "isi@git+ssh://git@github.com/TUDelftGeodesy/Instantaneous_State_InSAR.git@caroline-clone-branch",
 ]
 
 [tool.setuptools]

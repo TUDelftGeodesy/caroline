@@ -528,13 +528,13 @@ Temperature observations are used to account for temperature-dependent displacem
   * Possible values:
     * `'csv'`: read temperature observations from the provided CSV file.
     * `'nl'`: supplement the temperature observations for missing days with data from a KNMI weather station in the Netherlands.
-    * `'sg'`: supplement the temperature observations for missing days with data from a weather station in Singapore, obtained from a local station file.
+    * `'sg'`: supplement the temperature observations for missing days with data from NEA (National Environment Agency) weather stations in Singapore.
   * Default: `'nl'`.
 * `isi:isi-settings:temperature:station-code-nl-mode`
   * Function: specify the identification number of the KNMI weather station used to obtain temperature observations for missing days. The corresponding weather station file is retrieved from the CAROLINE contextual data directory. Only used when `mode` is `'nl'`.
   * Possible values: a valid KNMI weather station identification number as an `integer`, see [the KNMI website](https://www.knmi.nl/nederland-nu/klimatologie/daggegevens) for valid values.
 * `isi:isi-settings:temperature:station-file-sg-mode`
-  * Function: specify the local Excel file containing the Singapore weather station observations. If no file is specified, the observations are downloaded automatically. Only used when `mode` is `'sg'`.
+  * Function: specify the local Excel file containing the Singapore weather station observations. If no file is specified, the observations are downloaded automatically (https://data.gov.sg/datasets/d_66b77726bbae1b33f218db60ff5861f0/view). Only used when `mode` is `'sg'`.
   * Possible values: a `string` with the absolute path to the Excel file, or `None` for automatic downloading.
 * `isi:isi-settings:temperature:csv-file-csv-mode`
   * Function: specify the CSV file containing the temperature observations. The file must contain the columns `date` and `temperature`, with one row per day. Missing days can be supplemented with weather station observations when `mode` is `'nl'` or `'sg'`.
@@ -550,16 +550,16 @@ Temperature observations are used to account for temperature-dependent displacem
   * Possible values: a valid data variable name as a `string`; default `'amplitude'`.
 * `isi:isi-settings:initialization:quality:method`
   * Function: select the quality metric used to estimate the phase noise during initialization.
-  * Possible values: `'nad'` (normalized amplitude dispersion), `'nmad'` (normalized median absolute deviation); default `'nad'`.
+  * Possible values: `'nad'` (normalized amplitude dispersion), `'nmad'` (normalized median absolute deviation of amplitude); default `'nad'`.
 * `isi:isi-settings:initialization:arc-mode`
   * Function: specify which arcs are used during initialization.
   * Possible values:
     * `'network'`: use the arcs of the formed network (`stm_arcs`).
     * `'reference'`: use arcs connecting points to the reference point.
-    * `'all'`: use arcs between all pairs of points.
+    * `'all'`: use arcs between all pairs of the selected points (`stm_pnts`).
   * Default: `'network'`.
 * `isi:isi-settings:initialization:lambda-method`
-  * Function: specify the integer ambiguity resolution method used during initialization.
+  * Function: specify the integer ambiguity resolution method for the LAMBDA method used during initialization.
   * Possible values:
     * `1`: integer least squares (ILS).
     * `2`: integer rounding.
@@ -572,30 +572,30 @@ Temperature observations are used to account for temperature-dependent displacem
 
 #### Initialization
 
-These parameters specify the standard deviations of the model parameters used in the stochastic model during initialization.
+These parameters specify the standard deviations of the model parameters in the stochastic model used for the LAMBDA method during initialization.
 
 * `isi:isi-settings:stochastic-model:initialization:sigma-values:offset`
   * Function: specify the standard deviation of the displacement offset.
   * Possible values: a positive number in meters (m); default `0.001`.
 * `isi:isi-settings:stochastic-model:initialization:sigma-values:velocity`
-  * Function: specify the standard deviation of the displacement velocity.
+  * Function: specify the standard deviation of the constant displacement velocity.
   * Possible values: a positive number in meters per year (m/yr); default `0.0001`.
 * `isi:isi-settings:stochastic-model:initialization:sigma-values:cross-range`
   * Function: specify the standard deviation of the cross-range position.
   * Possible values: a positive number in meters (m); default `5.0`.
 * `isi:isi-settings:stochastic-model:initialization:sigma-values:thermal`
-  * Function: specify the standard deviation of the thermal displacement coefficient.
+  * Function: specify the standard deviation of the thermal expansion coefficient.
   * Possible values: a positive number in meters per Kelvin (m/K); default `0.00005`.
 
 #### Update
 
-These parameters specify the stochastic properties of the instantaneous velocity in the smoothness doublet used during the update phase of the ISI solution.
+These parameters specify the stochastic properties of the instantaneous velocity in the smoothness doublet used during the update stage of the ISI solution.
 
 * `isi:isi-settings:stochastic-model:update:smoothness-doublet:instantaneous-velocity-sigma`
   * Function: specify the predefined standard deviation of the instantaneous displacement velocity.
   * Possible values: a positive number in meters per year (m/yr); default `0.005`.
 * `isi:isi-settings:stochastic-model:update:smoothness-doublet:correlation-time`
-  * Function: specify the temporal correlation length of the instantaneous displacement velocity.
+  * Function: specify the predefined correlation time of the instantaneous displacement velocity.
   * Possible values: a positive `integer` in days; default `30`.
 
 ### Sidelobe detection

@@ -1,7 +1,7 @@
 # CAROLINE Architecture
 
 ## Current architecture overview
-![Architecture_v5.1.0](assets/Caroline_v5.1.0.png)
+![Architecture_v5.2.0](assets/Caroline_v5.1.0.png)
 
 
 ## Modules
@@ -36,6 +36,11 @@ There are nine modules:
 ### Recursive parameter estimation module
 - PSI batch submodule
   - Goal: Run a PSI-batch analysis over the AoI
+
+
+### Autonomous analysis module
+- ISI submodule
+  - Goal: Prepare the results of Instantaneous State InSAR analysis for interpretation
 
 ### Interactive interpretation interface (dashboard) module
 - PSI batch submodule

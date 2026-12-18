@@ -44,7 +44,7 @@ None yet, managed by [contextual-data-definitions.yaml](../config/contextual-dat
 
 ### Autonomous Analysis module
 
-None yet
+- `IS` : ISI (Instantaneous State InSAR)
 
 ### Risk module
 

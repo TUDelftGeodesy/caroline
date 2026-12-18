@@ -151,34 +151,9 @@ Once this command completes, your jobs are visible using the command `squeue --m
 
 ## Adding a new AoI
 
-1. Following the [general GitHub management](https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management) steps 1-3: create an issue and a branch in https://github.com/TUDelftGeodesy/caroline-parameter-files, and check it out locally. 
-2. Copy [config/parameter-files/example-user-param-file-nl_amsterdam.yaml](../config/parameter-files/example-user-param-file-nl_amsterdam.yaml) into the same directory with the name `param_file_<2-letter-country-ID>_<region-name>.txt`.
-3. Decide on the exact AoI. There are two options for this:
-   1. Generate a rectangular AoI by following the instructions around line 57 in the parameter file.
-   2. Generate your own AoI as a shapefile:
-      1. In Google Earth, draw the polygon of the AoI
-      2. Save the polygon as `.kmz`
-      3. Using https://mygeodata.cloud/converter/kmz-to-shp , convert the `.kmz` to `.shp`, leaving all parameters unaltered. The output is a ZIP file containing five files with extensions `.cpg`, `.dbf`, `.prj`, `.shp`, `.shx`. 
-      4. Upload the five files in the folder to Spider in a location you can remember using the command `scp -i /path/to/your/ssh/key /path/to/your/unzipped/shp/file/<shapefile_name>.* caroline-<user>@spider.surfsara.nl:/project/caroline/Share/path/to/your/storage/location`. The `.*` should copy all five files to this location. Fill the full path to the `.shp` file in in the `shapefile_name` field
-4. Download the latest `AoI_Summary_XXX.kml` from https://public.spider.surfsara.nl/project/caroline/caroline/caroline-aoi-extents and open it in Google Earth, to check if original SLCs and coregistered stacks already exist in your AoI. If they do, make sure to use these stacks.
-5. Modify the parameters in the parameter file to your needs, see [parameter-file.md](parameter-file.md) for an explanation on all parameters. Pay special attention to:
-   - All parameters in the `General` section (Sentinel-1 tracks will be automatically detected but can be force-included or force-excluded, for other sensors all tracks need to be specified)
-   - The DEM, especially if not processing in the Netherlands. If no DEM is available in your AoI, follow the steps in [#67](https://github.com/TUDelftGeodesy/caroline/issues/67) to generate the DEM (just the DEM part) (NOTE: with [#248](https://github.com/TUDelftGeodesy/caroline/issues/248) the DEM generation will be deprecated).
-   - Note that stacks are all stored in `/project/caroline/Share/stacks`, crops in `/project/caroline/Share/crops`, zarr stacks in `/project/caroline/Share/stacks_zarr`, DePSI runs in `/project/caroline/Share/projects/<country_code>_<region_of_interest>/depsi`, and shapefiles in `/project/caroline/Software/roi/<first step that will be run out of stacks / crops / depsi>/<country_code>_<region_of_interest>` for consistency.
-6. Follow steps 5-10 of the [general GitHub management](https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management). Once complete, your new AoI will be live.
-7. After installation, the detected tracks (for Sentinel-1) will be shown in a KML in https://public.spider.surfsara.nl/project/caroline/caroline/caroline-aoi-extents. Verify that these are indeed all tracks you intend to run, and no small corners of tracks you do not intend to process are included. If they are, follow the [general GitHub management](https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#general-github-management) to create a new issue to resolve this (the relevant parameters are in `include_tracks` and `exclude_tracks` in the [general](parameter-file.md#general-parameters) section of the parameter file).
-
-A few notes:
-- If you included the `s1_download` step in your processing, the download parameters will be automatically generated during the installation on Spider. The following logic is then automatically followed:
-  - The periodic download in [manage-s1-download.sh](../scripts/manage-s1-download.sh) will during its next call download the last month of data on the tracks that were detected
-  - [run-caroline.sh](../scripts/run-caroline.sh) will detect the new SLC zip files and start your new AoI
-  - The first job that is run is `s1_download`, which will per track download all SLC zip files in the period you specified before continuing to coregistration.
-- If `s1_download` is the _only_ step that is run, no `area-track-list` is generated and the AoI will never be started by [run-caroline.sh](../scripts/run-caroline.sh), as it is assumed this AoI is only to trigger the periodic download (e.g. the `be_lu_nl_benelux` AoI).
-- Download configurations are removed when an AoI is [deactivated](management.md#activating-or-deactivating-an-aoi).
-
+See the explanation in the parameter file repository: [caroline-parameter-files/docs/development.md](https://github.com/TUDelftGeodesy/caroline-parameter-files/blob/main/docs/development.md#adding-a-new-aoi).
 
 ## Adding a new job
-
 
 ### Job design
 
@@ -318,46 +293,7 @@ In order to fully integrate a new job into CAROLINE, the following steps need to
    2. `<bash-file-base-directory>:general:AoI-name`, the name of the AoI in that job (note that the `:` is a separator), default can be set to `"**AoI_name**"`, this will be replaced by the scheduler with the name of the parameter file.
    3. `<bash-file-base-directory>:general:directory`, the directory in which the job should run
 11. In the [parameter file repository](https://github.com/TUDelftGeodesy/caroline-parameter-files), add the new job to all workflows where you want it to be active (following the GitHub management)
-12. Update the version on line 7 of [pyproject.toml](../pyproject.toml) from `X.Y.Z` to `X.Y+1.0` (e.g. `2.0.12` to `2.1.0`)
-13. Update the [Changelog](../CHANGELOG.md). This is slightly tricky, so here's a step-by-step guide:
-    1. Currently, the relevant part of the changelog looks like this:
-    ```text
-    ## [v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main) (28-Sep-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main))
-   
-    ### Fixed
-    ...
-    ```
-    2. Here:
-       1. `[v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/main)` is a direct link to the **current** version `v4.0.1` (currently on the hash `main`)
-       2. `[diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...main)` intends to show the difference between this version (`v4.0.1`, hash `main`) with the previous version (`v4.0.0`, hash `c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2`)
-       3. `28-Sep-2026` is the date that this commit was merged into the main branch
-    3. For the sake of the example, let us say in step 5 we determined the next version is `v4.1.0`. We want to achieve the following format for our changelog edit:
-    ```text
-    ## [v4.1.0](https://github.com/TUDelftGeodesy/caroline/tree/main) (<DD-mmm-YYYY>, [diff](https://github.com/TUDelftGeodesy/caroline/compare/<HASHv4.0.1>...main))
-    
-    ### Added
-    ...
-    
-    ### Changed
-    ...
-    
-    ### Fixed
-    ...
-    
-    ### Removed
-    ...  
-
-    ## [v4.0.1](https://github.com/TUDelftGeodesy/caroline/tree/<HASHv4.0.1>) (28-Sep-2026, [diff](https://github.com/TUDelftGeodesy/caroline/compare/c9f7b7d368cc1b0305c6808d4ff0e7759df7f8b2...<HASHv4.0.1>))
-   
-    ### Fixed
-    ...
-    ```
-    4. Here:
-       1. All our changes in this version with respect to the previous version are categorized in the correct category: added, changed, fixed, or removed.
-       2. Empty categories can be removed.
-       3. We need to fill in the date that we merge this into the main branch in the spot labeled `<DD-mmm-YYYY>`, in the format `08-Sep-2026`
-       4. In the ***three*** spots labeled `<HASHv4.0.1>`, we need to put the hash of `v4.0.1`. Note that we could not previously get this, as this hash is only set when the changes are merged into the main branch. To get the hash of the previous version:
-          1. Go to https://github.com/TUDelftGeodesy/caroline/commits/main/
-          2. On the most recent commit, click the `copy` button next to the shortened 7-character hash. This will copy the 40-character hash of `v4.0.1` to the clipboard
-          3. Paste this hash in the ***three*** labeled spots (the direct link to `v4.0.1`, the difference between `v4.0.1` and `v4.0.0`, and the difference between `v4.1.0` and `v4.0.1`)
-14. Update the documentation (at the very least [architecture.md](architecture.md) and the [glossary](glossary.md), likely more)
+12. Follow [General GitHub Management](#general-github-management) steps 5 and 6 to update the Changelog
+13. Update the documentation (at the very least [architecture.md](architecture.md) and the [glossary](glossary.md), likely more
+14. Follow [General GitHub Management](#general-github-management) from step 7 onwards to merge the branch
+15. Create [a new release](#make-a-new-release) using version update rule 1.2 (v5.1.21 -> v5.2.0)

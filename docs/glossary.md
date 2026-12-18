@@ -162,6 +162,22 @@ All jobs run on a single AoI on a single track. The following specifications wil
         * `lat`: latitude coordinates cropped to the AoI
         * `lon`: longitude coordinates cropped to the AoI
         * `time`: epochs of the acquisitions
+- <b>isi</b>: this job runs Instantaneous State InSAR on a `.zarr`-archive with a stack of coregistered, resampled, reduced SLCs
+  * input:
+    * `.zarr` archive with the following fields:
+      - variables:
+        * `h2ph`: height-to-phase screen with the reference DEM subtracted cropped to the AoI
+        * `imag`: imaginary component of the reduced SLCs cropped to the AoI
+        * `real`: real component of the reduced SLCs cropped to the AoI
+      - coordinates:
+        * `azimuth`: azimuth coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)
+        * `range`: range coordinates cropped to the AoI (the original origin of the input is retained throughout the crop)
+        * `lat`: latitude coordinates cropped to the AoI
+        * `lon`: longitude coordinates cropped to the AoI
+        * `time`: epochs of the acquisitions
+    * Selection criteria based on user-defined settings in the [CAROLINE parameter file](parameter-file.md) 
+  * output:
+    * ???
 - <b>generate_stm</b>: this job selects PS in a `.zarr`-archive with a stack of coregistered, resampled, reduced SLCs, and then selects partitions per PS based on amplitude behavior.
   * input:
     * `.zarr` archive with the following fields:

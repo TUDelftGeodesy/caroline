@@ -491,6 +491,161 @@ Most parameters are explained in the [PhD thesis of Freek](https://repository.tu
   - Function: specify whether a water mask should be applied. If it should be applied, a water mask named `water_mask_<depsi_matlab_AoI_name>_<sensor>_<asc_dsc>_t<track:0>3d>.raw` is expected in the water-mask directory in the [configuration file](../config/spider-config.yaml).
   - Possible values: `'yes'`, `'no'`
 
+## ISI parameters
+
+These parameters are used in the job `isi` (Instantaneous State InSAR). The values below correspond to the [default ISI configuration](../config/parameter-files/default-job-param-file-isi.yaml). YAML layers are separated by `:` in the parameter names.
+
+### General parameters
+
+* `isi:general:AoI-name`
+  * Function: specify the AoI name used for the ISI processing directory.
+  * Possible values: any AoI name as a `string`, typically matching the name used elsewhere in CAROLINE.
+* `isi:general:directory`
+  * Function: specify the base directory for ISI processing.
+  * Possible values: an absolute directory path as a `string`; default `'/project/caroline/Share/projects/**AoI_name**/isi'` (with the AoI placeholder replaced).
+* `isi:general:partition`
+  * Function: specify the SLURM partition on which the `isi` job runs.
+  * Possible values: a valid partition name as a `string`; default `'normal'`.
+
+### Temperature
+
+Temperature observations are used to account for temperature-dependent displacement. Temperature data can be provided through a CSV file, optionally supplemented with observations from weather stations in the Netherlands or Singapore.
+
+* `isi:isi-settings:temperature:mode`
+  * Function: specify how the temperature observations are obtained.
+  * Possible values:
+    * `'csv'`: read temperature observations from the provided CSV file.
+    * `'nl'`: supplement the temperature observations for missing days with data from a KNMI weather station in the Netherlands.
+    * `'sg'`: supplement the temperature observations for missing days with data from a weather station in Singapore, obtained from a local station file.
+  * Default: `'nl'`.
+* `isi:isi-settings:temperature:station-code-nl-mode`
+  * Function: specify the identification number of the KNMI weather station used to obtain temperature observations for missing days. The corresponding weather station file is retrieved from the CAROLINE contextual data directory. Only used when `mode` is `'nl'`.
+  * Possible values: a valid KNMI weather station identification number as an `integer`, see [the KNMI website](https://www.knmi.nl/nederland-nu/klimatologie/daggegevens) for valid values.
+* `isi:isi-settings:temperature:station-file-sg-mode`
+  * Function: specify the local Excel file containing the Singapore weather station observations. If no file is specified, the observations are downloaded automatically. Only used when `mode` is `'sg'`.
+  * Possible values: a `string` with the absolute path to the Excel file, or `None` for automatic downloading.
+* `isi:isi-settings:temperature:csv-file-csv-mode`
+  * Function: specify the CSV file containing the temperature observations. The file must contain the columns `date` and `temperature`, with one row per day. Missing days can be supplemented with weather station observations when `mode` is `'nl'` or `'sg'`.
+  * Possible values: a `string` with the absolute path to the CSV file.
+
+### Initialization
+
+* `isi:isi-settings:initialization:length`
+  * Function: specify the length of the initialization period in number of acquisitions, starting from the first acquisition in the stack.
+  * Possible values: a positive `integer`; default `50`.
+* `isi:isi-settings:initialization:quality:key`
+  * Function: specify the data variable with dimensions `space` and `time` from which the selected quality metric (NAD or NMAD) and the corresponding phase standard deviation are computed.
+  * Possible values: a valid data variable name as a `string`; default `'amplitude'`.
+* `isi:isi-settings:initialization:quality:method`
+  * Function: select the quality metric used to estimate the phase noise during initialization.
+  * Possible values: `'nad'` (normalized amplitude dispersion), `'nmad'` (normalized median absolute deviation); default `'nad'`.
+* `isi:isi-settings:initialization:arc-mode`
+  * Function: specify which arcs are used during initialization.
+  * Possible values:
+    * `'network'`: use the arcs of the formed network (`stm_arcs`).
+    * `'reference'`: use arcs connecting points to the reference point.
+    * `'all'`: use arcs between all pairs of points.
+  * Default: `'network'`.
+* `isi:isi-settings:initialization:lambda-method`
+  * Function: specify the integer ambiguity resolution method used during initialization.
+  * Possible values:
+    * `1`: integer least squares (ILS).
+    * `2`: integer rounding.
+    * `3`: integer bootstrapping.
+    * `4`: partial ambiguity resolution (PAR).
+    * `5`: integer least squares (ILS) with a ratio test.
+  * Default: `3`.
+
+### Stochastic model
+
+#### Initialization
+
+These parameters specify the standard deviations of the model parameters used in the stochastic model during initialization.
+
+* `isi:isi-settings:stochastic-model:initialization:sigma-values:offset`
+  * Function: specify the standard deviation of the displacement offset.
+  * Possible values: a positive number in meters (m); default `0.001`.
+* `isi:isi-settings:stochastic-model:initialization:sigma-values:velocity`
+  * Function: specify the standard deviation of the displacement velocity.
+  * Possible values: a positive number in meters per year (m/yr); default `0.0001`.
+* `isi:isi-settings:stochastic-model:initialization:sigma-values:cross-range`
+  * Function: specify the standard deviation of the cross-range position.
+  * Possible values: a positive number in meters (m); default `5.0`.
+* `isi:isi-settings:stochastic-model:initialization:sigma-values:thermal`
+  * Function: specify the standard deviation of the thermal displacement coefficient.
+  * Possible values: a positive number in meters per Kelvin (m/K); default `0.00005`.
+
+#### Update
+
+These parameters specify the stochastic properties of the instantaneous velocity in the smoothness doublet used during the update phase of the ISI solution.
+
+* `isi:isi-settings:stochastic-model:update:smoothness-doublet:instantaneous-velocity-sigma`
+  * Function: specify the predefined standard deviation of the instantaneous displacement velocity.
+  * Possible values: a positive number in meters per year (m/yr); default `0.005`.
+* `isi:isi-settings:stochastic-model:update:smoothness-doublet:correlation-time`
+  * Function: specify the temporal correlation length of the instantaneous displacement velocity.
+  * Possible values: a positive `integer` in days; default `30`.
+
+### Sidelobe detection
+
+* `isi:isi-settings:sidelobe-detection:do-sidelobe-detection`
+  * Function: enable or disable sidelobe detection.
+  * Possible values: `True`, `False`; default `False`.
+* `isi:isi-settings:sidelobe-detection:maximum-pixel-distance`
+  * Function: specify the maximum pixel separation considered in sidelobe detection.
+  * Possible values: a nonnegative number; default `2`.
+* `isi:isi-settings:sidelobe-detection:minimum-correlation`
+  * Function: specify the minimum correlation required to flag a potential sidelobe.
+  * Possible values: a number between `0` and `1`; default `0.9`.
+
+### Network formation
+
+* `isi:isi-settings:network-formation:coordinate-reference-system:type`
+  * Function: specify the coordinate system used for network formation.
+  * Possible values: `'radar'` (the configured default); other supported types depend on the DePSI implementation.
+* `isi:isi-settings:network-formation:coordinate-reference-system:x-label`
+  * Function: specify the name of the first coordinate dimension.
+  * Possible values: a coordinate-label `string`; default `'azimuth'`.
+* `isi:isi-settings:network-formation:coordinate-reference-system:y-label`
+  * Function: specify the name of the second coordinate dimension.
+  * Possible values: a coordinate-label `string`; default `'range'`.
+* `isi:isi-settings:network-formation:network-settings:method`
+  * Function: specify the network formation method.
+  * Possible values: `'redundant'` (the configured default); other methods, if supported, depend on the DePSI implementation.
+* `isi:isi-settings:network-formation:network-settings:minimum-links`
+  * Function: specify the minimum number of links used when forming the redundant network.
+  * Possible values: a positive `integer`; default `16`.
+* `isi:isi-settings:network-formation:network-settings:partition-number`
+  * Function: specify the number of network partitions.
+  * Possible values: a positive `integer`; default `8`.
+* `isi:isi-settings:network-formation:network-settings:dphase-method`
+  * Function: specify how differential phase is computed between network points.
+  * Possible values: `'subtract'` (the configured default); other supported methods depend on the DePSI implementation.
+* `isi:isi-settings:network-formation:arc-settings:minimum-length`
+  * Function: specify the minimum allowed arc length.
+  * Possible values: a nonnegative number in meters; default `100`.
+* `isi:isi-settings:network-formation:arc-settings:maximum-length`
+  * Function: specify the maximum allowed arc length.
+  * Possible values: a positive number in degrees of latitude/longitude; default `0.045`.
+* `isi:isi-settings:network-formation:arc-settings:quality-threshold`
+  * Function: specify the arc quality threshold based on ensemble coherence.
+  * Possible values: a number between `0` and `1`; default `0.5`.
+* `isi:isi-settings:network-formation:periodogram-settings:minimum-iterations`
+  * Function: specify the minimum number of iterations for periodogram estimation.
+  * Possible values: a positive `integer`; default `10`.
+
+### Viewing geometry
+
+* `isi:isi-settings:viewing-geometry:orbit:mode`
+  * Function: specify the acquisition mode used for orbit-based viewing geometry calculations.
+  * Possible values: `'IWS'` (the configured default)
+* `isi:isi-settings:viewing-geometry:orbit:resolution`
+  * Function: specify the resolution used in the orbit-based viewing geometry calculation.
+  * Possible values: a positive number; default `0.01`.
+* `isi:isi-settings:viewing-geometry:orbit:filename`
+  * Function: specify the orbit configuration file.
+  * Possible values: a path `string`; default `'config/drama/S1_XTI.cfg'`.
+
 ## DePSI_post parameters
 
 These parameters are used in the job `depsi_post`. Defaults in [the default DePSI_post config file](../config/parameter-files/default-job-param-file-depsi_post.yaml)

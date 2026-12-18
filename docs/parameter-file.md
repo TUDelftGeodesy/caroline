@@ -507,6 +507,18 @@ These parameters are used in the job `isi` (Instantaneous State InSAR). The valu
   * Function: specify the SLURM partition on which the `isi` job runs.
   * Possible values: a valid partition name as a `string`; default `'normal'`.
 
+### PS selection
+
+* `isi:isi-settings:ps-selection:method`
+  * Function: specify the quality metric used for the selection of persistent scatterers (PS).
+  * Possible values: `'nad'` (normalized amplitude dispersion), `'nmad'` (normalized median absolute deviation); default `'nad'`.
+* `isi:isi-settings:ps-selection:threshold`
+  * Function: specify the threshold of the quality metric used for PS selection. Scatterers with a quality metric below the threshold are selected.
+  * Possible values: a positive `float`; default `0.5`.
+* `isi:isi-settings:ps-selection:chunk-size`
+  * Function: specify the spatial chunk size of the scatterer time matrix (STM) resulting from PS selection. This parameter affects memory usage and computational performance.
+  * Possible values: a positive `integer`; default `5000`.
+
 ### Temperature
 
 Temperature observations are used to account for temperature-dependent displacement. Temperature data can be provided through a CSV file, optionally supplemented with observations from weather stations in the Netherlands or Singapore.

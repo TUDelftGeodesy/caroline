@@ -192,93 +192,103 @@ def arc_generation(
     stm_network_pnts_path,
     stm_network_arcs_path,
 ):
-    """Generate the arcs: build the first-order network and save ``stm_pnts`` and ``stm_arcs``.
+    """Generate the arcs: build the first-order network and save stm_pnts and stm_arcs.
 
-    Reads the SLC stack, crops it, selects the point scatterers, forms the single differences,
-    adds the geocoding, local incidence angle and cross-range-to-phase factor, removes the mother
-    epoch, selects the network points and forms the arcs between them. ``depsi`` and ``sarxarray``
-    are imported inside this function.
+    Reads the SLC stack, crops it, selects the point scatterers, forms the single differences, adds the geocoding, local
+    incidence angle and cross-range-to-phase factor, removes the mother epoch, selects the network points and forms the
+    arcs between them.
 
     Parameters
     ----------
     slc_path : str
         Path of the SLC zarr.
     aoi_file : str
-        Path of the shapefile of the area of interest (crop in space).
+        Path of the shapefile of the area of interest.
     metadata_path : str
-        Path of the metadata (``.res``) file (Doris) / (``.json``) file (snap).
+        Path of the metadata (.res or .json) file.
     metadata_type : str
-        "doris5" / "doris4" / "snap"
+        "doris5", "doris4" or "snap".
     satellite : str
-        Satellite name, for example ``"s1"``.
+        Satellite name, for example "s1".
     track : int
         Track number, for example 37.
     direction : str
-        Orbit direction, ``"asc"`` or ``"dsc"``.
+        Orbit direction, "asc" or "dsc".
     first_date, last_date : datetime
-        First and last date of the images used (crop in time).
+        First and last date of the images used.
     mother_epoch : datetime
         Date of the mother image of the single differences.
     ps_selection_method : str
-        Point selection method, for example ``"nad"``.
+        Point selection method, for example "nad".
     threshold : float
         Threshold of the point selection method.
     chunks_ps_selection : int
         Chunk size of the point selection output.
     start_date_ps_selection, end_date_ps_selection : datetime or None
-        Period used for the point selection (None: all images).
+        Period used for point selection (None: all images).
     network_crs : str
-        Coordinates used for the network point selection, ``"radar"`` or ``"geographic"``.
+        Coordinates used for network point selection,
+        "radar" or "geographic".
     network_x_crds, network_y_crds : str
-        Names of the x and y coordinates of the network point selection (for example
-        ``"azimuth"`` and ``"range"``).
+        Names of the x and y coordinates of the network point
+        selection.
     min_point_distance : float
         Minimum distance between two network points in meters.
     max_arc_length : float
         Maximum length of an arc in degrees (lat/lon).
     network_formation_method : str
-        Network formation method, for example ``"redundant"``.
+        Network formation method, for example "redundant".
     min_network_links : int
         Minimum number of arcs per network point.
     network_partition_number : int
         Number of partitions of the network formation.
     network_dphase_method : str
-        How the phase difference of an arc is computed, for example ``"subtract"``.
+        How the phase difference of an arc is computed.
     orbit_mode : str
-        Acquisition mode for the viewing geometry (only ``"IWS"``).
+        Acquisition mode for the viewing geometry.
     orbit_resolution : float
-        Orbit resolution of the viewing geometry computation (typically 0.01).
+        Orbit resolution of the viewing geometry computation.
     orbit_file : str
-        Path of the DRaMA orbit configuration file (``S1_XTI.cfg``).
+        Path of the DRaMA orbit configuration file.
     stm_network_pnts_path, stm_network_arcs_path : str
-        Paths of the output zarr stores of the network points and arcs.
+        Paths of the output zarr stores of the network points
+        and arcs.
 
     Returns
     -------
     None
-        ``stm_pnts`` and ``stm_arcs`` are written to ``stm_network_pnts_path`` and
-        ``stm_network_arcs_path`` (zarr format 2).
-
-    Examples
-    --------
-    >>> arc_generation(slc_path, aoi_file, metadata_path, "s1", 37, "dsc", first_date, last_date,
-    ...                mother_epoch, "nad", 0.5, 5000, None, None, "radar", "azimuth", "range", 100,
-    ...                0.045, "redundant", 16, 8, "subtract", "IWS", 0.01, orbit_file,
-    ...                stm_network_pnts_path, stm_network_arcs_path)
+        stm_pnts and stm_arcs are written to the specified
+        output paths using zarr format 2.
     """
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Reading Metadata...")
-    metadata = sarxarray.read_metadata(metadata_path, driver=metadata_type)
+    # 0. Read metadata
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Reading Metadata...")
+    metadata = sarxarray.read_metadata(
+        metadata_path,
+        driver=metadata_type,
+    )
+
+    # Reconstruct the wavelength from the radar frequency if needed
+    if not isinstance(metadata.get("wavelength"), float):
+        if isinstance(metadata.get("radar_frequency"), float):
+            metadata["wavelength"] = 299792458.0 / metadata["radar_frequency"]
+        else:
+            raise ValueError("Wavelength is missing from metadata and cannot " "be reconstructed from frequency!")
 
     # 1. Project setup
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Reading SLC stack...")
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Reading SLC stack...")
     slcs = read_slc_stack(slc_path)
+    slcs = slcs.drop_encoding()
 
     # 2. Scatterer selection
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Start cropping...")
-    cropped_slcs = crop_slc_spacetime(slcs, aoi_filename=aoi_file, start_date=first_date, end_date=last_date)
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Start cropping...")
+    cropped_slcs = crop_slc_spacetime(
+        slcs,
+        aoi_filename=aoi_file,
+        start_date=first_date,
+        end_date=last_date,
+    )
 
-    # ######## POINT SELECTION WITH THE PARAMETERS ABOVE ############
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Starting PS selection...")
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Starting PS selection...")
     stm = ps_selection(
         cropped_slcs,
         method=ps_selection_method,
@@ -288,11 +298,23 @@ def arc_generation(
         output_chunks=chunks_ps_selection,
         mem_persist=False,
     )
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Selected {len(stm.space)} PS.")
 
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Computing single differences and temporal baseline...")
-    stm = stm_compute_single_time_differences(stm, single_difference_mother=mother_epoch)
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " f"Selected {stm.sizes['space']} PS.")
+
+    if stm.sizes["space"] == 0:
+        raise ValueError("No persistent scatterers were selected.")
+
+    # 3. Single differences and temporal baseline
+    logger.info(
+        f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Computing single differences and temporal baseline..."
+    )
+
+    stm = stm_compute_single_time_differences(
+        stm,
+        single_difference_mother=mother_epoch,
+    )
     stm = add_stm_time_deltas(stm)
+
     stm = stm.assign(
         {
             "temporal_baseline": (
@@ -302,29 +324,44 @@ def arc_generation(
         }
     )
 
-    # sidelobe removal
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Removing sidelobes...")
+    # 4. Sidelobe removal
     if do_sidelobe_detection:
+        logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Removing sidelobes...")
+
         side_lobes_array, _ = detect_side_lobes(
-            stm, max_pixel_dist, min_correlation, "sd_complex", "sd_amplitude_unnormalized"
+            stm,
+            max_pixel_dist,
+            min_correlation,
+            "sd_complex",
+            "sd_amplitude_unnormalized",
         )
 
-        mask_sidelobes = np.ones(len(stm.space), dtype=bool)
+        mask_sidelobes = np.ones(
+            stm.sizes["space"],
+            dtype=bool,
+        )
         mask_sidelobes[side_lobes_array] = False
 
+        n_removed = np.sum(~mask_sidelobes)
+
+        if n_removed > 0:
+            stm = stm.isel(space=mask_sidelobes)
+
+        logger.info(
+            f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} "
+            f"Removed {n_removed} sidelobes from the STM, "
+            f"{stm.sizes['space']} remain."
+        )
+
     else:
-        print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Skipping sidelobe detection...")
-        mask_sidelobes = np.ones(len(stm.space), dtype=bool)
+        logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Skipping sidelobe detection...")
 
-    stm = stm.isel(space=mask_sidelobes)
+    if stm.sizes["space"] < 2:
+        raise ValueError("Insufficient scatterers remaining for network formation.")
 
-    print(
-        f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Removed {np.sum(~mask_sidelobes)} sidelobes from the STM, "
-        f"{len(stm.space)} remain."
-    )
+    # 5. Geocoding
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Starting geocoding...")
 
-    # 6a. Geocoding
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Starting geocoding...")
     stm = stm.assign_attrs({"wavelength": metadata["wavelength"]})
 
     latlonh = radar_to_latlonh(
@@ -338,26 +375,52 @@ def arc_generation(
     stm["lon"].data = latlonh[1].flatten()
     stm["h"].data = latlonh[2].flatten()
 
-    # Local incidence angle and cross-range-to-phase factor (sd_cr2ph = sd_h2ph * sin(incidence angle))
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Adding local viewing geometry and cross range...")
+    # 6. Local viewing geometry and cross range
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Adding local viewing geometry and cross range...")
 
     stm = add_local_viewing_geometry(
-        stm,
+        stm=stm,
         orbit_config_file=orbit_file,
         orbit_res=orbit_resolution,
         orbit_mode=orbit_mode,
         orbit=f"{satellite}_{direction}_t{track:0>3d}",
     )
+
     stm = add_cross_range(stm)
 
-    # 3a. Network construction
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Removing mother from network STM...")
-    mother_epoch_index = np.where(stm.time.values == stm.sel(time=stm.ps_sd_mother).time.values)[0][0]
-    non_mother = [True] * len(stm.time.values)
+    # 7. Remove mother epoch
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Removing mother from network STM...")
+
+    mother_epoch_indices = np.flatnonzero(stm.time.values == stm.sel(time=stm.ps_sd_mother).time.values)
+
+    if len(mother_epoch_indices) != 1:
+        raise ValueError("Expected exactly one mother epoch in the STM, " f"but found {len(mother_epoch_indices)}.")
+
+    mother_epoch_index = mother_epoch_indices[0]
+
+    non_mother = np.ones(
+        stm.sizes["time"],
+        dtype=bool,
+    )
     non_mother[mother_epoch_index] = False
+
     stm_without_mother_epoch = stm.isel(time=non_mother)
 
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Selecting first-order network points...")
+    if stm_without_mother_epoch.sizes["time"] == 0:
+        raise ValueError("No epochs remaining after removing the mother epoch.")
+
+    # Ensure that time is contained within a single Dask chunk.
+    # Use explicit spatial chunk sizes to avoid irregular chunks.
+    stm_without_mother_epoch = stm_without_mother_epoch.chunk(
+        {
+            "time": -1,
+            "space": chunks_ps_selection,
+        }
+    )
+
+    # 8. First-order network point selection
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Selecting first-order network points...")
+
     stm_network_pnts = network_stm_selection(
         stm=stm_without_mother_epoch,
         min_dist=min_point_distance,
@@ -370,7 +433,19 @@ def arc_generation(
         include_index=None,
     )
 
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Forming first-order network...")
+    if stm_network_pnts.sizes["space"] < 2:
+        raise ValueError("Insufficient points selected for the first-order network.")
+
+    stm_network_pnts = stm_network_pnts.chunk(
+        {
+            "time": -1,
+            "space": 1000,
+        }
+    )
+
+    # 9. First-order network formation
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Forming first-order network...")
+
     stm_network_arcs = form_network(
         stm_network_pnts,
         key_phase="sd_phase",
@@ -385,24 +460,61 @@ def arc_generation(
         dphase_method=network_dphase_method,
     )
 
-    print(
-        f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Formed first-order network with {len(stm_network_pnts.space)} "
-        f"points and {len(stm_network_arcs.space)} arcs."
+    logger.info(
+        f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} "
+        "Formed first-order network with "
+        f"{stm_network_pnts.sizes['space']} points and "
+        f"{stm_network_arcs.sizes['space']} arcs."
     )
 
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Computing network output...")
+    if stm_network_arcs.sizes["space"] == 0:
+        raise ValueError("No arcs were formed.")
+
+    # 10. Explicit evaluation of network output
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Computing network output...")
+
     stm_network_pnts = stm_network_pnts.compute()
     stm_network_arcs = stm_network_arcs.compute()
 
+    # 11. Export point STM
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Saving point STM...")
+
     stm_network_pnts = stm_network_pnts.drop_encoding()
-    stm_network_pnts = stm_network_pnts.chunk({"time": -1, "space": "auto"})
-    stm_network_pnts.to_zarr(stm_network_pnts_path, mode="w", zarr_format=2)
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Point STM Saved!")
+    stm_network_pnts = stm_network_pnts.chunk(
+        {
+            "time": -1,
+            "space": 1000,
+        }
+    )
+
+    stm_network_pnts.to_zarr(
+        stm_network_pnts_path,
+        mode="w",
+        zarr_format=2,
+    )
+
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Point STM Saved!")
+
+    # 12. Export arc STM
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Saving arc STM...")
 
     stm_network_arcs = stm_network_arcs.drop_encoding()
-    stm_network_arcs = stm_network_arcs.chunk({"time": -1, "space": "auto"})
-    stm_network_arcs.to_zarr(stm_network_arcs_path, mode="w", zarr_format=2)
-    print(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} Arc STM Saved!")
+    stm_network_arcs = stm_network_arcs.chunk(
+        {
+            "time": -1,
+            "space": 1000,
+        }
+    )
+
+    stm_network_arcs.to_zarr(
+        stm_network_arcs_path,
+        mode="w",
+        zarr_format=2,
+    )
+
+    logger.info(f"{datetime.now().strftime('%Y-%m-%dT%H:%M:%S')} " "Arc STM Saved!")
+
+    slcs.close()
 
 
 def isi_processing(

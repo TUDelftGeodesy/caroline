@@ -7,6 +7,11 @@ isi:
     partition: 'normal'
 
   isi-settings:
+    ps-selection:
+      method: "nad"
+      threshold: 0.5
+      chunk-size: 5000
+
     temperature:  # make sure that the field corresponding to the mode is filled out
       mode: "nl" # nl (KMNI file) / sg (station file) / csv (provided csv)
       station-code-nl-mode: # ID number for KMNI station

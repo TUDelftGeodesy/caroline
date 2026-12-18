@@ -1,6 +1,8 @@
 import datetime as dt
 import os
+import shutil
 import sys
+import zipfile
 
 import requests
 
@@ -9,30 +11,36 @@ from caroline.config import get_config
 CONFIG = get_config()
 
 
-def fetch_url_contextual_data(url: str) -> list:
+def fetch_url_contextual_data(url: str, binary: bool = False) -> list[str] | bytes:
     """Retrieve contextual data from a URL over the internet.
 
-    The content of the URL is returned as a whole. Lines are split and stripped of spurious whitespace.
+    Text content is split into lines and stripped of spurious whitespace.
+    Binary content is returned without modification.
 
     Parameters
     ----------
     url: str
-        The link to the website containing the contextual data
+        The link to the website containing the contextual data.
+    binary: bool
+        Whether to return the content as binary data.
 
     Returns
     -------
-    list
-        List containing the contents of the url in strings, one entry per line
+    list[str] | bytes
+        List containing the contents of the URL in strings, one entry
+        per line, or the raw binary contents.
     """
     data = requests.get(url)
 
-    if 400 <= data.status_code <= 599:  # these are error responses
+    if 400 <= data.status_code <= 599:
         raise ValueError(f"Please check your input url, received error code {data.status_code} for URL: {url}")
-
-    if 300 <= data.status_code <= 399:  # these are redirect messages
+    if 300 <= data.status_code <= 399:
         raise ValueError(f"Please check your input url, received redirect code {data.status_code} for URL: {url}")
 
-    contents = data.text  # if the call did not return an error message, we read the text and format it
+    if binary:
+        return data.content
+
+    contents = data.text
     content_lines = [c.strip() for c in contents.split("\n")]
     return content_lines
 
@@ -43,94 +51,82 @@ def update_contextual_data(verbose: bool) -> None:
     Parameters
     ----------
     verbose: bool
-        Whether or not to print updates to stdout
-
+        Whether or not to print updates to stdout.
     """
     contextual_data_definitions = get_config(
-        f"{CONFIG['CAROLINE_INSTALL_DIRECTORY']}/config/contextual-data-definitions.yaml", flatten=False
+        f"{CONFIG['CAROLINE_INSTALL_DIRECTORY']}/config/contextual-data-definitions.yaml",
+        flatten=False,
     )
 
     timestamp = dt.datetime.now().strftime("%Y%m%d")
 
-    for definition in contextual_data_definitions.keys():
+    for definition, settings in contextual_data_definitions.items():
         if verbose:
-            os.system(f'''echo "Starting {definition} update..."''')
-        os.makedirs(f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}", exist_ok=True)
+            print(f"Starting {definition} update...", flush=True)
 
-        if "url" in contextual_data_definitions[definition].keys():
-            if "array-values" in contextual_data_definitions[definition].keys():
-                for value in contextual_data_definitions[definition]["array-values"]:
-                    if verbose:
-                        os.system(f'''echo "Starting {definition}-{value} update..."''')
-                    data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"].format(value))
+        directory = f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}"
+        os.makedirs(directory, exist_ok=True)
 
-                    output_file = (
-                        f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{value}-{timestamp}."
-                        f"{contextual_data_definitions[definition]['output-format']}"
-                    )
-                    link_file = (
-                        f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{value}-latest."
-                        f"{contextual_data_definitions[definition]['output-format']}"
-                    )
-                    with open(output_file, "w") as f:
-                        for line in data:
-                            f.write(f"{line}\n")
+        if "url" not in settings:
+            raise ValueError(f"Unhandled contextual data mode! Got keys {settings.keys()}")
 
-                    os.system(f"ln -sfn {output_file} {link_file}")
+        output_format = settings["output-format"]
+        binary = output_format == "zip"
 
-                    if contextual_data_definitions[definition]["output-format"] == "zip":
-                        if "do_unzip" in contextual_data_definitions[definition].keys():
-                            if contextual_data_definitions[definition]["do_unzip"]:
-                                os.system(
-                                    f"""unzip -p "{output_file}" > "{output_file.removesuffix(".zip")}."""
-                                    f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
-                                )
-                                os.system(
-                                    f"""ln -sfn "{output_file.removesuffix(".zip")}."""
-                                    f"""{contextual_data_definitions[definition]["unzipped-file-extension"]}" """
-                                    f""""{link_file.removesuffix(".zip")}."""
-                                    f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
-                                )
+        if "array-values" in settings:
+            downloads = [(f"{definition}-{value}", settings["url"].format(value)) for value in settings["array-values"]]
+        else:
+            downloads = [(definition, settings["url"])]
 
+        for name, url in downloads:
+            if verbose and "array-values" in settings:
+                print(f"Starting {name} update...", flush=True)
+
+            data = fetch_url_contextual_data(url, binary=binary)
+
+            output_file = f"{directory}/{name}-{timestamp}.{output_format}"
+            link_file = f"{directory}/{name}-latest.{output_format}"
+
+            # Write the downloaded data.
+            if binary:
+                with open(output_file, "wb") as f:
+                    f.write(data)
             else:
-                data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"])
-
-                output_file = (
-                    f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-{timestamp}."
-                    f"{contextual_data_definitions[definition]['output-format']}"
-                )
-                link_file = (
-                    f"{CONFIG['CAROLINE_CONTEXTUAL_DATA_DIRECTORY']}/{definition}/{definition}-latest."
-                    f"{contextual_data_definitions[definition]['output-format']}"
-                )
-
                 with open(output_file, "w") as f:
                     for line in data:
                         f.write(f"{line}\n")
 
-                os.system(f"ln -sfn {output_file} {link_file}")
+            # Extract ZIP archives if requested.
+            if binary and settings.get("do-unzip", False) is True:
+                extension = settings["unzipped-file-extension"]
 
-                if contextual_data_definitions[definition]["output-format"] == "zip":
-                    if "do_unzip" in contextual_data_definitions[definition].keys():
-                        if contextual_data_definitions[definition]["do_unzip"]:
-                            os.system(
-                                f"""unzip -p "{output_file}" > "{output_file.removesuffix(".zip")}."""
-                                f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
-                            )
-                            os.system(
-                                f"""ln -sfn "{output_file.removesuffix(".zip")}."""
-                                f"""{contextual_data_definitions[definition]["unzipped-file-extension"]}" """
-                                f""""{link_file.removesuffix(".zip")}."""
-                                f'''{contextual_data_definitions[definition]["unzipped-file-extension"]}"'''
-                            )
+                unzipped_file = f"{output_file.removesuffix('.zip')}.{extension}"
+                unzipped_link = f"{link_file.removesuffix('.zip')}.{extension}"
 
-        else:
-            raise ValueError(
-                "Unhandled contextual data mode! " f"Got keys {contextual_data_definitions[definition].keys()}"
-            )
+                with zipfile.ZipFile(output_file, "r") as archive:
+                    members = [member for member in archive.infolist() if not member.is_dir()]
+
+                    if len(members) != 1:
+                        raise ValueError(f"Expected exactly one file in {output_file}, but found {len(members)}.")
+
+                    with archive.open(members[0]) as source:
+                        with open(unzipped_file, "wb") as destination:
+                            shutil.copyfileobj(source, destination)
+
+                # Update the symbolic link to the extracted file.
+                if os.path.lexists(unzipped_link):
+                    os.unlink(unzipped_link)
+
+                os.symlink(os.path.abspath(unzipped_file), unzipped_link)
+
+            # Update the symbolic link to the downloaded file.
+            if os.path.lexists(link_file):
+                os.unlink(link_file)
+
+            os.symlink(os.path.abspath(output_file), link_file)
 
         if verbose:
-            os.system(f'''echo "Finished {definition} update!"''')
+            print(f"Finished {definition} update!", flush=True)
 
 
 if __name__ == "__main__":
@@ -138,7 +134,7 @@ if __name__ == "__main__":
 
     argv = sys.argv
 
-    if len(argv) == 2:  # a verbose argument was passed
+    if len(argv) == 2:
         if argv[1] == "verbose":
             verbose = True
 

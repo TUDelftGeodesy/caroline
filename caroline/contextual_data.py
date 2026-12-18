@@ -60,6 +60,8 @@ def update_contextual_data(verbose: bool) -> None:
         if "url" in contextual_data_definitions[definition].keys():
             if "array-values" in contextual_data_definitions[definition].keys():
                 for value in contextual_data_definitions[definition]["array-values"]:
+                    if verbose:
+                        os.system(f'''echo "Starting {definition}-{value} update..."''')
                     data = fetch_url_contextual_data(contextual_data_definitions[definition]["url"].format(value))
 
                     output_file = (

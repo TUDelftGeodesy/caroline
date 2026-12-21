@@ -1284,7 +1284,7 @@ def prepare_doris_v4(parameter_file: str, do_track: int | list | None = None) ->
             parameter_file=parameter_file,
             parameter_file_parameters=[
                 "doris_v4:general:deinsar-code-directory",
-                "doris_v4:general:doris-v4-code-directory",
+                "doris_v4:general:doris_v4-code-directory",
                 "doris_v4:general:AoI-name",
             ],
             config_parameters=[

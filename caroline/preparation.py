@@ -1229,7 +1229,7 @@ def prepare_doris_v4(parameter_file: str, do_track: int | list | None = None) ->
         "general:shape-file:directory",
         "general:shape-file:aoi-name",
         "doris_v4:doris_v4-settings:finecoreg:finecoreg-mode",
-        "default:input-data:polarisation",
+        "general:input-data:polarisation",
     ]
     out_parameters = read_parameter_file(parameter_file, search_parameters)
 

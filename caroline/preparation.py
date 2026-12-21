@@ -1226,6 +1226,7 @@ def prepare_doris_v4(parameter_file: str, do_track: int | list | None = None) ->
         "general:dem:file",
         "general:dem:upperleft",
         "general:dem:delta",
+        "general:dem:size",
         "general:shape-file:directory",
         "general:shape-file:aoi-name",
         "doris_v4:doris_v4-settings:finecoreg:finecoreg-mode",

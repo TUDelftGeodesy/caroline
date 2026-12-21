@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `njobs_snap` now properly fills in `proj_module`
 - `scripts/email-log.sh` now properly loads the virtual environment
 - `prepare_doris_v4` now calls the correct polarisation key
+- `prepare_doris_v4` now reads all DEM fields
 
 ### Removed:
 - Outdated information on how to add an AoI, replaced by a link to the parameter file repository with correct information

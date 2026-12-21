@@ -96,7 +96,7 @@ network_dphase_method = "**isi:isi-settings:network-formation:network-settings:d
 # Viewing geometry
 orbit_mode = "**isi:isi-settings:viewing-geometry:orbit:mode**"
 orbit_resolution = float("**isi:isi-settings:viewing-geometry:orbit:resolution**")
-orbit_file = "**caroline_plugins_directory**/depsi/**isi:isi-settings:viewing-geometry:orbit:filename**"
+orbit_file = "**caroline_plugins_directory**/DePSI/**isi:isi-settings:viewing-geometry:orbit:filename**"
 
 # zarr export (stm_network_pnts, stm_network_arcs)
 stm_network_pnts_path = (

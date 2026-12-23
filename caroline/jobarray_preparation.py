@@ -126,6 +126,7 @@ def njobs_snap(parameter_file: str) -> int:
             "python3_module",
             "gdal_module",
             "snap_module",
+            "proj_module",
         ],
         other_parameters=other_parameters,
     )

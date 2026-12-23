@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "Caroline"
-version = "5.1.21"
+version = "5.2.0"
 requires-python = ">=3.11"
 dependencies = [
     "apache-airflow",
@@ -63,6 +63,7 @@ plugins = [
 ]
 private = [
     "snap-run@git+ssh://git@github.com/TUDelftGeodesy/snap-coregistration.git@caroline-clone-branch",
+    "isi@git+ssh://git@github.com/TUDelftGeodesy/Instantaneous_State_InSAR.git@caroline-clone-branch",
 ]
 
 [tool.setuptools]

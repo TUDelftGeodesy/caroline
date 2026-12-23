@@ -4,3 +4,18 @@
 designated-target-database:
   url: "https://docs.google.com/spreadsheets/d/1_7z-NkgSXSUaAKjsdMYRlsOjZeyLqc-v/export?format=csv&id=1_7z-NkgSXSUaAKjsdMYRlsOjZeyLqc-v&gid=1804638849"
   output-format: "csv"
+
+knmi-weather-data:
+  url: "https://cdn.knmi.nl/knmi/map/page/klimatologie/gegevens/daggegevens/etmgeg_{}.zip"
+  output-format: "zip"
+
+  # this field will be used to fill in the {} in the link in a loop
+  array-values: [
+      209, 210, 215, 225, 229, 235, 240, 242, 248, 249, 251, 257, 258, 260, 265, 267, 269, 270, 273, 275, 277, 278, 279,
+      280, 283, 285, 286, 290, 308, 310, 311, 312, 313, 315, 316, 319, 323, 324, 330, 331, 340, 343, 344, 348, 350, 356,
+      370, 375, 377, 380, 391, 392
+    ]
+
+  # these fields will only be used if output-format is "zip", and the latter only if do-unzip is true
+  do-unzip: true
+  unzipped-file-extension: "txt"

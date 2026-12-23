@@ -307,6 +307,33 @@ jobs:
       njobs-in-array-function:
     filters:
 
+  isi:
+    requirement: ["reduce_slc_python", "merge_to_stack_python"]
+    two-letter-id: "IS"
+    parameter-file-step-key: "general:steps:do-isi"
+    partition: "isi:general:partition"
+    sbatch-args: "--qos=long --ntasks=1 --cpus-per-task=8"
+    directory-contents-file-appendix: ""
+    email:
+      include-in-email: True
+      status-file-search-key:
+    bash-file:
+      bash-file-name: "isi_main.sh"
+      bash-file-base-directory: "isi"
+      bash-file-directory-appendix: ""
+      bash-file-directory-is-reusable: True
+      bash-file-slurm-cluster:
+        slurm-cluster-n-workers: 6
+        slurm-cluster-worker-time: "1-00:00:00"
+    job-array:
+      run-as-array: False
+      njobs-in-array-function:
+    filters:
+      general:
+        workflow:
+          filters:
+            depsi-codebase: "python"
+
   depsi:
     requirement: ["reduce_slc_python", "merge_to_stack_python"]
     two-letter-id: "DE"

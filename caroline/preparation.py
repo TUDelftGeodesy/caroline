@@ -1226,10 +1226,11 @@ def prepare_doris_v4(parameter_file: str, do_track: int | list | None = None) ->
         "general:dem:file",
         "general:dem:upperleft",
         "general:dem:delta",
+        "general:dem:size",
         "general:shape-file:directory",
         "general:shape-file:aoi-name",
         "doris_v4:doris_v4-settings:finecoreg:finecoreg-mode",
-        "default:input-data:polarisation",
+        "general:input-data:polarisation",
     ]
     out_parameters = read_parameter_file(parameter_file, search_parameters)
 
@@ -1283,7 +1284,7 @@ def prepare_doris_v4(parameter_file: str, do_track: int | list | None = None) ->
             parameter_file=parameter_file,
             parameter_file_parameters=[
                 "doris_v4:general:deinsar-code-directory",
-                "doris_v4:general:doris-v4-code-directory",
+                "doris_v4:general:doris_v4-code-directory",
                 "doris_v4:general:AoI-name",
             ],
             config_parameters=[
@@ -2051,6 +2052,251 @@ def prepare_generate_stm(parameter_file: str, do_track: int | list | None = None
         write_directory_contents(
             stm_directory,
             filename=(f'dir_contents{JOB_DEFINITIONS["generate_stm"]["directory-contents-file-appendix"]}.txt'),
+        )
+
+
+def prepare_isi(parameter_file: str, do_track: int | list | None = None) -> None:
+    """Set up the directories and files for DePSI matlab.
+
+    Parameters
+    ----------
+    parameter_file: str
+        Absolute path to the parameter file.
+    do_track: int | list | None, optional
+        Track number, or list of track numbers, of the track(s) to prepare. `None` (default) prepares all tracks in
+        the parameter file
+
+    Raises
+    ------
+    AssertionError
+        If a dictionary is passed to `ref_cn` in the parameter file, but the track key is missing
+    ValueError
+        If an invalid mode is passed to `ref_cn` in the parameter file
+    """
+    search_parameters = [
+        "general:tracks:track",
+        "general:tracks:asc_dsc",
+        "general:input-data:sensor",
+        "general:timeframe:start",
+        "general:timeframe:end",
+        "isi:general:AoI-name",
+        "general:workflow:filters:coregistration-mode",
+        "reduce_slc_python:general:AoI-name",
+        "merge_to_stack_python:general:AoI-name",
+    ]
+    out_parameters = read_parameter_file(parameter_file, search_parameters)
+
+    tracks = out_parameters["general:tracks:track"]
+    asc_dsc = out_parameters["general:tracks:asc_dsc"]
+    start_date = out_parameters["general:timeframe:start"].replace("-", "")
+    end_date = out_parameters["general:timeframe:end"].replace("-", "")
+
+    for track in range(len(tracks)):
+        if isinstance(do_track, int):
+            if tracks[track] != do_track:
+                continue
+        elif isinstance(do_track, list):
+            if tracks[track] not in do_track:
+                continue
+
+        isi_directory = format_process_folder(
+            parameter_file=parameter_file, job_description=JOB_DEFINITIONS["isi"], track=tracks[track]
+        )
+
+        # determine if we came from reduce_slc_matlab or merge_to_stack_matlab
+        if (
+            out_parameters["general:workflow:filters:coregistration-mode"] == "doris"
+            or out_parameters["general:input-data:sensor"].lower() != "s1"
+        ):
+            crop_directory = format_process_folder(
+                parameter_file=parameter_file, job_description=JOB_DEFINITIONS["reduce_slc_python"], track=tracks[track]
+            )
+            zarr_name = (
+                f"{out_parameters['reduce_slc_python:general:AoI-name']}_"
+                f"{out_parameters['general:input-data:sensor'].lower()}_{asc_dsc[track]}_t{tracks[track]:0>3d}"
+            )
+
+            if out_parameters["general:input-data:sensor"] == "S1":
+                coregistration_directory = format_process_folder(
+                    parameter_file=parameter_file, job_description=JOB_DEFINITIONS["doris_v5"], track=tracks[track]
+                )
+
+            else:
+                coregistration_directory = format_process_folder(
+                    parameter_file=parameter_file, job_description=JOB_DEFINITIONS["doris_v4"], track=tracks[track]
+                )
+
+            # detect the mother image
+            if out_parameters["general:input-data:sensor"].lower() == "s1":
+                metadata_driver = "doris5"
+                f = open(f"{coregistration_directory}/doris_input.xml")
+                data = f.read().split("\n")
+                f.close()
+                mother_date = None
+                for line in data:
+                    if "<master_date>" in line:
+                        mother_date = line.split(">")[1].split("<")[0].replace("-", "")
+                        break
+
+                if mother_date is None:
+                    raise ValueError(f"Failed to detect mother in {coregistration_directory}/doris_input.xml!")
+                metadata_file = f"{coregistration_directory}/stack/{mother_date}/master.res"
+                available_dates = [date.split("/")[-1] for date in glob.glob(f"{coregistration_directory}/stack/2*")]
+
+            else:
+                metadata_driver = "doris4"
+                f = open(f"{coregistration_directory}/run_doris_v4.py")
+                data = f.read().split("\n")
+                f.close()
+                mother_date = None
+                for line in data:
+                    if "master = " in line:
+                        mother_date = line.split('"')[1]
+                        break
+
+                if mother_date is None:
+                    raise ValueError(f"Failed to detect mother in {coregistration_directory}/run_doris_v4.py !")
+                metadata_file = f"{coregistration_directory}/process/master.res"
+                available_dates = [date.split("/")[-1] for date in glob.glob(f"{coregistration_directory}/process/2*")]
+        else:
+            crop_directory = format_process_folder(
+                parameter_file=parameter_file,
+                job_description=JOB_DEFINITIONS["merge_to_stack_python"],
+                track=tracks[track],
+            )
+            zarr_name = (
+                f"{out_parameters['merge_to_stack_python:general:AoI-name']}_"
+                f"{out_parameters['general:input-data:sensor'].lower()}_{asc_dsc[track]}_t{tracks[track]:0>3d}"
+            )
+
+            snap_directory = format_process_folder(
+                parameter_file=parameter_file,
+                job_description=JOB_DEFINITIONS["snap"],
+                track=tracks[track],
+            )
+            elevation_layer = glob.glob(f"{snap_directory}/*-coreg.znap/elevation*")[0]
+            mother_date = elevation_layer.split("-coreg.znap")[0].split("/")[-1]
+            metadata_file = f"{snap_directory}/{mother_date}-coreg.znap/SNAP/product_metadata.json"
+            metadata_driver = "snap"
+            available_dates = [
+                date.split("/")[-1].split("-coreg.znap")[0] for date in glob.glob(f"{snap_directory}/*-coreg.znap")
+            ]
+
+        valid_dates = [date for date in available_dates if start_date <= date <= end_date]
+
+        if len(valid_dates) == 0:
+            # From #77 , not doing this will cause the following in multi-track starts:
+            # Looping over A,B,C,D , if C has no valid_dates, the parameter file for D will not be generated
+            # as the generation in C will throw an error with the min/max below
+            print(
+                "WARNING: Did not identify any properly cropped images! Cannot determine start and "
+                "end date for ISI, setting to None. This will crash ISI."
+            )
+            act_start_date = None
+            act_end_date = None
+        else:
+            act_start_date = min(valid_dates)
+            act_end_date = max(valid_dates)
+        start_date_year = act_start_date[:4]
+        start_date_month = act_start_date[4:6]
+        start_date_day = act_start_date[6:]
+        end_date_year = act_end_date[:4]
+        end_date_month = act_end_date[4:6]
+        end_date_day = act_end_date[6:]
+        mother_date_year = mother_date[:4]
+        mother_date_month = mother_date[4:6]
+        mother_date_day = mother_date[6:]
+
+        # Generate the directory and files
+        # we need a psi folder in the depsi directory
+        os.makedirs(f"{isi_directory}", exist_ok=True)
+
+        write_run_file(
+            save_path=f"{isi_directory}/isi_main.py",
+            template_path=f"{CONFIG_PARAMETERS['CAROLINE_INSTALL_DIRECTORY']}/templates/isi/isi_main.py",
+            asc_dsc=asc_dsc[track],
+            track=tracks[track],
+            parameter_file=parameter_file,
+            parameter_file_parameters=[
+                ["general:input-data:sensor", "lowercase"],
+                "general:shape-file:directory",
+                "general:shape-file:aoi-name",
+                "isi:isi-settings:ps-selection:method",
+                "isi:isi-settings:ps-selection:threshold",
+                "isi:isi-settings:ps-selection:chunk-size",
+                "isi:isi-settings:sidelobe-detection:do-sidelobe-detection",
+                "isi:isi-settings:sidelobe-detection:maximum-pixel-distance",
+                "isi:isi-settings:sidelobe-detection:minimum-correlation",
+                "isi:isi-settings:network-formation:coordinate-reference-system:type",
+                "isi:isi-settings:network-formation:coordinate-reference-system:x-label",
+                "isi:isi-settings:network-formation:coordinate-reference-system:y-label",
+                "isi:isi-settings:network-formation:arc-settings:minimum-length",
+                "isi:isi-settings:network-formation:arc-settings:maximum-length",
+                "isi:isi-settings:network-formation:network-settings:method",
+                "isi:isi-settings:network-formation:network-settings:minimum-links",
+                "isi:isi-settings:network-formation:network-settings:partition-number",
+                "isi:isi-settings:network-formation:network-settings:dphase-method",
+                "isi:isi-settings:viewing-geometry:orbit:mode",
+                "isi:isi-settings:viewing-geometry:orbit:resolution",
+                "isi:isi-settings:viewing-geometry:orbit:filename",
+                "isi:general:AoI-name",
+                "isi:isi-settings:temperature:csv-file-csv-mode",
+                "isi:isi-settings:temperature:mode",
+                "isi:isi-settings:temperature:station-code-nl-mode",
+                "isi:isi-settings:temperature:station-file-sg-mode",
+                "isi:isi-settings:initialization:length",
+                "isi:isi-settings:initialization:quality:key",
+                "isi:isi-settings:initialization:quality:method",
+                "isi:isi-settings:initialization:arc-mode",
+                "isi:isi-settings:initialization:lambda-method",
+                "isi:isi-settings:stochastic-model:initialization:sigma-values:offset",
+                "isi:isi-settings:stochastic-model:initialization:sigma-values:velocity",
+                "isi:isi-settings:stochastic-model:initialization:sigma-values:cross-range",
+                "isi:isi-settings:stochastic-model:initialization:sigma-values:thermal",
+                "isi:isi-settings:stochastic-model:update:smoothness-doublet:instantaneous-velocity-sigma",
+                "isi:isi-settings:stochastic-model:update:smoothness-doublet:correlation-time",
+            ],
+            config_parameters=["caroline_plugins_directory", "caroline_contextual_data_directory"],
+            other_parameters={
+                "zarr_directory": crop_directory,
+                "zarr_filename": zarr_name,
+                "track": f"{tracks[track]:0>3d}",
+                "asc_dsc": asc_dsc[track],
+                "start_date_year": start_date_year,
+                "start_date_month": start_date_month,
+                "start_date_day": start_date_day,
+                "end_date_year": end_date_year,
+                "end_date_month": end_date_month,
+                "end_date_day": end_date_day,
+                "mother_date_year": mother_date_year,
+                "mother_date_month": mother_date_month,
+                "mother_date_day": mother_date_day,
+                "metadata_file": metadata_file,
+                "metadata_driver": metadata_driver,
+                "output_path": isi_directory,
+            },
+        )
+
+        write_run_file(
+            save_path=f"{isi_directory}/isi_main.sh",
+            template_path=f"{CONFIG_PARAMETERS['CAROLINE_INSTALL_DIRECTORY']}/templates/isi/isi_main.sh",
+            asc_dsc=asc_dsc[track],
+            track=tracks[track],
+            parameter_file=parameter_file,
+            parameter_file_parameters=["isi:general:AoI-name"],
+            config_parameters=[
+                "caroline_virtual_environment_directory",
+                "python3_module",
+                "gdal_module",
+                "proj_module",
+                "caroline_work_directory",
+            ],
+            other_parameters={"track": tracks[track]},
+        )
+
+        write_directory_contents(
+            isi_directory,
+            filename=f'dir_contents{JOB_DEFINITIONS["isi"]["directory-contents-file-appendix"]}.txt',
         )
 
 

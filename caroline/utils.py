@@ -333,7 +333,7 @@ Sensor: {out_parameters['general:input-data:sensor']}
 The following steps were run:
 {status_checks}
     
-In case of questions, please contact Niels at n.h.jansen@tudelft.nl or Simon at s.a.n.vandiepen@tudelft.nl
+In case of questions, please contact Niels at n.h.jansen@tudelft.nl or Freek at f.j.vanleijen@tudelft.nl
     
 =======================================
 ===========DEBUG info==================
@@ -481,7 +481,7 @@ https://github.com/TUDelftGeodesy/caroline/issues mentioning:
 {''.join(traceback.format_exception(error))}
 
 
-Please add the labels Priority-0 and bug, and assign Simon.
+Please add the labels Priority-0 and bug, and assign Freek.
 
 Thank you in advance, and sorry for the inconvenience.
 

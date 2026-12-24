@@ -114,6 +114,8 @@ stm_update_path = (
 
 # Temperature: csv with columns date,temperature (one row per day)
 temperature_csv = "**isi:isi-settings:temperature:csv-file-csv-mode**"
+if temperature_csv == "None":
+    temperature_csv = None
 temperature_option = "**isi:isi-settings:temperature:mode**"  # "csv" (default): read the csv;
 # "nl": add missing days from weather_file (KNMI);
 # "sg": download missing days from data.gov.sg (Singapore)

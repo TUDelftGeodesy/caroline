@@ -12,13 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 
 
 ### Changed:
--
+- Simon (and his email) have been changed to Freek (and his email) in the email generation, `scripts/email-log.sh`, `scripts/manage-portal-upload.sh`, and the example parameter file
+- Simon has been removed as repository admin and moved to the 'previous developers' section
 
 ### Fixed:
 - 
 
 ### Removed:
--
+- 
 
 ## [v5.2.0] - 21-Dec-2026
 

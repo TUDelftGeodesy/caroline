@@ -314,16 +314,16 @@ postgres=#
 ## Developers
 
 - Freek van Leijen <F.J.vanLeijen@tudelft.nl>
-- Simon van Diepen <S.A.N.vanDiepen@tudelft.nl>
 - Niels Jansen <N.H.Jansen@tudelft.nl>
 
 
 Previous developers:
+- Simon van Diepen <S.A.N.vanDiepen@tudelft.nl>
 - Manuel Garcia Alvarez <M.G.GarciaAlvarez@tudelft.nl> 
 - Marc Bruna <M.F.D.Bruna@tudelft.nl> 
 
 ## Repository admins
 
-- Simon van Diepen <S.A.N.vanDiepen@tudelft.nl>
+- Freek van Leijen <F.J.vanLeijen@tudelft.nl>
 - Niels Jansen <N.H.Jansen@tudelft.nl>
 

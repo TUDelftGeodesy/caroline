@@ -26,4 +26,4 @@ The following CAROLINE processes were logged on ${DATE}:
 
 $(grep ${DATE} ${CAROLINE_WORK}/submitted_jobs.log | cut -dT -f2-)
 
-----------------" | ${SENDMAIL} s.a.n.vandiepen@tudelft.nl
+----------------" | ${SENDMAIL} f.j.vanleijen@tudelft.nl

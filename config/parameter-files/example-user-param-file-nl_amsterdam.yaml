@@ -1,11 +1,11 @@
 general:
   project:
     owner:
-      name: "Simon"
-      email: "s.a.n.vandiepen@tudelft.nl"
+      name: "Freek"
+      email: "f.j.vanleijen@tudelft.nl"
     engineer:
-      name: "Simon"
-      email: "s.a.n.vandiepen@tudelft.nl"
+      name: "Freek"
+      email: "f.j.vanleijen@tudelft.nl"
     objective: "Time series production over the Amsterdam quay walls for LiveQuay."
     notes: ""
     three-letter-id: "NAM"
@@ -26,7 +26,7 @@ general:
 
 
   email:
-    recipients: "s.a.n.vandiepen@tudelft.nl,y.wang-29@tudelft.nl,w.s.brouwer@tudelft.nl,r.f.hanssen@tudelft.nl"
+    recipients: "y.wang-29@tudelft.nl,r.f.hanssen@tudelft.nl,f.j.vanleijen@tudelft.nl"
 
 doris_v5:
   general:
